@@ -1,0 +1,243 @@
+using System.Numerics;
+using System.Reflection;
+using System.Linq;
+using System.Text;
+using Content.Client.UserInterface.Systems.Chat.Controls;
+using Content.Client.UserInterface.Systems.Chat.Widgets;
+using Content.Client.Stylesheets;
+using Robust.Client.Graphics;
+using Robust.Client.Input;
+using Robust.Client.ResourceManagement;
+using Robust.Client.UserInterface;
+using Robust.Client.UserInterface.Controls;
+using Robust.Shared.Input;
+using Robust.Shared.Map;
+using Robust.Shared.Maths;
+using Robust.Shared.Timing;
+
+namespace Content.IntegrationTests.Tests.Utility;
+
+public sealed class ChatTextEditTest
+{
+    [TestCase(true)]
+    [TestCase(false)]
+    public async Task FullChatReservesInputSpaceInBothLayouts(bool floating)
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Fresh = true, Destructive = true });
+        try
+        {
+            await pair.Client.WaitAssertion(() =>
+            {
+                using var parent = new LayoutContainer { MinSize = new Vector2(1200, 900) };
+                var ui = pair.Client.ResolveDependency<IUserInterfaceManager>();
+                ui.RootControl.AddChild(parent);
+                ChatBox chat = floating ? new ResizableChatBox() : new ChatBox();
+                var font = new MeasuredFont();
+                var theme = new StyleNano(pair.Client.ResolveDependency<IResourceCache>()).Stylesheet;
+                chat.Stylesheet = new Stylesheet(theme.Rules.Select(rule => new StyleRule(rule.Selector,
+                    rule.Properties.Select(property => property.Value is Font
+                        ? new StyleProperty(property.Name, font) : property).ToArray()))
+                    .Append((StyleRule)StylesheetHelpers.Element().Prop("font", font)).ToArray());
+                parent.AddChild(chat);
+                LayoutContainer.SetAnchorPreset(chat, LayoutContainer.LayoutPreset.TopRight);
+                LayoutContainer.SetMarginLeft(chat, -500);
+                LayoutContainer.SetMarginRight(chat, -10);
+                LayoutContainer.SetMarginBottom(chat, floating ? 225 : 650);
+                for (var i = 0; i < 50; i++)
+                    chat.AddLine("История сообщений — длинная строка для заполнения всего окна чата.", Color.White);
+                Layout();
+                var bottom = chat.Rect.Bottom;
+                var inputTop = chat.ChatInput.GlobalPosition.Y;
+                var history = (OutputPanel)chat.ChatInput.Parent!.Children[0];
+                var historyHeight = history.Size.Y;
+                var initialInputHeight = chat.ChatInput.Size.Y;
+                Assert.That(initialInputHeight, Is.LessThanOrEqualTo(50), "Empty input must remain compact.");
+                Assert.That(chat.ChatInput.ChannelSelector.VerticalAlignment, Is.EqualTo(Control.VAlignment.Top));
+                Assert.That(chat.ChatInput.FilterButton.VerticalAlignment, Is.EqualTo(Control.VAlignment.Top));
+                var editor = chat.ChatInput.Input.Editor;
+                var pointer = new ScreenCoordinates(editor.GlobalPixelPosition + new Vector2(8, 8), ui.RootControl.Window.Id);
+                Assert.That(ui.MouseGetControl(pointer), Is.SameAs(editor), "Clicking the field must reach the text editor.");
+                ui.GetType().GetMethod("HandleCanFocusDown")!.Invoke(ui, new object?[] { pointer, null });
+                Assert.That(ui.KeyboardFocused, Is.SameAs(editor));
+                chat.ChatInput.Input.GrabKeyboardFocus();
+                typeof(TextEdit).GetMethod("TextEntered", BindingFlags.Instance | BindingFlags.NonPublic)!
+                    .Invoke(chat.ChatInput.Input.Editor, new object[]
+                    {
+                        new GUITextEnteredEventArgs(chat.ChatInput.Input.Editor, new TextEnteredEventArgs(new string('я', 1000)))
+                    });
+                Layout();
+                Assert.That(chat.ChatInput.Size.Y, Is.GreaterThan(initialInputHeight));
+                Assert.That(chat.ChatInput.Size.Y, Is.GreaterThanOrEqualTo(
+                        chat.ChatInput.DesiredSize.Y - chat.ChatInput.Margin.SumVertical - 0.1f),
+                    "Full history must not clip the composer to the remaining vertical space.");
+                var nativeLines = (int)typeof(TextEdit).GetMethod("GetLineCount", BindingFlags.Instance | BindingFlags.NonPublic)!
+                    .Invoke(editor, null)!;
+                var measuredLines = typeof(ChatTextEdit).GetField("_lineCount", BindingFlags.Instance | BindingFlags.NonPublic)!
+                    .GetValue(chat.ChatInput.Input);
+                var measure = chat.ChatInput.Input.Children.OfType<RichTextLabel>().Single();
+                editor.TryGetStyleProperty<Font>("font", out var editorFont);
+                measure.TryGetStyleProperty<Font>("font", out var labelFont);
+                Assert.That(editor.Size.Y, Is.EqualTo(Math.Min(nativeLines, 16) * font.GetLineHeight(editor.UIScale) / editor.UIScale + 4).Within(1),
+                    $"Native lines: {nativeLines}; measured: {measuredLines}; editor: {editor.Size}; text: {chat.ChatInput.Input.Text.Length}; scale: {editor.UIScale}; label: {measure.DesiredSize}, scale: {measure.UIScale}, line scale: {measure.LineHeightScale}; same font: {ReferenceEquals(editorFont, labelFont)}; editor font: {editorFont?.GetType().Name}; label font: {labelFont?.GetType().Name}.");
+                if (floating)
+                {
+                    Assert.That(chat.Rect.Bottom, Is.GreaterThan(bottom), "The bottom edge must move down.");
+                    Assert.That(chat.ChatInput.GlobalPosition.Y, Is.EqualTo(inputTop).Within(1),
+                        "The input must extend down, not move upward into the history.");
+                    Assert.That(history.Size.Y, Is.EqualTo(historyHeight).Within(1));
+                }
+                else
+                {
+                    Assert.That(chat.Rect.Bottom, Is.EqualTo(bottom).Within(1));
+                    Assert.That(history.Size.Y, Is.LessThan(historyHeight), "Sidebar input must fit inside the sidebar.");
+                }
+                LayoutContainer.SetMarginLeft(chat, -1000);
+                Layout();
+                var widerLines = (int)typeof(TextEdit).GetMethod("GetLineCount", BindingFlags.Instance | BindingFlags.NonPublic)!
+                    .Invoke(editor, null)!;
+                Assert.That(widerLines, Is.LessThan(nativeLines), "Widening the chat must recompute real wrapping.");
+                Assert.That(editor.Size.Y, Is.EqualTo(Math.Min(widerLines, 16) * font.GetLineHeight(editor.UIScale) / editor.UIScale + 4).Within(1));
+                LayoutContainer.SetMarginLeft(chat, -500);
+                Layout();
+                chat.ChatInput.Input.Clear();
+                Layout();
+                Assert.That(chat.Rect.Bottom, Is.EqualTo(bottom).Within(1));
+                Assert.That(chat.ChatInput.Size.Y, Is.EqualTo(initialInputHeight).Within(1));
+
+                void Layout()
+                {
+                    for (var frame = 0; frame < 4; frame++)
+                    {
+                        ui.GetType().GetMethod("FrameUpdate")!
+                            .Invoke(ui, new object[] { new FrameEventArgs(0) });
+                    }
+                }
+            });
+        }
+        finally { await pair.CleanReturnAsync(); }
+    }
+
+    [Test]
+    public async Task ChatWrapsLongWordsGrowsWithinLimitAndPreservesSubmissionHistoryAndFocus()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Fresh = true, Destructive = true });
+        try
+        {
+            await pair.Client.WaitAssertion(() =>
+            {
+                using var input = new ChatTextEdit();
+                input.Editor.Stylesheet = new Stylesheet([StylesheetHelpers.Element<TextEdit>().Prop("font", new MeasuredFont())]);
+                var root = pair.Client.ResolveDependency<IUserInterfaceManager>().RootControl;
+                root.AddChild(input);
+                var submitted = 0;
+                input.OnTextEntered += () => submitted++;
+                input.PlaceHolder = "Т чтобы говорить, Tab для переключения каналов.";
+                Layout(240);
+                var getLines = typeof(TextEdit).GetMethod("GetLineCount", BindingFlags.Instance | BindingFlags.NonPublic)!;
+                var scrollBar = input.Editor.Children.OfType<VScrollBar>().Single();
+                Assert.That((int)getLines.Invoke(input.Editor, null)!, Is.EqualTo(1), "The hint must not wrap.");
+                Assert.That(Robust.Shared.Utility.Rope.Collapse(input.Editor.Placeholder!), Does.EndWith("…"));
+                Assert.That(scrollBar.Visible, Is.False);
+                Assert.That(input.DesiredSize.Y, Is.EqualTo(input.SingleLineHeight).Within(1));
+                input.SetText("Привет");
+                Layout(240);
+                var singleHeight = input.DesiredSize.Y;
+                var lineHeight = new MeasuredFont().GetLineHeight(input.UIScale) / input.UIScale;
+                foreach (var lines in Enumerable.Range(1, 18).Concat(Enumerable.Range(1, 18).Reverse()))
+                {
+                    input.SetText(string.Join("\n", Enumerable.Repeat("Строка", lines)));
+                    Layout(240);
+                    Assert.That(input.DesiredSize.Y, Is.EqualTo(Math.Min(lines, 16) * lineHeight + 12).Within(1),
+                        $"{lines} lines must fit exactly while keeping the existing height limit.");
+                }
+                var longWord = new string('я', 200);
+                input.SetText(longWord);
+                Layout(240);
+                Assert.That(input.DesiredSize.Y, Is.GreaterThan(singleHeight));
+                var wrappedLines = (int)getLines.Invoke(input.Editor, null)!;
+                Assert.That(wrappedLines, Is.GreaterThan(1));
+                Assert.That(input.DesiredSize.Y, Is.EqualTo(Math.Min(wrappedLines, 16) * lineHeight + 12).Within(1));
+                var narrowHeight = input.DesiredSize.Y;
+                Layout(1200);
+                Assert.That(input.DesiredSize.Y, Is.LessThan(narrowHeight), "Widening chat must recompute wrapping.");
+                input.SetText(new string('я', 2000));
+                Layout(240);
+                Assert.That(input.DesiredSize.Y, Is.EqualTo(16 * lineHeight + 12).Within(1));
+                Assert.That(input.Text, Has.Length.EqualTo(2000), "Visual wrapping must preserve the message.");
+                Assert.That(scrollBar.Visible, Is.True);
+
+                input.SetText("Первая строка\nВторая строка\nТретья строка");
+                input.Measure(new Vector2(240, 500));
+                input.Arrange(UIBox2.FromDimensions(Vector2.Zero, new Vector2(240, 30)));
+                Assert.That(scrollBar.Visible, Is.True, "A clamped viewport must still allow access to the hidden lines.");
+                Assert.That(scrollBar.MaxValue, Is.GreaterThan(scrollBar.Page));
+
+                input.SetText(longWord);
+                input.GrabKeyboardFocus();
+                Assert.That(input.Editor.HasKeyboardFocus(), Is.True);
+                input.IgnoreNext = true;
+                input.CursorPosition = input.Text.Length;
+                typeof(TextEdit).GetMethod("TextEntered", BindingFlags.Instance | BindingFlags.NonPublic)!
+                    .Invoke(input.Editor, new object[] { new GUITextEnteredEventArgs(input.Editor, new TextEnteredEventArgs("t")) });
+                Assert.That(input.Text, Is.EqualTo(longWord), "The key opening chat must not become message text.");
+                Assert.That(input.CursorPosition, Is.EqualTo(longWord.Length));
+                typeof(ChatTextEdit).GetMethod("FrameUpdate", BindingFlags.Instance | BindingFlags.NonPublic)!
+                    .Invoke(input, new object[] { new FrameEventArgs(0) });
+                Assert.That(input.Editor.Editable, Is.True);
+                Press(EngineKeyFunctions.TextSubmit);
+                Assert.That(submitted, Is.EqualTo(1));
+                Assert.That(input.Text, Is.EqualTo(longWord), "Enter must submit without inserting a newline.");
+                input.SetText("Черновик");
+                Press(EngineKeyFunctions.TextHistoryPrev);
+                Assert.That(input.Text, Is.EqualTo(longWord));
+                Press(EngineKeyFunctions.TextHistoryNext);
+                Assert.That(input.Text, Is.EqualTo("Черновик"));
+                var draft = "Первая строка\nВторая строка\nТретья строка";
+                input.SetText(draft);
+                Layout(240);
+                input.CursorPosition = draft.Length;
+                Press(EngineKeyFunctions.TextCursorUp);
+                Assert.That(input.Text, Is.EqualTo(draft), "Moving within a multiline draft must not replace it with history.");
+                Assert.That(input.CursorPosition, Is.LessThan(draft.Length));
+                Press(EngineKeyFunctions.TextCursorDown);
+                Assert.That(input.CursorPosition, Is.EqualTo(draft.Length));
+                input.ReleaseKeyboardFocus();
+                Assert.That(input.Editor.HasKeyboardFocus(), Is.False);
+                input.Clear();
+                Layout(240);
+                Assert.That(scrollBar.Visible, Is.False);
+                Assert.That(input.DesiredSize.Y, Is.EqualTo(singleHeight).Within(1));
+                Assert.That(input.CursorPosition, Is.Zero);
+                Assert.That(input.SelectionStart, Is.Zero);
+
+                void Layout(float width)
+                {
+                    input.Measure(new Vector2(width, 500));
+                    input.Arrange(UIBox2.FromDimensions(Vector2.Zero, new Vector2(width, input.DesiredSize.Y)));
+                }
+                void Press(BoundKeyFunction function)
+                {
+                    var args = new GUIBoundKeyEventArgs(function, BoundKeyState.Down, new ScreenCoordinates(),
+                        false, Vector2.Zero, Vector2.Zero);
+                    typeof(TextEdit).GetMethod("KeyBindDown", BindingFlags.Instance | BindingFlags.NonPublic)!
+                        .Invoke(input.Editor, new object[] { args });
+                    Assert.That(args.Handled, Is.True);
+                }
+            });
+        }
+        finally { await pair.CleanReturnAsync(); }
+    }
+
+    // Headless clients deliberately use fonts with zero metrics. Give layout deterministic glyph sizes.
+    private sealed class MeasuredFont : Font
+    {
+        public override int GetAscent(float scale) => (int)(12 * scale);
+        public override int GetHeight(float scale) => (int)(16 * scale);
+        public override int GetDescent(float scale) => (int)(4 * scale);
+        public override int GetLineHeight(float scale) => (int)(18 * scale);
+        public override float DrawChar(DrawingHandleBase handle, Rune rune, Vector2 baseline, float scale, Color color, bool fallback = true)
+            => 8 * scale;
+        public override CharMetrics? GetCharMetrics(Rune rune, float scale, bool fallback = true)
+            => new CharMetrics(0, GetAscent(scale), (int)(8 * scale), (int)(8 * scale), GetHeight(scale));
+    }
+}

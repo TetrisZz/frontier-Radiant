@@ -14,7 +14,6 @@ using Robust.Shared.Configuration;
 using Robust.Shared.Input;
 using Robust.Shared.Player;
 using Robust.Shared.Utility;
-using static Robust.Client.UserInterface.Controls.LineEdit;
 
 namespace Content.Client.UserInterface.Systems.Chat.Widgets;
 
@@ -84,7 +83,7 @@ public partial class ChatBox : UIWidget
         Repopulate();
     }
 
-    private void OnTextEntered(LineEditEventArgs args)
+    private void OnTextEntered()
     {
         _controller.SendMessage(this, SelectedChannel);
     }
@@ -278,7 +277,7 @@ public partial class ChatBox : UIWidget
         }
     }
 
-    private void OnTextChanged(LineEditEventArgs args)
+    private void OnTextChanged()
     {
         // Update channel select button to correct channel if we have a prefix.
         _controller.UpdateSelectedChannel(this);
@@ -288,14 +287,14 @@ public partial class ChatBox : UIWidget
         _controller.NotifySpecificChatTextChange(SelectedChannel); // DeltaV - Alt Chat Indicators
     }
 
-    private void OnFocusEnter(LineEditEventArgs args)
+    private void OnFocusEnter()
     {
         // Warn typing indicator about focus
-        _controller.CurrentChannel = SelectedChannel; // DeltaV - Alt Chat Indicators
+        _controller.UpdateSelectedChannel(this);
         _controller.NotifyChatFocus(true);
     }
 
-    private void OnFocusExit(LineEditEventArgs args)
+    private void OnFocusExit()
     {
         // Warn typing indicator about focus
         _controller.NotifyChatFocus(false);

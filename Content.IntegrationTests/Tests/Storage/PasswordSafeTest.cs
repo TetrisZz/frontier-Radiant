@@ -9,6 +9,8 @@ using Content.Shared._radiant.Storage;
 using Content.Shared.Construction;
 using Content.Shared.Construction.Prototypes;
 using Content.Shared.Construction.Steps;
+using Content.Shared.Damage;
+using Content.Shared.Damage.Prototypes;
 using Content.Shared.Emag.Systems;
 using Content.Shared.Lock;
 using Content.Shared.Storage;
@@ -24,6 +26,49 @@ namespace Content.IntegrationTests.Tests.Storage;
 [TestFixture]
 public sealed class PasswordSafeTest
 {
+    [TestCase(true)]
+    [TestCase(false)]
+    public async Task DestroyedWallSafeDeletesContentsIncludingNestedStorage(bool locked)
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings
+            { Fresh = true, Destructive = true });
+        try
+        {
+            var map = await pair.CreateTestMap();
+            var entities = pair.Server.EntMan;
+            EntityUid safe = default, paper = default, box = default, nestedPaper = default, nearby = default;
+            await pair.Server.WaitAssertion(() =>
+            {
+                safe = entities.SpawnEntity("PasswordWallSafe", map.GridCoords);
+                paper = entities.SpawnEntity("Paper", map.GridCoords);
+                box = entities.SpawnEntity("BoxCardboard", map.GridCoords);
+                nestedPaper = entities.SpawnEntity("Paper", map.GridCoords);
+                nearby = entities.SpawnEntity("Paper", map.GridCoords);
+                var storage = entities.System<SharedStorageSystem>();
+                Assert.That(storage.Insert(box, nestedPaper, out _, playSound: false), Is.True);
+                Assert.That(storage.Insert(safe, box, out _, playSound: false), Is.True);
+                Assert.That(storage.Insert(safe, paper, out _, playSound: false), Is.True);
+                if (!locked)
+                    entities.System<LockSystem>().Unlock(safe, null);
+
+                var blunt = pair.Server.ProtoMan.Index<DamageTypePrototype>("Blunt");
+                var damage = entities.System<DamageableSystem>();
+                damage.TryChangeDamage(safe, new DamageSpecifier(blunt, 299), true);
+                Assert.That(entities.GetComponent<StorageComponent>(safe).StoredItems.ContainsKey(paper), Is.True);
+                Assert.That(entities.GetComponent<StorageComponent>(box).StoredItems.ContainsKey(nestedPaper), Is.True);
+                damage.TryChangeDamage(safe, new DamageSpecifier(blunt, 1), true);
+            });
+            await pair.RunTicksSync(2);
+            await pair.Server.WaitAssertion(() =>
+            {
+                foreach (var destroyed in new[] { safe, paper, box, nestedPaper })
+                    Assert.That(entities.EntityExists(destroyed), Is.False, $"{destroyed} must be deleted, not dropped.");
+                Assert.That(entities.EntityExists(nearby), Is.True, "Nearby items are unaffected.");
+            });
+        }
+        finally { await pair.CleanReturnAsync(); }
+    }
+
     [Test]
     public async Task SafeConstructionGeneratesGuideAndBuildsThroughFrame()
     {

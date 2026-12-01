@@ -9,14 +9,14 @@ namespace Content.Client.UserInterface.Systems.Chat.Controls;
 public class ChatInputBox : PanelContainer
 {
     public readonly ChannelSelectorButton ChannelSelector;
-    public readonly HistoryLineEdit Input;
+    public readonly ChatTextEdit Input;
     public readonly ChannelFilterButton FilterButton;
     protected readonly BoxContainer Container;
     protected ChatChannel ActiveChannel { get; private set; } = ChatChannel.Local;
 
     public ChatInputBox()
     {
-        Container = new BoxContainer
+        Container = new ChatInputLayout
         {
             Orientation = BoxContainer.LayoutOrientation.Horizontal,
             SeparationOverride = 4
@@ -26,12 +26,13 @@ public class ChatInputBox : PanelContainer
         ChannelSelector = new ChannelSelectorButton
         {
             Name = "ChannelSelector",
+            VerticalAlignment = VAlignment.Top,
             ToggleMode = true,
             StyleClasses = {"chatSelectorOptionButton"},
             MinWidth = 75
         };
         Container.AddChild(ChannelSelector);
-        Input = new HistoryLineEdit
+        Input = new ChatTextEdit
         {
             Name = "Input",
             PlaceHolder = GetChatboxInfoPlaceholder(),
@@ -42,6 +43,7 @@ public class ChatInputBox : PanelContainer
         FilterButton = new ChannelFilterButton
         {
             Name = "FilterButton",
+            VerticalAlignment = VAlignment.Top,
             StyleClasses = {"chatFilterOptionButton"}
         };
         Container.AddChild(FilterButton);

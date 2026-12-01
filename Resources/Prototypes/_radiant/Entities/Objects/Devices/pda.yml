@@ -493,6 +493,7 @@
   - type: CartridgeLoader
     uiKey: enum.PdaUiKey.Key
     preinstalled:
+      - MessengerCartridge # Radiant
       - CrewManifestCartridge
       - NotekeeperCartridge
       - NanoTaskCartridge

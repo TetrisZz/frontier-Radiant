@@ -156,6 +156,7 @@
     state: pda-sheriff
   - type: CartridgeLoader # Extended with the ledger
     preinstalled:
+    - MessengerCartridge # Radiant
     - CrewManifestCartridge
     - NotekeeperCartridge
     - NanoTaskCartridge
@@ -413,6 +414,7 @@
     state: pda-sr
   - type: CartridgeLoader
     preinstalled:
+    - MessengerCartridge # Radiant
     - CrewManifestCartridge
     - NotekeeperCartridge
     - NanoTaskCartridge
@@ -570,6 +572,7 @@
     state: pda-doc
   - type: CartridgeLoader
     preinstalled:
+    - MessengerCartridge # Radiant
     - CrewManifestCartridge
     - NotekeeperCartridge
     - NanoTaskCartridge
@@ -617,6 +620,7 @@
     accentHColor: "#447987"
   - type: CartridgeLoader
     preinstalled:
+    - MessengerCartridge # Radiant
     - CrewManifestCartridge
     - NotekeeperCartridge
     - NanoTaskCartridge
