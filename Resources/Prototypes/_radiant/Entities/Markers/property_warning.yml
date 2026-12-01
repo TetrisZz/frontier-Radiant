@@ -1,0 +1,18 @@
+- type: entity
+  parent: MarkerBase
+  id: RadiantPropertyWarningMarker
+  name: property rules warning marker
+  description: Warns players attempting to damage, dismantle or hack property on this entire grid. Does not block actions.
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+  - type: PropertyWarningArea
+    # Covers the entire grid, regardless of distance. Set pointName to label the notice.
+    # title/message are localization keys; toolQualities selects tool-use warnings.
+    pointName: ""
+    title: property-warning-title
+    message: property-warning-message
+    # Three different shots hitting property within ten seconds. Pellets count as one shot.
+    projectileHits: 3
+    projectileWindow: 10

@@ -25,6 +25,10 @@ public sealed partial class ChatUIController : IOnSystemChanged<CharacterInfoSys
 
         switch (channel)
         {
+            case ChatSelectChannel.Admin:
+                _typingIndicator?.ClientHideChatTyping();
+                break;
+
             case ChatSelectChannel.Whisper:
                 _typingIndicator?.ClientAlternateTyping(WhisperID);
                 break;

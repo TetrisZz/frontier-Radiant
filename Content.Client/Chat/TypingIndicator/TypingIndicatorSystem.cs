@@ -49,6 +49,13 @@ public sealed partial class TypingIndicatorSystem : SharedTypingIndicatorSystem 
         ClientUpdateTyping();
     }
 
+    public void ClientHideChatTyping()
+    {
+        _isClientTyping = false;
+        _isClientChatFocused = false;
+        ClientUpdateTyping();
+    }
+
     public void ClientChangedChatFocus(bool isFocused)
     {
         // don't update it if player don't want to show typing

@@ -4,8 +4,8 @@ meta:
   engineVersion: 283.1.5
   forkId: ""
   forkVersion: ""
-  time: 10/26/2026 17:00:40
-  entityCount: 3248
+  time: 11/30/2026 21:39:42
+  entityCount: 3250
 maps: []
 grids:
 - 1
@@ -2964,7 +2964,7 @@ entities:
       pos: -8.5,8.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -76433.77
+      secondsUntilStateChange: -76561.84
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -3008,7 +3008,7 @@ entities:
       pos: -4.5,11.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -76432.34
+      secondsUntilStateChange: -76560.414
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -3335,7 +3335,7 @@ entities:
       pos: -19.5,26.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -84241.03
+      secondsUntilStateChange: -84369.1
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -3447,7 +3447,7 @@ entities:
       pos: -30.5,-4.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -44598.53
+      secondsUntilStateChange: -44726.598
     - type: Docking
       name: 6C
     - type: DeviceLinkSource
@@ -8062,6 +8062,11 @@ entities:
     - type: Transform
       parent: 1
       pos: -12.5,2.5
+  - uid: 2666
+    components:
+    - type: Transform
+      parent: 1
+      pos: 4.5,-4.5
 - proto: CableHV
   entities:
   - uid: 1003
@@ -18929,6 +18934,13 @@ entities:
     - type: Transform
       parent: 1
       pos: -10.5,14.5
+- proto: RadiantPropertyWarningMarker
+  entities:
+  - uid: 3249
+    components:
+    - type: Transform
+      parent: 1
+      pos: 0.5,-0.5
 - proto: RadiantRailing
   entities:
   - uid: 2243
@@ -20391,13 +20403,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 16.904337,8.509953
-- proto: StairDark
+- proto: Stairs
   entities:
   - uid: 2368
     components:
     - type: Transform
       parent: 1
-      pos: -7.5,3.5
+      pos: -5.5,3.5
   - uid: 2564
     components:
     - type: Transform
@@ -20407,17 +20419,17 @@ entities:
     components:
     - type: Transform
       parent: 1
-      pos: -5.5,3.5
+      pos: -7.5,3.5
   - uid: 2566
     components:
     - type: Transform
       parent: 1
-      pos: 8.5,3.5
+      pos: 6.5,3.5
   - uid: 2567
     components:
     - type: Transform
       parent: 1
-      pos: 6.5,3.5
+      pos: 8.5,3.5
   - uid: 2569
     components:
     - type: Transform
@@ -21260,6 +21272,11 @@ entities:
     - type: Transform
       parent: 1
       pos: 3.5,23.5
+  - uid: 3250
+    components:
+    - type: Transform
+      parent: 1
+      pos: 20.5,-0.5
 - proto: VendingMachineVendomatPOI
   entities:
   - uid: 2685
@@ -23543,7 +23560,7 @@ entities:
       pos: -13.5,9.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -41994.344
+      secondsUntilStateChange: -42122.41
   - uid: 3094
     components:
     - type: Transform
@@ -23551,7 +23568,7 @@ entities:
       pos: -13.5,8.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -41994.676
+      secondsUntilStateChange: -42122.742
 - proto: WoodenKeg
   entities:
   - uid: 3095

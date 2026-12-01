@@ -703,10 +703,19 @@ public sealed partial class ChatUIController : UIController
             box.ChatInput.ChannelSelector.UpdateChannelSelectButton(prefixChannel, radioChannel);
 
         // DeltaV begin - refresh indicator change
-        if (CurrentChannel != prefixChannel)
-            _typingIndicator?.ClientSubmittedChatText();
+        var channel = prefixChannel == ChatSelectChannel.None ? box.SelectedChannel : prefixChannel;
+        if (CurrentChannel != channel)
+        {
+            if (channel == ChatSelectChannel.Admin)
+                _typingIndicator?.ClientHideChatTyping();
+            else
+            {
+                _typingIndicator?.ClientSubmittedChatText();
+                _typingIndicator?.ClientChangedChatFocus(box.ChatInput.Input.Editor.HasKeyboardFocus());
+            }
+        }
 
-        CurrentChannel = prefixChannel;
+        CurrentChannel = channel;
         // DeltaV end
     }
 
@@ -932,12 +941,18 @@ public sealed partial class ChatUIController : UIController
 
     public void NotifyChatTextChange()
     {
-        _typingIndicator?.ClientChangedChatText();
+        if (CurrentChannel == ChatSelectChannel.Admin)
+            _typingIndicator?.ClientHideChatTyping();
+        else
+            _typingIndicator?.ClientChangedChatText();
     }
 
     public void NotifyChatFocus(bool isFocused)
     {
-        _typingIndicator?.ClientChangedChatFocus(isFocused);
+        if (CurrentChannel == ChatSelectChannel.Admin)
+            _typingIndicator?.ClientHideChatTyping();
+        else
+            _typingIndicator?.ClientChangedChatFocus(isFocused);
     }
 
     public void Repopulate()

@@ -31,6 +31,12 @@ namespace Content.Shared.Storage
         public Container Container = default!;
 
         /// <summary>
+        /// Keep contents inside when destroyed so they are deleted with the storage entity.
+        /// </summary>
+        [DataField]
+        public bool DeleteContentsOnDestruction;
+
+        /// <summary>
         /// A dictionary storing each entity to its position within the storage grid.
         /// </summary>
         [DataField, ViewVariables(VVAccess.ReadWrite)]

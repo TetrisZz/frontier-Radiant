@@ -12,6 +12,7 @@ using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Maths;
+using Robust.Shared.Prototypes;
 using Robust.Server.Player;
 
 namespace Content.IntegrationTests.Tests.Utility;
@@ -22,7 +23,7 @@ public sealed class MessengerTest
     [Test]
     public async Task DeliveryValidationUnreadAndCompactLayout()
     {
-        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true });
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Fresh = true, Destructive = true });
         var map = await pair.CreateTestMap();
         try
         {
@@ -30,19 +31,31 @@ public sealed class MessengerTest
             {
                 var entities = pair.Server.ResolveDependency<IEntityManager>();
                 var loader = entities.System<CartridgeLoaderSystem>();
+                var factory = pair.Server.ResolveDependency<IComponentFactory>();
+                var pdas = pair.Server.ProtoMan.EnumeratePrototypes<EntityPrototype>()
+                    .Where(prototype => !prototype.Abstract && !pair.IsTestPrototype(prototype)
+                        && prototype.Components.ContainsKey("Pda")).ToArray();
+                foreach (var prototype in pdas)
+                {
+                    Assert.That(prototype.TryGetComponent<CartridgeLoaderComponent>(out var programs, factory), Is.True, prototype.ID);
+                    var expected = prototype.ID is "AdminPDA" or "NFAdminPDA" ? 0 : 1;
+                    Assert.That(programs!.PreinstalledPrograms.Count(program => program == "MessengerCartridge"),
+                        Is.EqualTo(expected), prototype.ID);
+                    Assert.That(programs.PreinstalledPrograms.Count, Is.LessThanOrEqualTo(programs.DiskSpace), prototype.ID);
+                }
+                TestContext.Out.WriteLine($"Verified messenger preinstallation for {pdas.Length} PDA prototypes, including admin exceptions.");
                 var first = entities.SpawnEntity("PassengerPDA", map.GridCoords);
                 var second = entities.SpawnEntity("PassengerPDA", map.GridCoords);
                 var third = entities.SpawnEntity("PassengerPDA", map.GridCoords);
                 foreach (var pda in new[] { first, second, third })
                 {
-                    Assert.That(loader.HasProgram<MessengerCartridgeComponent>(pda), Is.False,
-                        "Messenger is temporarily excluded from preinstalled PDA programs");
-                    Assert.That(loader.InstallProgram(pda, "MessengerCartridge"), Is.True);
+                    Assert.That(loader.HasProgram<MessengerCartridgeComponent>(pda), Is.True,
+                        "Messenger must already be installed on a newly spawned PDA");
                 }
                 var players = pair.Server.ResolveDependency<IPlayerManager>();
                 var session = players.Sessions.Single();
                 var previousAttached = session.AttachedEntity;
-                var character = entities.SpawnEntity("MobHumanDummy", map.GridCoords);
+                var character = entities.SpawnEntity("MobHuman", map.GridCoords);
                 players.SetAttachedEntity(session, character);
                 entities.GetComponent<PdaComponent>(first).OwnerName = "Sender";
                 entities.GetComponent<PdaComponent>(second).OwnerName = "Receiver";
@@ -61,7 +74,7 @@ public sealed class MessengerTest
                     CartridgeMessageEvent message = new MessengerUiMessage(MessengerAction.Send, target ?? address, text)
                     {
                         LoaderUid = entities.GetNetEntity(first),
-                        Actor = first,
+                        Actor = character,
                     };
                     entities.EventBus.RaiseLocalEvent(firstProgram!.Value, message);
                 }
@@ -94,7 +107,7 @@ public sealed class MessengerTest
                 Assert.That(receiver.Messages, Has.Count.EqualTo(200));
                 Assert.That(receiver.Unread[entities.GetNetEntity(first)], Is.EqualTo(200));
                 sender.NextSend = TimeSpan.Zero;
-                var ghost = entities.SpawnEntity("Observer", map.GridCoords);
+                var ghost = entities.SpawnEntity("MobObserver", map.GridCoords);
                 players.SetAttachedEntity(session, ghost);
                 Assert.That(messenger.IsContactAvailable(second), Is.False, "Ghosting makes the original character unavailable");
                 Send("ghosted recipient");

@@ -1,0 +1,80 @@
+using System.IO;
+using System.Linq;
+using System.Numerics;
+using Content.Server._HL.Shipyard;
+using Content.Server._Triad.Shipyard;
+using Content.Server._radiant.ResearchBlueprints;
+using Content.Shared._radiant.ResearchBlueprints;
+using Content.Shared.Research.Components;
+using Robust.Shared.Containers;
+using Robust.Shared.EntitySerialization.Systems;
+using Robust.Shared.GameObjects;
+
+namespace Content.IntegrationTests.Tests.Storage;
+
+public sealed class BlueprintPersistenceTest
+{
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task LithographRetainsUniqueAndRandomBlueprintsAcrossRepeatedSaves(bool deposit)
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Fresh = true, Destructive = true });
+        try
+        {
+            var map = await pair.CreateTestMap();
+            await pair.Server.WaitAssertion(() =>
+            {
+                var em = pair.Server.EntMan;
+                var loader = em.System<MapLoaderSystem>();
+                var containers = em.System<SharedContainerSystem>();
+                var library = em.SpawnEntity("BlueprintLithograph", map.GridCoords);
+                var grid = map.Grid.Owner;
+                var container = containers.GetContainer(library, "blueprint");
+                var legacy = em.SpawnEntity("NFBlueprintRogueSiliconSuperManipulator", map.GridCoords);
+                Assert.That(containers.Insert(legacy, container), Is.True);
+                foreach (var recipe in new[] { "PicoManipulatorStockPart", "JetpackCaptain" })
+                {
+                    var paper = em.SpawnEntity("ResearchRandomBlueprint", map.GridCoords);
+                    em.System<BlueprintResearchSystem>().SetBlueprint((paper, em.GetComponent<BlueprintComponent>(paper)),
+                        [recipe], new BlueprintModifiers { InstanceId = recipe, Lathe = "EngineeringTechFab" });
+                    Assert.That(containers.Insert(paper, container), Is.True);
+                }
+                for (var iteration = 0; iteration < 3; iteration++)
+                {
+                    string yaml;
+                    if (deposit)
+                    {
+                        using var writer = new StringWriter();
+                        Assert.That(loader.TrySaveEntity(library, writer), Is.True);
+                        yaml = ShipSaveYamlSanitizer.ScrubStoredItemYaml(writer.ToString(), out _);
+                    }
+                    else
+                    {
+                        Assert.That(em.System<ShipyardGridSaveSystem>().TryBuildShipSaveYaml(grid, out yaml, out _), Is.True);
+                    }
+                    em.DeleteEntity(library);
+                    using var reader = new StringReader(yaml);
+                    if (deposit)
+                    {
+                        Assert.That(loader.TryLoadEntity(reader, "blueprint deposit", out var loaded), Is.True);
+                        library = loaded.Value.Owner;
+                        em.System<SharedTransformSystem>().SetCoordinates(library, map.GridCoords);
+                    }
+                    else
+                    {
+                        Assert.That(loader.TryLoadGrid(map.MapId, reader, "blueprint ship", out var loaded,
+                            offset: new Vector2(20 * (iteration + 1), 0)), Is.True);
+                        library = em.EntityQuery<BlueprintLibraryComponent, TransformComponent>()
+                            .Single(tuple => tuple.Item2.GridUid == loaded.Value.Owner).Item1.Owner;
+                        grid = loaded.Value.Owner;
+                    }
+                    container = containers.GetContainer(library, "blueprint");
+                    Assert.That(container.ContainedEntities, Has.Count.EqualTo(3));
+                    Assert.That(container.ContainedEntities.SelectMany(entity => em.GetComponent<BlueprintComponent>(entity).ProvidedRecipes)
+                        .Select(recipe => recipe.Id), Is.EquivalentTo(new[] { "PicoManipulatorStockPart", "PicoManipulatorStockPart", "JetpackCaptain" }));
+                }
+            });
+        }
+        finally { await pair.CleanReturnAsync(); }
+    }
+}

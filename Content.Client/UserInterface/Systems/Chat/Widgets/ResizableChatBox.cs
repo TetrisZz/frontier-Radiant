@@ -12,6 +12,7 @@ public sealed class ResizableChatBox : ChatBox
         public ResizableChatBox()
         {
             IoCManager.InjectDependencies(this);
+            LayoutContainer.SetGrowVertical(this, LayoutContainer.GrowDirection.Constrain);
         }
 // TODO: Revisit the resizing stuff after https://github.com/space-wizards/RobustToolbox/issues/1392 is done,
         // Probably not "supposed" to inject IClyde, but I give up.
@@ -31,6 +32,9 @@ public sealed class ResizableChatBox : ChatBox
         private Vector2 _dragOffsetBottomRight;
 
         private byte _clampIn;
+        private float? _collapsedInputHeight;
+        private float _lastInputHeight;
+        private float _inputExpansion;
 
         public Action<Vector2>? OnChatResizeFinish;
 
@@ -179,6 +183,21 @@ public sealed class ResizableChatBox : ChatBox
         protected override void FrameUpdate(FrameEventArgs args)
         {
             base.FrameUpdate(args);
+
+            // Grow the bottom edge with the composer instead of taking space from chat history.
+            // Actual height may still be clipped to the old chat bounds at this point.
+            // Grow from the requested height so a clipped editor cannot prevent its own expansion.
+            var inputHeight = ChatInput.DesiredSize.Y;
+            if (Parent != null && inputHeight > 0 && !MathHelper.CloseTo(inputHeight, _lastInputHeight))
+            {
+                _collapsedInputHeight ??= inputHeight - Math.Max(0,
+                    ChatInput.Input.DesiredSize.Y - ChatInput.Input.SingleLineHeight);
+                _lastInputHeight = inputHeight;
+                var expansion = Math.Max(0, inputHeight - _collapsedInputHeight.Value);
+                var oldBottom = GetValue<float>(LayoutContainer.MarginBottomProperty);
+                ClampSize(desiredBottom: oldBottom + expansion - _inputExpansion);
+                _inputExpansion += GetValue<float>(LayoutContainer.MarginBottomProperty) - oldBottom;
+            }
 
             // we do the clamping after a delay (after UI scale / window resize)
             // because we need to wait for our parent container to properly resize
