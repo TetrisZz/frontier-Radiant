@@ -25,6 +25,11 @@ public sealed partial class MachineStorageSnapshot
     [DataField] public int Version = 1;
     [DataField] public List<MachineStoredBlueprint> Blueprints = new();
     [DataField] public Solution Chemicals = new();
+    // Version 1 records keep the existing chemical/blueprint format and database keys.
+    // Version 2 contains an entity graph, including nested inventories.
+    [DataField] public string? Entities;
+    [DataField] public int EntityCount;
+    [DataField] public Dictionary<string, List<int>> Containers = new();
 }
 
 [DataDefinition]

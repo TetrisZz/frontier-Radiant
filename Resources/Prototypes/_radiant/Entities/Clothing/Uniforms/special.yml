@@ -6,11 +6,10 @@
   components:
   - type: Sprite
     sprite: _radiant/Clothing/Uniforms/Special/bunny.rsi
-  - type: StaticPrice # Frontier
-    vendPrice: 1000 # Frontier
+  - type: StaticPrice
+    vendPrice: 700
   - type: Clothing
     sprite: _radiant/Clothing/Uniforms/Special/bunny.rsi
-
 - type: entity
   parent: ClothingUniformSkirtBase
   id: ClothingUniformSpecialMaidRadiant
@@ -19,11 +18,10 @@
   components:
   - type: Sprite
     sprite: _radiant/Clothing/Uniforms/Special/gorichnaya.rsi
-  - type: StaticPrice # Frontier
-    vendPrice: 1000 # Frontier
+  - type: StaticPrice
+    vendPrice: 700
   - type: Clothing
     sprite: _radiant/Clothing/Uniforms/Special/gorichnaya.rsi
-
 - type: entity
   parent: ClothingUniformSkirtBase
   id: ClothingUniformSpecialSwimsuit1
@@ -58,7 +56,7 @@
   components:
   - type: Sprite
     sprite: _radiant/Clothing/Uniforms/Special/gorichnaya2.rsi
-  - type: StaticPrice # Frontier
-    vendPrice: 10000 # Frontier
+  - type: StaticPrice
+    vendPrice: 700
   - type: Clothing
     sprite: _radiant/Clothing/Uniforms/Special/gorichnaya2.rsi

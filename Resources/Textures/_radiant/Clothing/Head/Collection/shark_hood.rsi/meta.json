@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from https://github.com/tgstation/tgstation/tree/befb32659f47a447605a1b28abac75048d98235e. Sources: icons/mob/clothing/head/costume.dmi and icons/obj/clothing/head/costume.dmi (shark). DMI frames converted to RSI without rescaling.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon"
+    },
+    {
+      "name": "equipped-HELMET",
+      "directions": 4
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 # storageId is a stable database key, not an entity UID. Keep it across map revisions.
 # Give each independently stored machine its own key via a map component override.
-# Only one live machine can use a key; a duplicate is locked until it is removed.
+# Respawning restores the round-start archive. Only normal round end commits it.
+# Zero or multiple live entities with the same key leave the database untouched.
 - type: entity
   id: BlueprintLithographAcorpPersistent
   parent: BlueprintLithograph
@@ -35,3 +36,43 @@
     access: [[MedicalPhoenixAgent]]
   - type: PersistentMachine
     storageId: phoenix-agent-chem-master-main
+
+# Prototype-only DVB archives: place them manually. Keep every storageId globally unique.
+- type: entity
+  id: RadiantDvbArchiveHigh
+  parent: ShelfBaseReinforced
+  name: DVB command archive
+  description: A locked archive whose inventory is committed at the end of a completed shift.
+  components:
+  - type: Sprite
+    sprite: _NF/Structures/Storage/Shelfs/Departments/Service/wall_fridge.rsi
+    layers:
+    - state: base
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: closed
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: locked
+      map: ["enum.LockVisualLayers.Lock"]
+      shader: unshaded
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Storage
+    grid:
+    - 0,0,9,5
+    maxItemSize: Ginormous
+  - type: AccessReader
+    access: [[HeadOfSecurity]]
+  - type: PersistentMachine
+    storageId: dvb-archive-high
+  - type: GuideHelp
+    guides: [RadiantStorage]
+
+- type: entity
+  id: RadiantDvbArchiveMedium
+  parent: RadiantDvbArchiveHigh
+  name: DVB service archive
+  components:
+  - type: AccessReader
+    access: [[Bailiff], [HeadOfSecurity]]
+  - type: PersistentMachine
+    storageId: dvb-archive-medium

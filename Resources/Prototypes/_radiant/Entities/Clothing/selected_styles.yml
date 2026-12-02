@@ -33,7 +33,7 @@
       - state: inhand-right
   - type: StaticPrice
     price: 200
-    vendPrice: 1500
+    vendPrice: 700
 
 - type: entity
   parent: ClothingUniformBase

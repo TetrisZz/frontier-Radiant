@@ -1,0 +1,65 @@
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomRadiantGarlandPanties
+  name: garland panties
+  description: Лёгкое бельё с аккуратной декоративной отделкой.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Underwear/Collection/garland_panties.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Underwear/Collection/garland_panties.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1000
+- type: entity
+  parent: ClothingUnderwearTopBase
+  id: ClothingUnderwearTopRadiantGarlandBra
+  name: garland bra
+  description: Лёгкое бельё с аккуратной декоративной отделкой.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Underwear/Collection/garland_bra.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Underwear/Collection/garland_bra.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1000
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomRadiantHeartPatch
+  name: heart-shaped fabric patch
+  description: Лёгкое бельё с аккуратной декоративной отделкой.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Underwear/Collection/heart_patch.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Underwear/Collection/heart_patch.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1000
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomRadiantStrappyBriefs
+  name: strappy briefs
+  description: Лёгкое бельё с аккуратной декоративной отделкой.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Underwear/Collection/strappy_briefs.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Underwear/Collection/strappy_briefs.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1000
+- type: entity
+  parent: ClothingUnderwearTopBase
+  id: ClothingUnderwearTopRadiantStrappyTop
+  name: strappy top
+  description: Лёгкое бельё с аккуратной декоративной отделкой.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Underwear/Collection/strappy_top.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Underwear/Collection/strappy_top.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1000

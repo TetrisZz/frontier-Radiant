@@ -48,6 +48,8 @@ namespace Content.Client.VendingMachines
             // End Frontier
 
             _menu = this.CreateWindowCenteredLeft<VendingMachineMenu>();
+            if (EntMan.TryGetComponent<VendingMachineComponent>(Owner, out var vending))
+                _menu.SetInventoryCategories(vending.PackPrototypeId);
             // Frontier: no exceptions
             if (EntMan.TryGetComponent(Owner, out MetaDataComponent? meta))
                 _menu.Title = meta.EntityName;

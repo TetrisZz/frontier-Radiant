@@ -1,0 +1,20 @@
+- type: loadout
+  id: ContractorClothingUniformRadiantTavernDress
+  price: 200
+  equipment:
+    jumpsuit: ClothingUniformRadiantTavernDress
+  groupBy: dresses
+
+- type: loadout
+  id: ContractorClothingUniformRadiantKimonoBlack
+  price: 200
+  equipment:
+    jumpsuit: ClothingUniformRadiantKimonoBlack
+  groupBy: dresses
+
+- type: loadout
+  id: ContractorClothingUniformRadiantKimonoRed
+  price: 200
+  equipment:
+    jumpsuit: ClothingUniformRadiantKimonoRed
+  groupBy: dresses

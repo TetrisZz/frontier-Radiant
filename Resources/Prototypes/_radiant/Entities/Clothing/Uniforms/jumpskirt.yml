@@ -349,7 +349,8 @@
     sprite: _radiant/Clothing/Uniforms/Jumpskirt/dress_traditional.rsi
   - type: Clothing
     sprite: _radiant/Clothing/Uniforms/Jumpskirt/dress_traditional.rsi
-
+  - type: StaticPrice
+    vendPrice: 700
 - type: entity
   parent: ClothingUniformSkirtBase
   id: ClothingUniformJumpskirtMedicalWhite

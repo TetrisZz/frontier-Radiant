@@ -1,0 +1,34 @@
+- type: listing
+  id: UplinkHomWornRobe
+  name: uplink-hom-weathered-robe-name
+  description: uplink-hom-weathered-robe-desc
+  productEntity: ClothingOuterRadiantWornRobe
+  icon:
+    sprite: _radiant/Clothing/OuterClothing/Collection/worn_robe.rsi
+    state: icon
+  cost:
+    Cristalhom: 3
+  categories:
+  - UplinkHomUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - HomUplink
+- type: listing
+  id: UplinkHomTrackJacket
+  name: uplink-hom-track-jacket-name
+  description: uplink-hom-track-jacket-desc
+  productEntity: ClothingOuterRadiantTrackJacket
+  icon:
+    sprite: _radiant/Clothing/OuterClothing/Collection/track_jacket.rsi
+    state: icon
+  cost:
+    Cristalhom: 3
+  categories:
+  - UplinkHomUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - HomUplink

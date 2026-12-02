@@ -2,6 +2,7 @@ using System.Numerics;
 using System.Reflection;
 using System.Linq;
 using System.Text;
+using Moq;
 using Content.Client.UserInterface.Systems.Chat.Controls;
 using Content.Client.UserInterface.Systems.Chat.Widgets;
 using Content.Client.Stylesheets;
@@ -54,6 +55,7 @@ public sealed class ChatTextEditTest
                 Assert.That(initialInputHeight, Is.LessThanOrEqualTo(50), "Empty input must remain compact.");
                 Assert.That(chat.ChatInput.ChannelSelector.VerticalAlignment, Is.EqualTo(Control.VAlignment.Top));
                 Assert.That(chat.ChatInput.FilterButton.VerticalAlignment, Is.EqualTo(Control.VAlignment.Top));
+                CheckShortcutFocus();
                 var editor = chat.ChatInput.Input.Editor;
                 var pointer = new ScreenCoordinates(editor.GlobalPixelPosition + new Vector2(8, 8), ui.RootControl.Window.Id);
                 Assert.That(ui.MouseGetControl(pointer), Is.SameAs(editor), "Clicking the field must reach the text editor.");
@@ -103,6 +105,60 @@ public sealed class ChatTextEditTest
                 Layout();
                 Assert.That(chat.Rect.Bottom, Is.EqualTo(bottom).Within(1));
                 Assert.That(chat.ChatInput.Size.Y, Is.EqualTo(initialInputHeight).Within(1));
+
+                void CheckShortcutFocus()
+                {
+                    var windowField = typeof(WindowRoot).GetField("<Window>k__BackingField", BindingFlags.Instance | BindingFlags.NonPublic)!;
+                    var original = ui.RootControl.Window;
+                    var window = new Mock<IClydeWindow>();
+                    window.SetupGet(value => value.Id).Returns(original.Id);
+                    window.SetupGet(value => value.RenderTarget).Returns(original.RenderTarget);
+                    window.SetupGet(value => value.Size).Returns(original.Size);
+                    window.SetupGet(value => value.ContentScale).Returns(original.ContentScale);
+                    var acceptingText = false;
+                    window.Setup(value => value.TextInputStart()).Callback(() => acceptingText = true);
+                    window.Setup(value => value.TextInputStop()).Callback(() => acceptingText = false);
+                    ui.ReleaseKeyboardFocus();
+                    windowField.SetValue(ui.RootControl, window.Object);
+                    try
+                    {
+                        for (var attempt = 0; attempt < 2; attempt++)
+                        {
+                            chat.Focus(); // The actual FocusChat / T path, without a mouse click.
+                            Assert.That(ui.KeyboardFocused, Is.SameAs(chat.ChatInput.Input.Editor));
+                            Type("t");
+                            Assert.That(chat.ChatInput.Input.Text, Is.Empty, "The opening key must not become message text.");
+                            Layout();
+                            Assert.That(acceptingText, Is.True, "The native window must accept text after shortcut focus.");
+                            Type("Текст после T");
+                            Assert.That(chat.ChatInput.Input.Text, Is.EqualTo("Текст после T"));
+                            chat.ChatInput.Input.Clear();
+                            chat.ChatInput.Input.ReleaseKeyboardFocus();
+                            Assert.That(acceptingText, Is.False);
+                        }
+                        chat.Focus();
+                        chat.ChatInput.Input.ReleaseKeyboardFocus();
+                        Layout();
+                        Assert.That(acceptingText, Is.False, "Closing chat before the next frame must not restart native input.");
+                    }
+                    finally
+                    {
+                        ui.ReleaseKeyboardFocus();
+                        windowField.SetValue(ui.RootControl, original);
+                    }
+
+                    void Type(string text)
+                    {
+                        // OS text events are emitted only after TextInputStart, unlike direct editor events.
+                        if (!acceptingText)
+                            return;
+                        typeof(TextEdit).GetMethod("TextEntered", BindingFlags.Instance | BindingFlags.NonPublic)!
+                            .Invoke(chat.ChatInput.Input.Editor, new object[]
+                            {
+                                new GUITextEnteredEventArgs(chat.ChatInput.Input.Editor, new TextEnteredEventArgs(text))
+                            });
+                    }
+                }
 
                 void Layout()
                 {
@@ -197,10 +253,82 @@ public sealed class ChatTextEditTest
                 Layout(240);
                 input.CursorPosition = draft.Length;
                 Press(EngineKeyFunctions.TextCursorUp);
-                Assert.That(input.Text, Is.EqualTo(draft), "Moving within a multiline draft must not replace it with history.");
-                Assert.That(input.CursorPosition, Is.LessThan(draft.Length));
+                Assert.That(input.Text, Is.EqualTo(longWord), "Physical Up must recall history even when the draft wraps.");
+                Assert.That(input.CursorPosition, Is.EqualTo(longWord.Length));
+                Press(EngineKeyFunctions.TextCursorUp);
+                Assert.That(input.Text, Is.EqualTo(longWord), "Up at the oldest entry must not change it.");
                 Press(EngineKeyFunctions.TextCursorDown);
+                Assert.That(input.Text, Is.EqualTo(draft), "Down past the latest entry must restore the unsent draft.");
                 Assert.That(input.CursorPosition, Is.EqualTo(draft.Length));
+                Press(EngineKeyFunctions.TextCursorDown);
+                Assert.That(input.Text, Is.EqualTo(draft));
+
+                input.SetText("Сообщение один");
+                Press(EngineKeyFunctions.TextSubmit);
+                input.SetText("Сообщение два");
+                Press(EngineKeyFunctions.TextSubmit);
+                input.SetText(draft);
+                Press(EngineKeyFunctions.TextCursorUp);
+                Assert.That(input.Text, Is.EqualTo("Сообщение два"));
+                Press(EngineKeyFunctions.TextCursorUp);
+                Assert.That(input.Text, Is.EqualTo("Сообщение один"));
+                Press(EngineKeyFunctions.TextCursorDown);
+                Assert.That(input.Text, Is.EqualTo("Сообщение два"));
+                Press(EngineKeyFunctions.TextCursorDown);
+                Assert.That(input.Text, Is.EqualTo(draft));
+
+                input.CursorPosition = draft.Length / 2;
+                Press(EngineKeyFunctions.TextCursorBegin);
+                Assert.That(input.CursorPosition, Is.Zero, "Home addresses the whole message, not its visual line.");
+                Press(EngineKeyFunctions.TextCursorEnd);
+                Assert.That(input.CursorPosition, Is.EqualTo(draft.Length));
+                Press(EngineKeyFunctions.TextCursorSelectBegin);
+                Assert.That(input.CursorPosition, Is.Zero);
+                Assert.That(input.SelectionStart, Is.EqualTo(draft.Length));
+                Press(EngineKeyFunctions.TextCursorBegin);
+                Press(EngineKeyFunctions.TextCursorSelectEnd);
+                Assert.That(input.Editor.SelectionLength, Is.EqualTo(draft.Length));
+                Press(EngineKeyFunctions.TextBackspace);
+                Assert.That(input.Text, Is.Empty);
+
+                foreach (var word in new[] { "второе", "𐐀слово", "..." })
+                {
+                    input.SetText("первое " + word);
+                    input.CursorPosition = input.Text.Length;
+                    Press(EngineKeyFunctions.TextWordBackspace);
+                    Assert.That(input.Text, Is.EqualTo("первое "), "Ctrl+Backspace must delete a word at the end of the message.");
+                    Press(EngineKeyFunctions.TextWordBackspace);
+                    Assert.That(input.Text, Is.Empty);
+                }
+                input.SetText("первое второе");
+                input.CursorPosition = 0;
+                Press(EngineKeyFunctions.TextWordDelete);
+                Assert.That(input.Text, Is.EqualTo(" второе"));
+                Press(EngineKeyFunctions.TextCursorRight);
+                Assert.That(input.CursorPosition, Is.EqualTo(1));
+                Press(EngineKeyFunctions.TextCursorLeft);
+                Assert.That(input.CursorPosition, Is.Zero);
+
+                var longHistory = new string('я', 2000);
+                input.SetText(longHistory);
+                Press(EngineKeyFunctions.TextSubmit);
+                input.Clear();
+                Layout(240);
+                Press(EngineKeyFunctions.TextCursorUp);
+                Layout(240);
+                Assert.That(input.Text, Is.EqualTo(longHistory));
+                Assert.That(scrollBar.Value, Is.GreaterThan(0), "Recalling a long message must reveal its end and caret.");
+                Press(EngineKeyFunctions.TextCursorBegin);
+                Layout(240);
+                Assert.That(scrollBar.Value, Is.Zero);
+                Press(EngineKeyFunctions.TextCursorEnd);
+                Layout(240);
+                Assert.That(scrollBar.Value, Is.GreaterThan(0));
+                var glyphWidth = new MeasuredFont().GetCharMetrics(new Rune('а'), input.UIScale)!.Value.Advance / input.UIScale;
+                CheckDoubleClick("первое второе", new Vector2(9 * glyphWidth, 3), "второе");
+                CheckDoubleClick("первое\nвторое", new Vector2(2 * glyphWidth, lineHeight + 3), "второе");
+                CheckDoubleClick("𐐀слово хвост", new Vector2(2 * glyphWidth, 3), "𐐀слово");
+                CheckDoubleClick("кофе\u0301 рядом", new Vector2(2 * glyphWidth, 3), "кофе\u0301");
                 input.ReleaseKeyboardFocus();
                 Assert.That(input.Editor.HasKeyboardFocus(), Is.False);
                 input.Clear();
@@ -209,6 +337,34 @@ public sealed class ChatTextEditTest
                 Assert.That(input.DesiredSize.Y, Is.EqualTo(singleHeight).Within(1));
                 Assert.That(input.CursorPosition, Is.Zero);
                 Assert.That(input.SelectionStart, Is.Zero);
+
+                void CheckDoubleClick(string text, Vector2 position, string word)
+                {
+                    input.SetText(text);
+                    Layout(240);
+                    Click();
+                    Assert.That(input.SelectionStart, Is.EqualTo(input.CursorPosition), "A single click must only move the caret.");
+                    Click();
+                    var start = Math.Min(input.CursorPosition, input.SelectionStart);
+                    var length = Math.Abs(input.CursorPosition - input.SelectionStart);
+                    Assert.That(input.Text.Substring(start, length), Is.EqualTo(word));
+                    typeof(TextEdit).GetMethod("TextEntered", BindingFlags.Instance | BindingFlags.NonPublic)!
+                        .Invoke(input.Editor, new object[] { new GUITextEnteredEventArgs(input.Editor, new TextEnteredEventArgs("замена")) });
+                    Assert.That(input.Text, Is.EqualTo(text.Replace(word, "замена")), "Typing must replace the selected word.");
+
+                    void Click()
+                    {
+                        foreach (var state in new[] { BoundKeyState.Down, BoundKeyState.Up })
+                        {
+                            var pointer = new ScreenCoordinates(input.Editor.GlobalPixelPosition + position * input.UIScale, root.Window.Id);
+                            var args = new GUIBoundKeyEventArgs(EngineKeyFunctions.UIClick, state, pointer,
+                                false, position, position * input.UIScale);
+                            typeof(TextEdit).GetMethod(state == BoundKeyState.Down ? "KeyBindDown" : "KeyBindUp",
+                                    BindingFlags.Instance | BindingFlags.NonPublic)!
+                                .Invoke(input.Editor, new object[] { args });
+                        }
+                    }
+                }
 
                 void Layout(float width)
                 {

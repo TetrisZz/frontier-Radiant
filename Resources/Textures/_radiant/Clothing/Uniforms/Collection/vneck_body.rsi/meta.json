@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from https://github.com/BlueMoon-Labs/BlueMoon-Station/tree/e2893044ccf47cac9bf6d26d7065e215d4922022. Original authors retain their copyright. States: silky_body_alt. Sources: modular_bluemoon/fluffs/icons/mob/clothing/under.dmi, modular_bluemoon/fluffs/icons/mob/clothing/under_digi.dmi, modular_bluemoon/fluffs/icons/obj/clothing/under.dmi. Native layers and default palettes converted to RSI; additional palette variants prepared for Radiant.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon",
+      "directions": 4
+    },
+    {
+      "name": "equipped-INNERCLOTHING",
+      "directions": 4
+    },
+    {
+      "name": "equipped-INNERCLOTHING-reptilian",
+      "directions": 4
+    },
+    {
+      "name": "equipped-INNERCLOTHING-vulpkanin",
+      "directions": 4
+    },
+    {
+      "name": "equipped-INNERCLOTHING-tajaran",
+      "directions": 4
+    },
+    {
+      "name": "equipped-INNERCLOTHING-feroxi",
+      "directions": 4
+    }
+  ]
+}

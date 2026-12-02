@@ -560,7 +560,8 @@
     sprite: Clothing/Uniforms/Jumpskirt/janimaid.rsi
   - type: Clothing
     sprite: Clothing/Uniforms/Jumpskirt/janimaid.rsi
-
+  - type: StaticPrice
+    vendPrice: 700
 - type: entity
   parent: ClothingUniformSkirtBase
   id: ClothingUniformJumpskirtJanimaidmini
@@ -571,7 +572,8 @@
     sprite: Clothing/Uniforms/Jumpskirt/janimaidmini.rsi
   - type: Clothing
     sprite: Clothing/Uniforms/Jumpskirt/janimaidmini.rsi
-
+  - type: StaticPrice
+    vendPrice: 700
 - type: entity
   parent: ClothingUniformSkirtBase
   id: ClothingUniformJumpskirtLawyerRed
