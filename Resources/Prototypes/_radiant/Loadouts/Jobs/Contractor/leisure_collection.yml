@@ -1,0 +1,132 @@
+- type: loadout
+  id: ContractorClothingUniformRadiantLaceWingDress
+  price: 200
+  equipment:
+    jumpsuit: ClothingUniformRadiantLaceWingDress
+  groupBy: dresses
+- type: loadout
+  id: ContractorClothingUniformRadiantAsymmetricSkirt
+  price: 200
+  equipment:
+    jumpsuit: ClothingUniformRadiantAsymmetricSkirt
+  groupBy: dresses
+- type: loadout
+  id: ContractorClothingUniformRadiantAsymmetricSkirtWhite
+  price: 200
+  equipment:
+    jumpsuit: ClothingUniformRadiantAsymmetricSkirtWhite
+  groupBy: dresses
+- type: loadout
+  id: ContractorClothingUniformRadiantAsymmetricSkirtBlack
+  price: 200
+  equipment:
+    jumpsuit: ClothingUniformRadiantAsymmetricSkirtBlack
+  groupBy: dresses
+- type: loadout
+  id: ContractorClothingUniformRadiantGildedDress
+  price: 200
+  equipment:
+    jumpsuit: ClothingUniformRadiantGildedDress
+  groupBy: dresses
+- type: loadout
+  id: ContractorClothingUniformRadiantOpenMaidDress
+  price: 700
+  equipment:
+    jumpsuit: ClothingUniformRadiantOpenMaidDress
+  groupBy: "GorichnayaJumpsuits"
+- type: loadout
+  id: ContractorClothingUniformRadiantFloralSundress
+  price: 200
+  equipment:
+    jumpsuit: ClothingUniformRadiantFloralSundress
+  groupBy: dresses
+- type: loadout
+  id: ContractorClothingUniformRadiantTavernCorsetDress
+  price: 200
+  equipment:
+    jumpsuit: ClothingUniformRadiantTavernCorsetDress
+  groupBy: dresses
+- type: loadout
+  id: ContractorClothingUniformRadiantWhiteSundress
+  price: 200
+  equipment:
+    jumpsuit: ClothingUniformRadiantWhiteSundress
+  groupBy: dresses
+- type: loadout
+  id: ContractorClothingUniformRadiantEveningRedDress
+  price: 200
+  equipment:
+    jumpsuit: ClothingUniformRadiantEveningRedDress
+  groupBy: dresses
+- type: loadout
+  id: ContractorClothingUniformRadiantPatternedBlackKimono
+  price: 200
+  equipment:
+    jumpsuit: ClothingUniformRadiantPatternedBlackKimono
+  groupBy: dresses
+- type: loadout
+  id: ContractorClothingUniformRadiantBlackQipao
+  price: 200
+  equipment:
+    jumpsuit: ClothingUniformRadiantBlackQipao
+  groupBy: dresses
+- type: loadout
+  id: ContractorClothingUniformRadiantTraditionalKimono
+  price: 200
+  equipment:
+    jumpsuit: ClothingUniformRadiantTraditionalKimono
+  groupBy: dresses
+- type: loadout
+  id: ContractorClothingUniformRadiantTwoToneKimono
+  price: 200
+  equipment:
+    jumpsuit: ClothingUniformRadiantTwoToneKimono
+  groupBy: dresses
+- type: loadout
+  id: ContractorClothingUniformRadiantStripedTracksuit
+  price: 200
+  equipment:
+    jumpsuit: ClothingUniformRadiantStripedTracksuit
+  groupBy: CasualJumpsuits
+- type: loadout
+  id: ContractorClothingUniformRadiantLaceMaidDress
+  price: 700
+  equipment:
+    jumpsuit: ClothingUniformRadiantLaceMaidDress
+  groupBy: "GorichnayaJumpsuits"
+- type: loadout
+  id: ContractorClothingUniformRadiantStageLeotard
+  price: 200
+  equipment:
+    jumpsuit: ClothingUniformRadiantStageLeotard
+  groupBy: "dresses"
+- type: loadout
+  id: ContractorClothingUniformRadiantLightStageLeotard
+  price: 200
+  equipment:
+    jumpsuit: ClothingUniformRadiantLightStageLeotard
+  groupBy: "dresses"
+- type: loadout
+  id: ContractorClothingOuterRadiantBathrobe
+  price: 200
+  equipment:
+    outerClothing: ClothingOuterRadiantBathrobe
+  groupBy: OuterCoats
+- type: loadout
+  id: ContractorClothingUniformRadiantGreenYukata
+  price: 200
+  equipment:
+    jumpsuit: ClothingUniformRadiantGreenYukata
+  groupBy: dresses
+- type: loadout
+  id: ContractorClothingUniformRadiantWhiteYukata
+  price: 200
+  equipment:
+    jumpsuit: ClothingUniformRadiantWhiteYukata
+  groupBy: dresses
+- type: loadout
+  id: ContractorClothingUniformRadiantClassicMaidDress
+  price: 700
+  equipment:
+    jumpsuit: ClothingUniformRadiantClassicMaidDress
+  groupBy: "GorichnayaJumpsuits"

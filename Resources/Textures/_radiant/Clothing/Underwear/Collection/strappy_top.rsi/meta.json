@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from https://github.com/BlueMoon-Labs/BlueMoon-Station/tree/e2893044ccf47cac9bf6d26d7065e215d4922022. Original authors retain their copyright. States: bra_LIZARED. Sources: modular_sand/icons/mob/clothing/underwear.dmi, modular_sand/icons/mob/clothing/underwear_digi.dmi. Native layers and default palettes converted to RSI; additional palette variants prepared for Radiant.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon",
+      "directions": 4
+    },
+    {
+      "name": "equipped-UNDERWEART",
+      "directions": 4
+    },
+    {
+      "name": "equipped-UNDERWEART-reptilian",
+      "directions": 4
+    },
+    {
+      "name": "equipped-UNDERWEART-vulpkanin",
+      "directions": 4
+    },
+    {
+      "name": "equipped-UNDERWEART-tajaran",
+      "directions": 4
+    },
+    {
+      "name": "equipped-UNDERWEART-feroxi",
+      "directions": 4
+    }
+  ]
+}

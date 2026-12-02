@@ -1,0 +1,57 @@
+- type: entity
+  parent: ClothingOuterBase
+  id: ClothingOuterRadiantBathrobe
+  name: bathrobe
+  description: Мягкий банный халат с поясом.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/OuterClothing/Collection/bathrobe.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/OuterClothing/Collection/bathrobe.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1500
+- type: entity
+  parent: ClothingOuterBase
+  id: ClothingOuterRadiantWornRobe
+  name: weathered robe
+  description: Тёмная мантия с потёртой тканью и контрастной отделкой.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/OuterClothing/Collection/worn_robe.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/OuterClothing/Collection/worn_robe.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1500
+- type: entity
+  parent: ClothingOuterBase
+  id: ClothingOuterRadiantTrackJacket
+  name: track jacket
+  description: Лёгкая спортивная куртка с контрастными полосами.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/OuterClothing/Collection/track_jacket.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/OuterClothing/Collection/track_jacket.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1500
+- type: entity
+  parent: ClothingOuterBase
+  id: ClothingOuterRadiantSharkSuit
+  name: shark costume
+  description: Мягкий костюм акулы со спинным плавником и убирающимся капюшоном.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/OuterClothing/Collection/shark_suit.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/OuterClothing/Collection/shark_suit.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1500
+  - type: ToggleableClothing
+    clothingPrototype: ClothingHeadRadiantSharkHood
+  - type: ContainerContainer
+    containers:
+      toggleable-clothing: !type:ContainerSlot {}

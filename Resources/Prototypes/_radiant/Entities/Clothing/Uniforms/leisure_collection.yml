@@ -1,0 +1,473 @@
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantLaceWingDress
+  name: light openwork dress
+  description: Светлый наряд с ажурной отделкой и широкими рукавами.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/lace_wing_dress.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/lace_wing_dress.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1500
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantAsymmetricSkirt
+  name: asymmetric skirt outfit
+  description: Современный наряд с асимметричным подолом и боковым разрезом.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/asymmetric_skirt.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/asymmetric_skirt.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1500
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantAsymmetricSkirtWhite
+  name: asymmetric skirt outfit
+  description: Современный наряд с асимметричным подолом и боковым разрезом.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/asymmetric_skirt_white.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/asymmetric_skirt_white.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1500
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantAsymmetricSkirtBlack
+  name: asymmetric skirt outfit
+  description: Современный наряд с асимметричным подолом и боковым разрезом.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/asymmetric_skirt_black.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/asymmetric_skirt_black.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1500
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantGildedDress
+  name: gold-trimmed dress
+  description: Нарядное платье с золотой отделкой и контрастными складками.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/gilded_dress.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/gilded_dress.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1500
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantOpenMaidDress
+  name: open maid outfit
+  description: Короткий костюм горничной с фартуком и открытыми плечами.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/open_maid_dress.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/open_maid_dress.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 700
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantFloralSundress
+  name: floral sundress
+  description: Лёгкий летний сарафан с небольшим цветочным узором.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/floral_sundress.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/floral_sundress.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1500
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantTavernCorsetDress
+  name: bodice dress
+  description: Тавернное платье со светлой блузкой и контрастным корсажем.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/tavern_corset_dress.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/tavern_corset_dress.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1500
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantWhiteSundress
+  name: white sundress
+  description: Простой белый сарафан для тёплой погоды.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/white_sundress.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/white_sundress.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1500
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantEveningRedDress
+  name: red evening dress
+  description: Элегантное красное платье с асимметричным разрезом.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/evening_red_dress.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/evening_red_dress.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1500
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantPatternedBlackKimono
+  name: patterned black kimono
+  description: Чёрное кимоно с узорчатой отделкой и широким поясом.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/patterned_black_kimono.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/patterned_black_kimono.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1500
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantBlackQipao
+  name: black high-collar dress
+  description: Чёрное платье с высоким воротником и традиционными застёжками.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/black_qipao.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/black_qipao.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1500
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantTraditionalKimono
+  name: traditional kimono
+  description: Традиционный наряд со свободными рукавами и широким поясом.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/traditional_kimono.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/traditional_kimono.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1500
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantTwoToneKimono
+  name: two-tone kimono
+  description: Кимоно с контрастным поясом и двухцветной отделкой.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/two_tone_kimono.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/two_tone_kimono.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1500
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantOpenLatexBodysuit
+  name: open latex bodysuit
+  description: Открытое боди из мягкого глянцевого материала.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/open_latex_bodysuit.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/open_latex_bodysuit.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1500
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantStripedTracksuit
+  name: striped tracksuit
+  description: Спортивный костюм с контрастными полосами.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/striped_tracksuit.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/striped_tracksuit.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1500
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantLaceMaidDress
+  name: lace maid outfit
+  description: Костюм горничной с аккуратным фартуком и кружевной отделкой.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/lace_maid_dress.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/lace_maid_dress.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 700
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantStageLeotard
+  name: "red stage dress"
+  description: "A red stage dress for performances."
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/stage_leotard.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/stage_leotard.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1500
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantLightStageLeotard
+  name: "light stage dress"
+  description: "A light-coloured stage dress for performances."
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/light_stage_leotard.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/light_stage_leotard.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1500
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantBunnyBlack
+  name: bunny stage outfit
+  description: Сценический костюм с декоративным воротником.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/bunny_black.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/bunny_black.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 700
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantBunnyBlue
+  name: bunny stage outfit
+  description: Сценический костюм с декоративным воротником.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/bunny_blue.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/bunny_blue.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 700
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantBunnyOpen
+  name: bunny stage outfit
+  description: Сценический костюм с декоративным воротником.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/bunny_open.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/bunny_open.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 700
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantBunnyRed
+  name: bunny stage outfit
+  description: Сценический костюм с декоративным воротником.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/bunny_red.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/bunny_red.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 700
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantTankSwimsuit
+  name: tank-top swimsuit
+  description: Купальный комплект с облегающим топом.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/tank_swimsuit.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/tank_swimsuit.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1500
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantVNeckBody
+  name: V-neck bodysuit
+  description: Облегающее боди с глубоким V-образным вырезом.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/vneck_body.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/vneck_body.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1500
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantWhiteSwimsuit
+  name: "dark blue two-piece swimsuit"
+  description: "A dark blue two-piece swimsuit for relaxing by the water."
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/white_swimsuit.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/white_swimsuit.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1500
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantGreenYukata
+  name: green yukata
+  description: Лёгкая зелёная юката с поясом.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/green_yukata.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/green_yukata.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1500
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantWhiteYukata
+  name: "light yukata"
+  description: "A light-coloured cotton yukata with a sash."
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/white_yukata.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/white_yukata.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1500
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantClassicMaidDress
+  name: classic maid outfit
+  description: Классический костюм горничной со светлым фартуком.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/classic_maid_dress.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/classic_maid_dress.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 700
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantFittedTshirt
+  name: "bodysuit"
+  description: "A thin, fitted bodysuit with short sleeves."
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/fitted_tshirt.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/fitted_tshirt.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1500
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantSoftBodysuit
+  name: soft bodysuit
+  description: Мягкий облегающий наряд для отдыха.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/soft_bodysuit.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/soft_bodysuit.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1000
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantSleepwear
+  name: sleepwear
+  description: Мягкий облегающий наряд для отдыха.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/sleepwear.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/sleepwear.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1000
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantClassicSwimsuit
+  name: classic swimsuit
+  description: Мягкий облегающий наряд для отдыха.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/classic_swimsuit.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/classic_swimsuit.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1000
+
+- type: entity
+  parent: ClothingUniformRadiantClassicSwimsuit
+  id: ClothingUniformRadiantClassicSwimsuitBlack
+  name: black classic swimsuit
+  description: A black one-piece swimsuit.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/classic_swimsuit_black.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/classic_swimsuit_black.rsi
+
+- type: entity
+  parent: ClothingUniformRadiantClassicSwimsuit
+  id: ClothingUniformRadiantClassicSwimsuitRed
+  name: red classic swimsuit
+  description: A red one-piece swimsuit.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/classic_swimsuit_red.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/classic_swimsuit_red.rsi
+
+- type: entity
+  parent: ClothingUniformRadiantClassicSwimsuit
+  id: ClothingUniformRadiantClassicSwimsuitPink
+  name: pink classic swimsuit
+  description: A pink one-piece swimsuit.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/classic_swimsuit_pink.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/classic_swimsuit_pink.rsi
+
+- type: entity
+  parent: ClothingUniformRadiantClassicSwimsuit
+  id: ClothingUniformRadiantClassicSwimsuitBlue
+  name: blue classic swimsuit
+  description: A blue one-piece swimsuit.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Collection/classic_swimsuit_blue.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Collection/classic_swimsuit_blue.rsi

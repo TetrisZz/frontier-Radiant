@@ -6,6 +6,7 @@ using System.Numerics;
 using System.Threading.Tasks;
 using Content.Server.Chemistry.Components;
 using Content.Server.Database;
+using Content.Server.GameTicking;
 using Content.Server.Maps;
 using Content.Server.Power.Components;
 using Content.Server.Research.Systems;
@@ -134,8 +135,9 @@ public sealed class PersistentMachineTest
                 Transfer(ordinary, visitor, new ReagentId("Water", null));
                 Assert.That(Buffer(ordinary).GetTotalPrototypeQuantity("Water"), Is.EqualTo(FixedPoint2.New(1000)), "Ordinary machines have the same per-type limit.");
                 Assert.That(ordinaryContents.Volume, Is.EqualTo(FixedPoint2.New(500)));
-                saveLibrary = em.System<PersistentMachineSystem>().SaveNow(library);
-                saveChem = em.System<PersistentMachineSystem>().SaveNow(chem);
+                em.EventBus.RaiseEvent(EventSource.Local, new GameRunLevelChangedEvent(GameRunLevel.InRound, GameRunLevel.PostRound));
+                saveLibrary = em.System<PersistentMachineSystem>().WaitForWritesAsync();
+                saveChem = saveLibrary;
             });
             await Task.WhenAll(saveLibrary, saveChem);
             var database = pair.Server.ResolveDependency<IServerDbManager>();
@@ -171,10 +173,11 @@ public sealed class PersistentMachineTest
                 var eject = new BlueprintLibraryEjectMessage(em.GetNetEntity(blueprint)) { Actor = acorp };
                 em.EventBus.RaiseLocalEvent(library, eject);
                 Assert.That(container.ContainedEntities, Is.Empty);
-                saveLibrary = em.System<PersistentMachineSystem>().SaveNow(library);
+                em.EventBus.RaiseEvent(EventSource.Local, new GameRunLevelChangedEvent(GameRunLevel.InRound, GameRunLevel.PostRound));
+                saveLibrary = em.System<PersistentMachineSystem>().WaitForWritesAsync();
             });
             await saveLibrary;
-            Assert.That((await database.GetMachineStorageAsync(libraryKey))!.Payload, Does.Not.Contain("persistent-blueprint-instance"), "Removing a blueprint must update its database record.");
+            Assert.That((await database.GetMachineStorageAsync(libraryKey))!.Payload, Does.Not.Contain("persistent-blueprint-instance"), "Normal round end commits the removed blueprint.");
 
             EntityUid Spawn(string prototype, string key)
             {

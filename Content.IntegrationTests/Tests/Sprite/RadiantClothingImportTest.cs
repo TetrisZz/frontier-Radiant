@@ -29,6 +29,8 @@ public sealed class RadiantClothingImportTest
                 "ClothingUniformRadiantWhiteTshirt", "ClothingUniformRadiantGrayTshirt",
                 "ClothingUniformRadiantSlimBodyShorts", "ClothingOuterCoatOccult",
                 "ClothingUnderwearBottomRadiantStriped", "ClothingUnderwearBottomRadiantBee",
+                "ClothingUniformRadiantTavernDress",
+                "ClothingUniformRadiantKimonoBlack", "ClothingUniformRadiantKimonoRed",
                 "DisposableVapeBlack", "DisposableVapeBlue", "DisposableVapeGreen", "DisposableVapeOrange",
                 "DisposableVapePurple", "DisposableVapeRed", "DisposableVapeWhite", "DisposableVapeYellow",
             })
@@ -89,6 +91,8 @@ public sealed class RadiantClothingImportTest
             {
                 "ClothingUniformRadiantWhiteTshirt", "ClothingUniformRadiantGrayTshirt",
                 "ClothingUniformRadiantSlimBodyShorts", "ClothingOuterCoatOccult",
+                "ClothingUniformRadiantTavernDress",
+                "ClothingUniformRadiantKimonoBlack", "ClothingUniformRadiantKimonoRed",
             })
             {
                 Assert.That(prototypes.HasIndex<EntityPrototype>(id), Is.True, id);
@@ -96,6 +100,17 @@ public sealed class RadiantClothingImportTest
                 Assert.That(amount, Is.EqualTo(uint.MaxValue), id);
             }
             TestContext.Out.WriteLine("HomkoMat inventory assertions completed");
+            var uniforms = prototypes.Index<LoadoutGroupPrototype>("ContractorJumpsuit");
+            foreach (var id in new[]
+            {
+                "ClothingUniformRadiantTavernDress",
+                "ClothingUniformRadiantKimonoBlack", "ClothingUniformRadiantKimonoRed",
+            })
+            {
+                var loadoutId = new ProtoId<LoadoutPrototype>("Contractor" + id);
+                Assert.That(uniforms.Loadouts, Does.Contain(loadoutId), id);
+                Assert.That(prototypes.Index(loadoutId).Equipment["jumpsuit"].Id, Is.EqualTo(id));
+            }
         });
         await pair.CleanReturnAsync();
     }

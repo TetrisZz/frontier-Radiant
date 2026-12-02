@@ -1,0 +1,19 @@
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadRadiantSharkHood
+  name: shark hood
+  description: Мягкий капюшон с декоративными акульими зубами.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Head/Collection/shark_hood.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Head/Collection/shark_hood.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1500
+  - type: HideLayerClothing
+    layers:
+      Hair: HEAD
+      Snout: HEAD
+      HeadTop: HEAD
+      HeadSide: HEAD

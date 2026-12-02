@@ -1647,10 +1647,10 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT2
-  price: 1000
+  price: 700
   equipment:
     jumpsuit: ClothingUniformJumpskirtJanimaid
-  groupBy: "UniformJumpskirts"
+  groupBy: "GorichnayaJumpsuits"
 
 - type: loadout
   id: ContractorClothingUniformJumpsuitSafari
@@ -2172,21 +2172,21 @@
 
 - type: loadout #Radiant Sector
   id: ContractorClothingUniformSpecialMaidRadiant
-  price: 500
+  price: 700
   equipment:
     jumpsuit: ClothingUniformSpecialMaidRadiant
   groupBy: "GorichnayaJumpsuits"
 
 - type: loadout #Radiant Sector
   id: ContractorClothingUniformJumpskirtDressTraditional
-  price: 500
+  price: 700
   equipment:
     jumpsuit: ClothingUniformJumpskirtDressTraditional
   groupBy: "GorichnayaJumpsuits"
 
 - type: loadout #Radiant Sector
   id: ContractorClothingUniformSpecialGorichnaya
-  price: 500
+  price: 700
   equipment:
     jumpsuit: ClothingUniformSpecialGorichnaya
   groupBy: "GorichnayaJumpsuits"

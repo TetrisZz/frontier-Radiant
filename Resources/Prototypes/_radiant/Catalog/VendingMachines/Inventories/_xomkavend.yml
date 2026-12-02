@@ -1,89 +1,247 @@
 - type: vendingMachineInventory
   id: XomkaVendInventory
   startingInventory:
-    ClothingUniformRadiantWhiteTshirt: 4294967295
-    ClothingUniformRadiantGrayTshirt: 4294967295
-    ClothingUniformRadiantSlimBodyShorts: 4294967295
-    ClothingOuterCoatOccult: 4294967295
-    ClothingOuterCoatSkeletonTuxedo: 4294967295
-    ClothingUniformCrimsonDress: 4294967295
-    ClothingUniformCorsetDressWhite: 4294967295
+    ClothingUniformRadiantClassicSwimsuit: 4294967295
+    ClothingUniformRadiantClassicSwimsuitBlack: 4294967295
+    ClothingUniformRadiantClassicSwimsuitRed: 4294967295
+    ClothingUniformRadiantClassicSwimsuitPink: 4294967295
+    ClothingUniformRadiantClassicSwimsuitBlue: 4294967295
     ClothingUniformCorsetDressBlue: 4294967295
-    ClothingNeckFurScarf: 4294967295
-    ClothingUniformRadiantBraskirt: 4294967295
-    ClothingUniformRadiantReallyBlackSuit: 4294967295
-    ClothingUniformRadiantBlackSuitFem: 4294967295
-    ClothingUniformRadiantReallyBlackSuitSkirt: 4294967295
-    ClothingUniformRadiantBlackSuitFemSkirt: 4294967295
-    ClothingUnderwearBottomRadiantStriped: 4294967295
-    ClothingUnderwearBottomRadiantBee: 4294967295
-
-    ClothingUniformJumpskirtDressRedTango: 4294967295 # Infinite
-    ClothingUniformJumpskirtBlackDress: 4294967295 # Infinite
-    ClothingUniformJumpskirtPinkDress: 4294967295 # Infinite
-    ClothingUniformJumpskirtSwimwearPink: 4294967295 # Infinite
-    ClothingUniformJumpskirtSwimwearRed: 4294967295 # Infinite
-    ClothingUniformJumpskirtGreenlok: 4294967295 # Infinite
-    ClothingUniformJumpskirtRedTurtleneck: 4294967295 # Infinite
-    ClothingUniformSpecialMaidRadiantSwimsuit: 4294967295 # Infinite
-    ClothingUniformSpecialSwimsuit1: 4294967295 # Infinite
-    ClothingUniformJumpskirtDressBlackTango: 4294967295 # Infinite
-    ClothingUniformJumpsuitGreenLok: 4294967295 # Infinite
-    ClothingUniformJumpskirtDressBlack: 4294967295 # Infinite
-    ClothingUniformJumpskirtFilTurtleneck: 4294967295 # Infinite
-    ClothingUniformJumpskirtBlueTurtleneck: 4294967295 # Infinite
-    ClothingUniformJumpsuitBlueLok: 4294967295 # Infinite
-    ClothingUniformJumpsuitFilLok: 4294967295 # Infinite
-    ClothingUniformJumpskirtDressTraditional: 4294967295 # Infinite
-    ClothingUniformJumpsuitRedLok: 4294967295 # Infinite
-    ClothingUniformJumpsuitRedSweatpants: 4294967295
+    ClothingUniformCorsetDressWhite: 4294967295
+    ClothingUniformCrimsonDress: 4294967295
+    ClothingUniformGothicLaceDress: 4294967295
+    ClothingUniformJumpskirtBlackDress: 4294967295
+    ClothingUniformJumpskirtBlueTurtleneck: 4294967295
+    ClothingUniformJumpskirtDressBlack: 4294967295
+    ClothingUniformJumpskirtDressBlackTango: 4294967295
+    ClothingUniformJumpskirtDressRedTango: 4294967295
+    ClothingUniformJumpskirtDressTraditional: 4294967295
+    ClothingUniformJumpskirtFilTurtleneck: 4294967295
+    ClothingUniformJumpskirtGothic: 4294967295
+    ClothingUniformJumpskirtGreenlok: 4294967295
+    ClothingUniformJumpskirtKimonoRS: 4294967295
+    ClothingUniformJumpskirtPinkDress: 4294967295
+    ClothingUniformJumpskirtRedTurtleneck: 4294967295
+    ClothingUniformRadiantKimonoBlack: 4294967295
+    ClothingUniformRadiantKimonoRed: 4294967295
+    ClothingUniformRadiantTavernDress: 4294967295
+    ClothingUniformSheyaDress: 4294967295
+    ClothingUniformSpecialGorichnaya: 4294967295
+    ClothingUniformSpecialMaidRadiant: 4294967295
+    ClothingUniformRadiantWhiteYukata: 4294967295
+    ClothingUniformRadiantAsymmetricSkirtWhite: 4294967295
+    ClothingUniformRadiantWhiteSundress: 4294967295
+    ClothingUniformRadiantTwoToneKimono: 4294967295
+    ClothingUniformRadiantGreenYukata: 4294967295
+    ClothingUniformRadiantAsymmetricSkirt: 4294967295
+    ClothingUniformRadiantClassicMaidDress: 4294967295
+    ClothingUniformRadiantEveningRedDress: 4294967295
+    ClothingUniformRadiantLaceMaidDress: 4294967295
+    ClothingUniformRadiantFloralSundress: 4294967295
+    ClothingUniformRadiantOpenMaidDress: 4294967295
+    ClothingUniformRadiantGildedDress: 4294967295
+    ClothingUniformRadiantTavernCorsetDress: 4294967295
+    ClothingUniformRadiantLaceWingDress: 4294967295
+    ClothingUniformRadiantTraditionalKimono: 4294967295
+    ClothingUniformRadiantBlackQipao: 4294967295
+    ClothingUniformRadiantPatternedBlackKimono: 4294967295
+    ClothingUniformRadiantAsymmetricSkirtBlack: 4294967295
+    ClothingUniformBoomaTurtleneck: 4294967295
     ClothingUniformJumpsuitBlackSweatpants: 4294967295
+    ClothingUniformJumpsuitBlueLok: 4294967295
     ClothingUniformJumpsuitBlueSweatpants: 4294967295
-    ClothingUniformSpecialMaidRadiant: 4294967295 # Infinite
-    ClothingOuterCoatRadiant: 4294967295 # Infinite
-    ClothingOuterCoatRadiantLong: 4294967295 # Infinite
-    ClothingUniformJumpsuitDungeonMaster: 4294967295 # Infinite
-    ClothingOuterCoatRadiantElite: 4294967295 # Infinite
-    ClothingUniformJumpskirtGothic: 4294967295 # Infinite
-    ClothingUniformJumpsuitSuitRed: 4294967295 # Infinite
-    ClothingUniformJumpsuitSuitrBlack: 4294967295 # Infinite
-    ClothingNeckMantleHunter: 4294967295 # Infinite
-    ClothingNeckMantleMercenary: 4294967295 # Infinite
-    ClothingBeltCombatWebbingScabbardFilled: 4294967295 # Infinite
-#    ClothingOuterArmorRS: 4294967295 # Infinite
-#    ClothingOuterHeavyArmorRS: 4294967295 # Infinite
-#    ClothingOuterRndRS: 4294967295 # Infinite
-#    ClothingOuterRNDRS: 4294967295 # Infinite
-    ClothingHandsGlovesLatexRS: 4294967295 # Infinite
-    ClothingUniformSpecialGorichnaya: 4294967295 # Infinite
+    ClothingUniformJumpsuitFilLok: 4294967295
+    ClothingUniformJumpsuitGreenLok: 4294967295
+    ClothingUniformJumpsuitRedLok: 4294967295
+    ClothingUniformJumpsuitRedSweatpants: 4294967295
+    ClothingUniformJumpsuitSuitrBlack: 4294967295
+    ClothingUniformJumpsuitSuitRed: 4294967295
+    ClothingUniformPajamasBlueStripe: 4294967295
+    ClothingUniformPajamasRedStripe: 4294967295
+    ClothingUniformRadiantBlackSuitFem: 4294967295
+    ClothingUniformRadiantBlackSuitFemSkirt: 4294967295
+    ClothingUniformRadiantBraskirt: 4294967295
+    ClothingUniformRadiantGrayTshirt: 4294967295
+    ClothingUniformRadiantReallyBlackSuit: 4294967295
+    ClothingUniformRadiantReallyBlackSuitSkirt: 4294967295
+    ClothingUniformRadiantSlimBodyShorts: 4294967295
+    ClothingUniformRadiantWhiteTshirt: 4294967295
+    ClothingUniformTuxedo: 4294967295
+    ClothingUniformRadiantFittedTshirt: 4294967295
+    ClothingUniformRadiantStripedTracksuit: 4294967295
+    ClothingUniformJumpsuitDungeonMaster: 4294967295
+    ClothingUniformRadiantBunnyRed: 4294967295
+    ClothingUniformRadiantBunnyOpen: 4294967295
+    ClothingUniformRadiantBunnyBlue: 4294967295
+    ClothingUniformRadiantBunnyBlack: 4294967295
+    ClothingUniformJumpskirtSwimwearPink: 4294967295
+    ClothingUniformJumpskirtSwimwearRed: 4294967295
+    ClothingUniformSpecialMaidRadiantSwimsuit: 4294967295
+    ClothingUniformSpecialSwimsuit1: 4294967295
+    ClothingUniformSyBlackSwimsuit: 4294967295
+    ClothingUniformRadiantWhiteSwimsuit: 4294967295
+    ClothingUniformRadiantVNeckBody: 4294967295
+    ClothingUniformRadiantTankSwimsuit: 4294967295
+    ClothingUniformRadiantLightStageLeotard: 4294967295
+    ClothingUniformRadiantStageLeotard: 4294967295
+    ClothingOuterCoatOccult: 4294967295
+    ClothingOuterCoatRadiant: 4294967295
+    ClothingOuterCoatRadiantElite: 4294967295
+    ClothingOuterCoatRadiantLong: 4294967295
+    ClothingOuterCoatSkeletonTuxedo: 4294967295
+    ClothingOuterDraculaCoat: 4294967295
+    ClothingOuterGothCoat: 4294967295
+    ClothingOuterGothicCoat: 4294967295
+    ClothingOuterSweaterFlower: 4294967295
+    ClothingOuterTailcoat: 4294967295
+    ClothingOuterWinterVSR93: 4294967295
+    ClothingOuterRadiantBathrobe: 4294967295
     ClothingShoesColorSandalsDeepBlack: 4294967295
-    ClothingShoesColorSandalsScarlet: 4294967295
-    ClothingShoesColorSandalsPink: 4294967295
-    ClothingShoesColorSandalsNeonPurple: 4294967295
     ClothingShoesColorSandalsMint: 4294967295
-    ClothingShoesDame: 4294967295 # Infinite
-    ClothingShoesDameDov: 4294967295 # Infinite
-    ClothingNeckBoomaPatch: 4294967295 # Infinite
-    ClothingNeckHateredsoulDogtagOne: 4294967295 # Infinite
-    ClothingNeckHateredsoulDogtagTwo: 4294967295 # Infinite
-    ClothingNeckBlackSoulCoat: 4294967295 # Infinite
-    ClothingUniformBoomaTurtleneck: 4294967295 # Infinite
-    ClothingUniformSheyaDress: 4294967295 # Infinite
-    ClothingUniformGothicLaceDress: 4294967295 # Infinite
-    ClothingUniformTuxedo: 4294967295 # Infinite
-    ClothingUniformJumpskirtKimonoRS: 4294967295 # Infinite
-    ClothingUniformSyBlackSwimsuit: 4294967295 # Infinite
-    ClothingEyesHypnoPink: 4294967295 # Infinite
-    ClothingEyesHypnoTeal: 4294967295 # Infinite
-    ClothingEyesKBlindfoldPink: 4294967295 # Infinite
-    ClothingEyesKBlindfoldTeal: 4294967295 # Infinite
-    ClothingEyesNiceGoggles: 4294967295 # Infinite
-    ClothingOuterSweaterFlower: 4294967295 # Infinite
-    ClothingOuterDraculaCoat: 4294967295 # Infinite
-    ClothingOuterGothCoat: 4294967295 # Infinite
-    ClothingOuterTailcoat: 4294967295 # Infinite
-    ClothingOuterGothicCoat: 4294967295 # Infinite
-    ClothingOuterWinterVSR93: 4294967295 # Infinite
-    ClothingUniformPajamasRedStripe: 4294967295 # Infinite
-    ClothingUniformPajamasBlueStripe: 4294967295 # Infinite
-
+    ClothingShoesColorSandalsNeonPurple: 4294967295
+    ClothingShoesColorSandalsPink: 4294967295
+    ClothingShoesColorSandalsScarlet: 4294967295
+    ClothingShoesDame: 4294967295
+    ClothingShoesDameDov: 4294967295
+    ClothingBeltCombatWebbingScabbardFilled: 4294967295
+    ClothingEyesHypnoPink: 4294967295
+    ClothingEyesHypnoTeal: 4294967295
+    ClothingEyesKBlindfoldPink: 4294967295
+    ClothingEyesKBlindfoldTeal: 4294967295
+    ClothingEyesNiceGoggles: 4294967295
+    ClothingHandsGlovesLatexRS: 4294967295
+    ClothingNeckBlackSoulCoat: 4294967295
+    ClothingNeckBoomaPatch: 4294967295
+    ClothingNeckFurScarf: 4294967295
+    ClothingNeckHateredsoulDogtagOne: 4294967295
+    ClothingNeckHateredsoulDogtagTwo: 4294967295
+    ClothingNeckMantleHunter: 4294967295
+    ClothingNeckMantleMercenary: 4294967295
+    ClothingUnderwearBottomRadiantBee: 4294967295
+    ClothingUnderwearBottomRadiantStriped: 4294967295
+  categories:
+    homkomat-category-dresses:
+    - ClothingUniformCorsetDressBlue
+    - ClothingUniformCorsetDressWhite
+    - ClothingUniformCrimsonDress
+    - ClothingUniformGothicLaceDress
+    - ClothingUniformJumpskirtBlackDress
+    - ClothingUniformJumpskirtBlueTurtleneck
+    - ClothingUniformJumpskirtDressBlack
+    - ClothingUniformJumpskirtDressBlackTango
+    - ClothingUniformJumpskirtDressRedTango
+    - ClothingUniformJumpskirtDressTraditional
+    - ClothingUniformJumpskirtFilTurtleneck
+    - ClothingUniformJumpskirtGothic
+    - ClothingUniformJumpskirtGreenlok
+    - ClothingUniformJumpskirtKimonoRS
+    - ClothingUniformJumpskirtPinkDress
+    - ClothingUniformJumpskirtRedTurtleneck
+    - ClothingUniformRadiantKimonoBlack
+    - ClothingUniformRadiantKimonoRed
+    - ClothingUniformRadiantTavernDress
+    - ClothingUniformSheyaDress
+    - ClothingUniformSpecialGorichnaya
+    - ClothingUniformSpecialMaidRadiant
+    - ClothingUniformRadiantWhiteYukata
+    - ClothingUniformRadiantAsymmetricSkirtWhite
+    - ClothingUniformRadiantWhiteSundress
+    - ClothingUniformRadiantTwoToneKimono
+    - ClothingUniformRadiantGreenYukata
+    - ClothingUniformRadiantAsymmetricSkirt
+    - ClothingUniformRadiantClassicMaidDress
+    - ClothingUniformRadiantEveningRedDress
+    - ClothingUniformRadiantLaceMaidDress
+    - ClothingUniformRadiantFloralSundress
+    - ClothingUniformRadiantOpenMaidDress
+    - ClothingUniformRadiantGildedDress
+    - ClothingUniformRadiantTavernCorsetDress
+    - ClothingUniformRadiantLaceWingDress
+    - ClothingUniformRadiantTraditionalKimono
+    - ClothingUniformRadiantBlackQipao
+    - ClothingUniformRadiantPatternedBlackKimono
+    - ClothingUniformRadiantAsymmetricSkirtBlack
+    - ClothingUniformRadiantLightStageLeotard
+    - ClothingUniformRadiantStageLeotard
+    homkomat-category-casual:
+    - ClothingUniformBoomaTurtleneck
+    - ClothingUniformJumpsuitBlackSweatpants
+    - ClothingUniformJumpsuitBlueLok
+    - ClothingUniformJumpsuitBlueSweatpants
+    - ClothingUniformJumpsuitFilLok
+    - ClothingUniformJumpsuitGreenLok
+    - ClothingUniformJumpsuitRedLok
+    - ClothingUniformJumpsuitRedSweatpants
+    - ClothingUniformJumpsuitSuitrBlack
+    - ClothingUniformJumpsuitSuitRed
+    - ClothingUniformPajamasBlueStripe
+    - ClothingUniformPajamasRedStripe
+    - ClothingUniformRadiantBlackSuitFem
+    - ClothingUniformRadiantBlackSuitFemSkirt
+    - ClothingUniformRadiantBraskirt
+    - ClothingUniformRadiantGrayTshirt
+    - ClothingUniformRadiantReallyBlackSuit
+    - ClothingUniformRadiantReallyBlackSuitSkirt
+    - ClothingUniformRadiantSlimBodyShorts
+    - ClothingUniformRadiantWhiteTshirt
+    - ClothingUniformTuxedo
+    - ClothingUniformRadiantFittedTshirt
+    - ClothingUniformRadiantStripedTracksuit
+    homkomat-category-costumes:
+    - ClothingUniformJumpsuitDungeonMaster
+    - ClothingUniformRadiantBunnyRed
+    - ClothingUniformRadiantBunnyOpen
+    - ClothingUniformRadiantBunnyBlue
+    - ClothingUniformRadiantBunnyBlack
+    homkomat-category-swimwear:
+    - ClothingUniformRadiantClassicSwimsuit
+    - ClothingUniformRadiantClassicSwimsuitBlack
+    - ClothingUniformRadiantClassicSwimsuitRed
+    - ClothingUniformRadiantClassicSwimsuitPink
+    - ClothingUniformRadiantClassicSwimsuitBlue
+    - ClothingUniformJumpskirtSwimwearPink
+    - ClothingUniformJumpskirtSwimwearRed
+    - ClothingUniformSpecialMaidRadiantSwimsuit
+    - ClothingUniformSpecialSwimsuit1
+    - ClothingUniformSyBlackSwimsuit
+    - ClothingUniformRadiantWhiteSwimsuit
+    - ClothingUniformRadiantVNeckBody
+    - ClothingUniformRadiantTankSwimsuit
+    - ClothingUnderwearBottomRadiantBee
+    - ClothingUnderwearBottomRadiantStriped
+    homkomat-category-outer:
+    - ClothingOuterCoatOccult
+    - ClothingOuterCoatRadiant
+    - ClothingOuterCoatRadiantElite
+    - ClothingOuterCoatRadiantLong
+    - ClothingOuterCoatSkeletonTuxedo
+    - ClothingOuterDraculaCoat
+    - ClothingOuterGothCoat
+    - ClothingOuterGothicCoat
+    - ClothingOuterSweaterFlower
+    - ClothingOuterTailcoat
+    - ClothingOuterWinterVSR93
+    - ClothingOuterRadiantBathrobe
+    homkomat-category-shoes:
+    - ClothingShoesColorSandalsDeepBlack
+    - ClothingShoesColorSandalsMint
+    - ClothingShoesColorSandalsNeonPurple
+    - ClothingShoesColorSandalsPink
+    - ClothingShoesColorSandalsScarlet
+    - ClothingShoesDame
+    - ClothingShoesDameDov
+    homkomat-category-accessories:
+    - ClothingBeltCombatWebbingScabbardFilled
+    - ClothingEyesHypnoPink
+    - ClothingEyesHypnoTeal
+    - ClothingEyesKBlindfoldPink
+    - ClothingEyesKBlindfoldTeal
+    - ClothingEyesNiceGoggles
+    - ClothingHandsGlovesLatexRS
+    - ClothingNeckBlackSoulCoat
+    - ClothingNeckBoomaPatch
+    - ClothingNeckFurScarf
+    - ClothingNeckHateredsoulDogtagOne
+    - ClothingNeckHateredsoulDogtagTwo
+    - ClothingNeckMantleHunter
+    - ClothingNeckMantleMercenary

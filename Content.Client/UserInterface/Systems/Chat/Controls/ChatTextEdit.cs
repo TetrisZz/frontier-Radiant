@@ -39,6 +39,7 @@ public sealed class ChatTextEdit : Control
     private TimeSpan? _lastClickTime;
     private Vector2? _lastClickPosition;
     private bool _selectWordOnRelease;
+    private bool? _scrollToEnd;
 
     public event Action? OnTextEntered;
     public event Action? OnTextChanged;
@@ -169,20 +170,64 @@ public sealed class ChatTextEdit : Control
             args.Handle();
             ForceSubmitText();
         }
-        else if (args.Function == EngineKeyFunctions.TextHistoryPrev && _historyIndex > 0)
+        else if (args.Function == EngineKeyFunctions.TextHistoryPrev || args.Function == EngineKeyFunctions.TextCursorUp)
         {
+            // Up/Down cursor bindings have higher priority than history bindings. Unlike
+            // HistoryLineEdit, TextEdit consumes them, so route the physical arrows here.
+            args.Handle();
+            if (_historyIndex <= 0)
+                return;
             if (_historyIndex == _history.Count)
                 _draft = Text;
             SetText(_history[--_historyIndex], true);
             CursorPosition = Text.Length;
-            args.Handle();
+            _scrollToEnd = true;
         }
-        else if (args.Function == EngineKeyFunctions.TextHistoryNext && _historyIndex < _history.Count)
+        else if (args.Function == EngineKeyFunctions.TextHistoryNext || args.Function == EngineKeyFunctions.TextCursorDown)
         {
+            args.Handle();
+            if (_historyIndex >= _history.Count)
+                return;
             _historyIndex++;
             SetText(_historyIndex == _history.Count ? _draft : _history[_historyIndex], true);
             CursorPosition = Text.Length;
+            _scrollToEnd = true;
+        }
+        else if (args.Function == EngineKeyFunctions.TextCursorBegin || args.Function == EngineKeyFunctions.TextCursorEnd ||
+                 args.Function == EngineKeyFunctions.TextCursorSelectBegin || args.Function == EngineKeyFunctions.TextCursorSelectEnd)
+        {
+            // Wrapping is visual: Home/End still address the whole message, as in LineEdit.
+            var anchor = SelectionStart;
+            CursorPosition = args.Function == EngineKeyFunctions.TextCursorBegin || args.Function == EngineKeyFunctions.TextCursorSelectBegin
+                ? 0 : Text.Length;
+            if (args.Function == EngineKeyFunctions.TextCursorSelectBegin || args.Function == EngineKeyFunctions.TextCursorSelectEnd)
+                SelectionStart = anchor;
+            _scrollToEnd = CursorPosition != 0;
+            InvalidateMeasure();
             args.Handle();
+        }
+        else if (args.Function == EngineKeyFunctions.TextWordBackspace && Editor.Editable &&
+                 SelectionStart == CursorPosition && CursorPosition > 0)
+        {
+            // TextEdit's unselected Ctrl+Backspace does nothing at the end of its text.
+            // Select the same previous word as LineEdit and let native editing delete it.
+            var start = CursorPosition;
+            using var runes = Rope.EnumerateRunesReverse(Editor.TextRope, start).GetEnumerator();
+            if (!runes.MoveNext()) return;
+            var category = WordClass(runes.Current);
+            do
+            {
+                var next = WordClass(runes.Current);
+                if (next != category)
+                {
+                    if (category != 0) break;
+                    category = next;
+                }
+                start -= runes.Current.Utf16SequenceLength;
+            } while (runes.MoveNext());
+            SelectionStart = start;
+
+            static int WordClass(Rune rune) => Rune.IsWhiteSpace(rune) ? 0 : Rune.IsLetterOrDigit(rune) ? 1 : 2;
         }
     }
 
@@ -302,6 +347,11 @@ public sealed class ChatTextEdit : Control
         // A short screen or a resized chat may provide less than the requested height.
         // Keep every line reachable instead of hiding the scrollbar based on the preferred height.
         _scrollBar.Visible = _lineCount * _lineHeight > Editor.Size.Y + 0.5f;
+        if (_scrollToEnd is { } end)
+        {
+            _scrollBar.Value = end ? Math.Max(0, _scrollBar.MaxValue - _scrollBar.Page) : 0;
+            _scrollToEnd = null;
+        }
         _measure.Arrange(UIBox2.FromDimensions(Vector2.Zero, Vector2.Zero));
         return finalSize;
     }

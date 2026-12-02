@@ -253,10 +253,77 @@ public sealed class ChatTextEditTest
                 Layout(240);
                 input.CursorPosition = draft.Length;
                 Press(EngineKeyFunctions.TextCursorUp);
-                Assert.That(input.Text, Is.EqualTo(draft), "Moving within a multiline draft must not replace it with history.");
-                Assert.That(input.CursorPosition, Is.LessThan(draft.Length));
+                Assert.That(input.Text, Is.EqualTo(longWord), "Physical Up must recall history even when the draft wraps.");
+                Assert.That(input.CursorPosition, Is.EqualTo(longWord.Length));
+                Press(EngineKeyFunctions.TextCursorUp);
+                Assert.That(input.Text, Is.EqualTo(longWord), "Up at the oldest entry must not change it.");
                 Press(EngineKeyFunctions.TextCursorDown);
+                Assert.That(input.Text, Is.EqualTo(draft), "Down past the latest entry must restore the unsent draft.");
                 Assert.That(input.CursorPosition, Is.EqualTo(draft.Length));
+                Press(EngineKeyFunctions.TextCursorDown);
+                Assert.That(input.Text, Is.EqualTo(draft));
+
+                input.SetText("Сообщение один");
+                Press(EngineKeyFunctions.TextSubmit);
+                input.SetText("Сообщение два");
+                Press(EngineKeyFunctions.TextSubmit);
+                input.SetText(draft);
+                Press(EngineKeyFunctions.TextCursorUp);
+                Assert.That(input.Text, Is.EqualTo("Сообщение два"));
+                Press(EngineKeyFunctions.TextCursorUp);
+                Assert.That(input.Text, Is.EqualTo("Сообщение один"));
+                Press(EngineKeyFunctions.TextCursorDown);
+                Assert.That(input.Text, Is.EqualTo("Сообщение два"));
+                Press(EngineKeyFunctions.TextCursorDown);
+                Assert.That(input.Text, Is.EqualTo(draft));
+
+                input.CursorPosition = draft.Length / 2;
+                Press(EngineKeyFunctions.TextCursorBegin);
+                Assert.That(input.CursorPosition, Is.Zero, "Home addresses the whole message, not its visual line.");
+                Press(EngineKeyFunctions.TextCursorEnd);
+                Assert.That(input.CursorPosition, Is.EqualTo(draft.Length));
+                Press(EngineKeyFunctions.TextCursorSelectBegin);
+                Assert.That(input.CursorPosition, Is.Zero);
+                Assert.That(input.SelectionStart, Is.EqualTo(draft.Length));
+                Press(EngineKeyFunctions.TextCursorBegin);
+                Press(EngineKeyFunctions.TextCursorSelectEnd);
+                Assert.That(input.Editor.SelectionLength, Is.EqualTo(draft.Length));
+                Press(EngineKeyFunctions.TextBackspace);
+                Assert.That(input.Text, Is.Empty);
+
+                foreach (var word in new[] { "второе", "𐐀слово", "..." })
+                {
+                    input.SetText("первое " + word);
+                    input.CursorPosition = input.Text.Length;
+                    Press(EngineKeyFunctions.TextWordBackspace);
+                    Assert.That(input.Text, Is.EqualTo("первое "), "Ctrl+Backspace must delete a word at the end of the message.");
+                    Press(EngineKeyFunctions.TextWordBackspace);
+                    Assert.That(input.Text, Is.Empty);
+                }
+                input.SetText("первое второе");
+                input.CursorPosition = 0;
+                Press(EngineKeyFunctions.TextWordDelete);
+                Assert.That(input.Text, Is.EqualTo(" второе"));
+                Press(EngineKeyFunctions.TextCursorRight);
+                Assert.That(input.CursorPosition, Is.EqualTo(1));
+                Press(EngineKeyFunctions.TextCursorLeft);
+                Assert.That(input.CursorPosition, Is.Zero);
+
+                var longHistory = new string('я', 2000);
+                input.SetText(longHistory);
+                Press(EngineKeyFunctions.TextSubmit);
+                input.Clear();
+                Layout(240);
+                Press(EngineKeyFunctions.TextCursorUp);
+                Layout(240);
+                Assert.That(input.Text, Is.EqualTo(longHistory));
+                Assert.That(scrollBar.Value, Is.GreaterThan(0), "Recalling a long message must reveal its end and caret.");
+                Press(EngineKeyFunctions.TextCursorBegin);
+                Layout(240);
+                Assert.That(scrollBar.Value, Is.Zero);
+                Press(EngineKeyFunctions.TextCursorEnd);
+                Layout(240);
+                Assert.That(scrollBar.Value, Is.GreaterThan(0));
                 var glyphWidth = new MeasuredFont().GetCharMetrics(new Rune('а'), input.UIScale)!.Value.Advance / input.UIScale;
                 CheckDoubleClick("первое второе", new Vector2(9 * glyphWidth, 3), "второе");
                 CheckDoubleClick("первое\nвторое", new Vector2(2 * glyphWidth, lineHeight + 3), "второе");

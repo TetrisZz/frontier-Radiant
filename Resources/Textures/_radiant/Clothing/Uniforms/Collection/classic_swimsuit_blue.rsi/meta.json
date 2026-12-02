@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from https://github.com/BlueMoon-Labs/BlueMoon-Station/tree/e2893044ccf47cac9bf6d26d7065e215d4922022. Original authors retain their copyright. States: swimsuit. Sources: modular_bluemoon/icons/mob/clothing/underwear.dmi, modular_bluemoon/icons/obj/clothing/underwear.dmi. Native layers and default palettes converted to RSI; additional palette variants prepared for Radiant. Palette variant blue (#357dc6) prepared for Radiant.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon"
+    },
+    {
+      "name": "equipped-INNERCLOTHING",
+      "directions": 4
+    }
+  ]
+}

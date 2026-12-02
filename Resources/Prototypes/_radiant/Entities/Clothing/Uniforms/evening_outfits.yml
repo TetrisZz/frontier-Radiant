@@ -1,0 +1,41 @@
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantTavernDress
+  name: elven tavern dress
+  description: A tavern outfit with a light blouse, a fitted bodice and a flowing skirt.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Jumpskirt/tavern_dress.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Jumpskirt/tavern_dress.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1500
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantKimonoBlack
+  name: black silk kimono
+  description: An elegant black kimono with a contrasting sash, suitable for festive occasions.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Jumpskirt/kimono_black.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Jumpskirt/kimono_black.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1500
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformRadiantKimonoRed
+  name: red silk kimono
+  description: An elegant red kimono with a patterned hem and a contrasting sash.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/Jumpskirt/kimono_red.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/Jumpskirt/kimono_red.rsi
+  - type: StaticPrice
+    price: 200
+    vendPrice: 1500

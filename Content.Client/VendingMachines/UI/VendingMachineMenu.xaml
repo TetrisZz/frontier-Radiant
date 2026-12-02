@@ -29,6 +29,7 @@
         </BoxContainer>
         <!-- End Frontier: balance -->
         <LineEdit Name="SearchBar" PlaceHolder="{Loc 'vending-machine-component-search-filter'}" HorizontalExpand="True"  Margin ="4 4"/>
+        <OptionButton Name="CategorySelector" Visible="False" HorizontalExpand="True" Margin="4 0 4 4" />
         <co:SearchListContainer Name="VendingContents" VerticalExpand="True" Margin="4 4"/>
          <!-- Footer -->
         <BoxContainer Orientation="Vertical">

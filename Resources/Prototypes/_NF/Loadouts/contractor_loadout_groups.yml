@@ -2,6 +2,27 @@
   id: ContractorJumpsuit
   name: loadout-group-contractor-jumpsuit
   loadouts:
+  - ContractorClothingUniformRadiantLaceWingDress
+  - ContractorClothingUniformRadiantAsymmetricSkirt
+  - ContractorClothingUniformRadiantAsymmetricSkirtWhite
+  - ContractorClothingUniformRadiantAsymmetricSkirtBlack
+  - ContractorClothingUniformRadiantGildedDress
+  - ContractorClothingUniformRadiantOpenMaidDress
+  - ContractorClothingUniformRadiantFloralSundress
+  - ContractorClothingUniformRadiantTavernCorsetDress
+  - ContractorClothingUniformRadiantWhiteSundress
+  - ContractorClothingUniformRadiantEveningRedDress
+  - ContractorClothingUniformRadiantPatternedBlackKimono
+  - ContractorClothingUniformRadiantBlackQipao
+  - ContractorClothingUniformRadiantTraditionalKimono
+  - ContractorClothingUniformRadiantTwoToneKimono
+  - ContractorClothingUniformRadiantStripedTracksuit
+  - ContractorClothingUniformRadiantLaceMaidDress
+  - ContractorClothingUniformRadiantStageLeotard
+  - ContractorClothingUniformRadiantLightStageLeotard
+  - ContractorClothingUniformRadiantGreenYukata
+  - ContractorClothingUniformRadiantWhiteYukata
+  - ContractorClothingUniformRadiantClassicMaidDress
   - ContractorClothingUniformBoomaTurtleneck # Radiant Sector
   - ContractorClothingUniformRadiantBraskirt
   - ContractorClothingUniformRadiantReallyBlackSuit
@@ -14,6 +35,9 @@
   - ContractorClothingUniformCrimsonDress # Radiant Sector
   - ContractorClothingUniformCorsetDressWhite # Radiant Sector
   - ContractorClothingUniformCorsetDressBlue # Radiant Sector
+  - ContractorClothingUniformRadiantTavernDress
+  - ContractorClothingUniformRadiantKimonoBlack
+  - ContractorClothingUniformRadiantKimonoRed
   - ContractorClothingUniformJumpskirtKimonoRS # Radiant Sector
   - ContractorClothingUniformJumpsuitColorGrey
   - ContractorClothingUniformJumpskirtColorGrey
@@ -364,6 +388,7 @@
   name: loadout-group-contractor-outerclothing
   minLimit: 0
   loadouts:
+  - ContractorClothingOuterRadiantBathrobe
   - ContractorClothingOuterHardsuitVoidParamed
   - ContractorClothingOuterCoatRobesGoblin # Goblin specific item
   - ContractorClothingOuterEVASuitGoblin # Goblin specific item

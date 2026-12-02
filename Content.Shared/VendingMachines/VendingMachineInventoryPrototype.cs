@@ -19,5 +19,11 @@ namespace Content.Shared.VendingMachines
 
         [DataField("contrabandInventory", customTypeSerializer:typeof(PrototypeIdDictionarySerializer<uint, EntityPrototype>))]
         public Dictionary<string, uint>? ContrabandInventory { get; private set; }
+
+        /// <summary>
+        /// Optional display categories. Keys are localization IDs; items retain their original inventory indices.
+        /// </summary>
+        [DataField]
+        public Dictionary<string, List<EntProtoId>> Categories { get; private set; } = new();
     }
 }

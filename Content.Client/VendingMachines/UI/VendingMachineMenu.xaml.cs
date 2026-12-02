@@ -29,6 +29,8 @@ namespace Content.Client.VendingMachines.UI
         private readonly Dictionary<EntProtoId, EntityUid> _dummies = [];
         private readonly Dictionary<EntProtoId, (ListContainerButton Button, VendingMachineItem Item)> _listItems = new();
         private readonly Dictionary<EntProtoId, uint> _amounts = new();
+        private readonly Dictionary<EntProtoId, int> _categories = new();
+        private List<VendorItemsListData> _catalogue = new();
 
         /// <summary>
         /// Whether the vending machine is able to be interacted with or not.
@@ -47,6 +49,49 @@ namespace Content.Client.VendingMachines.UI
             VendingContents.DataFilterCondition += DataFilterCondition;
             VendingContents.GenerateItem += GenerateButton;
             VendingContents.ItemKeyBindDown += (args, data) => OnItemSelected?.Invoke(args, data);
+            CategorySelector.OnItemSelected += args =>
+            {
+                SelectCategory(args.Id);
+            };
+        }
+
+        public void SelectCategory(int category)
+        {
+            CategorySelector.SelectId(category);
+            ApplyCategoryFilter();
+        }
+
+        public void SetInventoryCategories(string pack)
+        {
+            _categories.Clear();
+            CategorySelector.Clear();
+            CategorySelector.Visible = _prototypeManager.TryIndex<VendingMachineInventoryPrototype>(pack, out var inventory)
+                && inventory.Categories.Count > 0;
+            if (!CategorySelector.Visible || inventory == null)
+                return;
+
+            CategorySelector.AddItem(Loc.GetString("homkomat-category-all"), 0);
+            var index = 1;
+            foreach (var (name, items) in inventory.Categories)
+            {
+                CategorySelector.AddItem(Loc.GetString(name), index);
+                foreach (var item in items)
+                    _categories.TryAdd(item, index);
+                index++;
+            }
+            CategorySelector.SelectId(0);
+            MinSize = new Vector2(420, 380);
+            SetSize = new Vector2(500, 480);
+        }
+
+        private void ApplyCategoryFilter()
+        {
+            _listItems.Clear();
+            var category = CategorySelector.SelectedId;
+            var visible = !CategorySelector.Visible || category == 0
+                ? _catalogue
+                : _catalogue.Where(item => _categories.GetValueOrDefault(item.ItemProtoID) == category).ToList();
+            VendingContents.PopulateList(visible);
         }
 
         protected override void Dispose(bool disposing)
@@ -168,7 +213,11 @@ namespace Content.Client.VendingMachines.UI
                 });
             }
 
-            VendingContents.PopulateList(listData);
+            _catalogue = _categories.Count == 0 ? listData : listData
+                .OrderBy(item => _categories.GetValueOrDefault(item.ItemProtoID, int.MaxValue))
+                .ThenBy(item => Identity.Name(_dummies[item.ItemProtoID], _entityManager), StringComparer.CurrentCultureIgnoreCase)
+                .ToList();
+            ApplyCategoryFilter();
 
             SetSizeAfterUpdate(longestEntry.Length, inventory.Count);
         }
@@ -199,6 +248,14 @@ namespace Content.Client.VendingMachines.UI
         public void UpdateAmounts(List<VendingMachineInventoryEntry> cachedInventory, float priceModifier, bool enabled, float vatRate = 0f) // Frontier: add priceModifier, vatRate
         {
             _enabled = enabled;
+
+            foreach (var entry in cachedInventory)
+            {
+                _amounts[entry.ID] = entry.Amount;
+                var data = _catalogue.FirstOrDefault(item => item.ItemProtoID == entry.ID);
+                if (data != null && _dummies.TryGetValue(entry.ID, out var entity))
+                    data.ItemText = GetItemText(entity, entry.Amount, priceModifier, vatRate);
+            }
 
             foreach (var proto in _dummies.Keys)
             {
@@ -239,6 +296,8 @@ namespace Content.Client.VendingMachines.UI
 
         private void SetSizeAfterUpdate(int longestEntryLength, int contentCount)
         {
+            if (CategorySelector.Visible)
+                return;
             SetSize = new Vector2(SetSize.X,
                 Math.Clamp(contentCount * 50, 150, 350));
         }

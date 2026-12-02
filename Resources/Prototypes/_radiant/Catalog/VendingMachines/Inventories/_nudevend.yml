@@ -1,119 +1,240 @@
 - type: vendingMachineInventory
   id: NudeVendInventory
   startingInventory:
-# Boxer
-    ClothingUnderwearBottomBoxersCMO: 4294967295 # Infinite
-    ClothingUnderwearBottomBoxersHOP: 4294967295 # Infinite
-    ClothingUnderwearBottomBoxersHOS: 4294967295 # Infinite
-    ClothingUnderwearBottomRadiantBoxersNFSD: 4294967295 # Infinite
-    ClothingUnderwearBottomBoxersQM: 4294967295 # Infinite
-    ClothingUnderwearBottomBoxersRD: 4294967295 # Infinite
-    ClothingUnderwearBottomBoxersCE: 4294967295 # Infinite
-    ClothingUnderwearBottomRadiantBoxersBlack: 4294967295 # Infinite
-# Panties
-    ClothingUnderwearBottomPantiesKladmen: 4294967295 # Infinite
-    ClothingUnderwearBottomPantiesTroubleneko: 4294967295 # Infinite
-    ClothingUnderwearBottomPantiesCE: 4294967295 # Infinite
-    ClothingUnderwearBottomPantiesLace: 4294967295 # Infinite
-    ClothingUnderwearBottomRadiantPantiesRed: 4294967295 # Infinite
-    ClothingUnderwearBottomPantiesCMO: 4294967295 # Infinite
-    ClothingUnderwearBottomRadiantPantiesPink: 4294967295 # Infinite
-    ClothingUnderwearBottomPantiesHOP: 4294967295 # Infinite
-    ClothingUnderwearBottomPantiesHOS: 4294967295 # Infinite
-    ClothingUnderwearBottomRadiantPantiesNFSD: 4294967295 # Infinite
-    ClothingUnderwearBottomPantiesQM: 4294967295 # Infinite
-    ClothingUnderwearBottomPantiesRD: 4294967295 # Infinite
-    ClothingUnderwearBottomPantiesCap: 4294967295 # Infinite
-    ClothingUnderwearBottomRadiantPantiesTrusikiblack: 4294967295 # Infinite
-    ClothingUnderwearBottomPantiesRed: 4294967295 # Infinite
-    ClothingUnderwearBottomPantiesMaid: 4294967295 # Infinite
-    ClothingUnderwearBottomPantiesNekoWhite: 4294967295 # Infinite
-    ClothingUnderwearBottomPantiesWhiteFlur: 4294967295 # Infinite
-    ClothingUnderwearBottomPantiesBlack: 4294967295 # Infinite
-    ClothingUnderwearBottomPantiesBlackFlur: 4294967295 # Infinite
-    ClothingUnderwearBottomPantiesRedGarters: 4294967295 # Infinite
-    ClothingUnderwearBottomPantiesCow: 4294967295 # Infinite
-    ClothingUnderwearBottomPantiesSexsi: 4294967295 # Infinite
-# Top
-    ClothingUnderwearTopBraKladmen: 4294967295 # Infinite
-    ClothingUnderwearTopBraTroubleneko: 4294967295 # Infinite
-    ClothingUnderwearTopBraCMO: 4294967295 # Infinite
-    ClothingUnderwearTopBraHOP: 4294967295 # Infinite
-    ClothingUnderwearTopBraHOS: 4294967295 # Infinite
-    ClothingUnderwearTopBraQM: 4294967295 # Infinite
-    ClothingUnderwearTopBraRD: 4294967295 # Infinite
-    ClothingUnderwearTopBraCE: 4294967295 # Infinite
-    ClothingUnderwearTopRadiantNeeeekoUwU: 4294967295 # Infinite
-    ClothingUnderwearTopNekoWhite: 4294967295 # Infinite
-    ClothingUnderwearTopBraCap: 4294967295 # Infinite
-    ClothingUnderwearTopRadiantRed: 4294967295 # Infinite
-    ClothingUnderwearTopRadiantBlack: 4294967295 # Infinite
-    ClothingUnderwearTopRadiantPink: 4294967295 # Infinite
-    ClothingUnderwearTopRadiantSeeeexsi: 4294967295 # Infinite
-    ClothingUnderwearTopBraWhiteFur: 4294967295 # Infinite
-    ClothingUnderwearTopBraCorset: 4294967295 # Infinite
-    ClothingUnderwearTopBraRedGarters: 4294967295 # Infinite
-    ClothingUnderwearTopBraRed: 4294967295 # Infinite
-    ClothingUnderwearTopBraBlack: 4294967295 # Infinite
-    ClothingUnderwearTopBraSexsi: 4294967295 # Infinite
-    ClothingUnderwearTopBraCow: 4294967295 # Infinite
-# Socks
-    ClothingUnderwearSocksTroubleneko: 4294967295 # Infinite
-    ClothingUnderwearSocksHigh: 4294967295 # Infinite
-    ClothingUnderwearSocksPantyhose: 4294967295 # Infinite
-    ClothingUnderwearSocksShort: 4294967295 # Infinite
-    ClothingUnderwearSocksRadiantRed: 4294967295 # Infinite
-    ClothingUnderwearSocksNormal: 4294967295 # Infinite
-    ClothingUnderwearSocksRadiantBlackPolosatie: 4294967295 # Infinite
-    ClothingUnderwearSocksRadiantMeee: 4294967295 # Infinite
-    ClothingUnderwearSocksRadiantStriped: 4294967295 # Infinite
-    ClothingUnderwearSocksRadiantThighblue: 4294967295 # Infinite
-    ClothingUnderwearSocksRadiantSocksBlack: 4294967295 # Infinite
-    ClothingUnderwearSocksRadiantBlack: 4294967295 # Infinite
-    ClothingUnderwearSocksThigh: 4294967295 # Infinite
-    ClothingUnderwearSocksFishnettights: 4294967295 # Infinite
-    ClothingUnderwearSocksGarters: 4294967295 # Infinite
-    ClothingUnderwearSocksRadiantPink: 4294967295 # Infinite
-    ClothingUnderwearSocksRedStrip: 4294967295 # Infinite
-    ClothingUnderwearSocksThighWhiteStrip: 4294967295 # Infinite
-    ClothingUnderwearSocksThighRedStrip: 4294967295 # Infinite
-    ClothingUnderwearSocksThighPinkStrip: 4294967295 # Infinite
-    ClothingUnderwearSocksGreenStrip: 4294967295 # Infinite
-    ClothingUnderwearSocksThighCow: 4294967295 # Infinite
-    ClothingUnderwearSocksPolosN1: 4294967295 # Infinite
-    ClothingUnderwearSocksPolosN2: 4294967295 # Infinite
-    ClothingUnderwearSocksPolosN3: 4294967295 # Infinite
-    ClothingUnderwearSocksPolosN4: 4294967295 # Infinite
-    ClothingUnderwearSocksPolosN5: 4294967295 # Infinite
-    ClothingUnderwearSocksPolosN6: 4294967295 # Infinite
-    ClothingUnderwearSocksPolosN7: 4294967295 # Infinite
-    ClothingUnderwearSocksPolosN8: 4294967295 # Infinite
-    ClothingUnderwearSocksPolosN9: 4294967295 # Infinite
-    ClothingUnderwearSocksPolosN10: 4294967295 # Infinite
-    ClothingUnderwearSocksPolosN11: 4294967295 # Infinite
-    ClothingUnderwearSocksPolosN12: 4294967295 # Infinite
-    ClothingUnderwearSocksPolosN13: 4294967295 # Infinite
-    ClothingUnderwearSocksStockingsBow: 4294967295 # Infinite
-    ClothingUnderwearSocksStockingsBowRed: 4294967295 # Infinite
-    ClothingUnderwearSocksStockingsBowBlack: 4294967295 # Infinite
-    ClothingUnderwearSocksStockingsLace: 4294967295 # Infinite
-    ClothingUnderwearSocksStockingsLaceRed: 4294967295 # Infinite
-    ClothingUnderwearSocksStockingsLaceBlack: 4294967295 # Infinite
-    ClothingUnderwearSocksStockingsFrill: 4294967295 # Infinite
-    ClothingUnderwearSocksStockingsFrillRed: 4294967295 # Infinite
-    ClothingUnderwearSocksStockingsFrillBlack: 4294967295 # Infinite
-    ClothingUnderwearSocksStockingsScallop: 4294967295 # Infinite
-    ClothingUnderwearSocksStockingsScallopRed: 4294967295 # Infinite
-    ClothingUnderwearSocksStockingsScallopBlack: 4294967295 # Infinite
-    ClothingUnderwearSocksKneeBow: 4294967295 # Infinite
-    ClothingUnderwearSocksKneeBowRed: 4294967295 # Infinite
-    ClothingUnderwearSocksKneeBowBlack: 4294967295 # Infinite
-    ClothingUnderwearSocksKneeCuff: 4294967295 # Infinite
-    ClothingUnderwearSocksKneeCuffRed: 4294967295 # Infinite
-    ClothingUnderwearSocksKneeCuffBlack: 4294967295 # Infinite
-# Special
+    ClothingUnderwearBottomRadiantGarlandPanties: 4294967295
+    ClothingUnderwearTopRadiantGarlandBra: 4294967295
+    ClothingUnderwearBottomRadiantHeartPatch: 4294967295
+    ClothingUnderwearBottomRadiantStrappyBriefs: 4294967295
+    ClothingUnderwearTopRadiantStrappyTop: 4294967295
+    ClothingUniformRadiantSleepwear: 4294967295
+    ClothingUnderwearBottomBoxersCMO: 4294967295
+    ClothingUnderwearBottomBoxersHOP: 4294967295
+    ClothingUnderwearBottomBoxersHOS: 4294967295
+    ClothingUnderwearBottomRadiantBoxersNFSD: 4294967295
+    ClothingUnderwearBottomBoxersQM: 4294967295
+    ClothingUnderwearBottomBoxersRD: 4294967295
+    ClothingUnderwearBottomBoxersCE: 4294967295
+    ClothingUnderwearBottomRadiantBoxersBlack: 4294967295
+    ClothingUnderwearBottomPantiesKladmen: 4294967295
+    ClothingUnderwearBottomPantiesTroubleneko: 4294967295
+    ClothingUnderwearBottomPantiesCE: 4294967295
+    ClothingUnderwearBottomPantiesLace: 4294967295
+    ClothingUnderwearBottomRadiantPantiesRed: 4294967295
+    ClothingUnderwearBottomPantiesCMO: 4294967295
+    ClothingUnderwearBottomRadiantPantiesPink: 4294967295
+    ClothingUnderwearBottomPantiesHOP: 4294967295
+    ClothingUnderwearBottomPantiesHOS: 4294967295
+    ClothingUnderwearBottomRadiantPantiesNFSD: 4294967295
+    ClothingUnderwearBottomPantiesQM: 4294967295
+    ClothingUnderwearBottomPantiesRD: 4294967295
+    ClothingUnderwearBottomPantiesCap: 4294967295
+    ClothingUnderwearBottomRadiantPantiesTrusikiblack: 4294967295
+    ClothingUnderwearBottomPantiesRed: 4294967295
+    ClothingUnderwearBottomPantiesMaid: 4294967295
+    ClothingUnderwearBottomPantiesNekoWhite: 4294967295
+    ClothingUnderwearBottomPantiesWhiteFlur: 4294967295
+    ClothingUnderwearBottomPantiesBlack: 4294967295
+    ClothingUnderwearBottomPantiesBlackFlur: 4294967295
+    ClothingUnderwearBottomPantiesRedGarters: 4294967295
+    ClothingUnderwearBottomPantiesCow: 4294967295
+    ClothingUnderwearBottomPantiesSexsi: 4294967295
+    ClothingUnderwearTopBraKladmen: 4294967295
+    ClothingUnderwearTopBraTroubleneko: 4294967295
+    ClothingUnderwearTopBraCMO: 4294967295
+    ClothingUnderwearTopBraHOP: 4294967295
+    ClothingUnderwearTopBraHOS: 4294967295
+    ClothingUnderwearTopBraQM: 4294967295
+    ClothingUnderwearTopBraRD: 4294967295
+    ClothingUnderwearTopBraCE: 4294967295
+    ClothingUnderwearTopRadiantNeeeekoUwU: 4294967295
+    ClothingUnderwearTopNekoWhite: 4294967295
+    ClothingUnderwearTopBraCap: 4294967295
+    ClothingUnderwearTopRadiantRed: 4294967295
+    ClothingUnderwearTopRadiantBlack: 4294967295
+    ClothingUnderwearTopRadiantPink: 4294967295
+    ClothingUnderwearTopRadiantSeeeexsi: 4294967295
+    ClothingUnderwearTopBraWhiteFur: 4294967295
+    ClothingUnderwearTopBraCorset: 4294967295
+    ClothingUnderwearTopBraRedGarters: 4294967295
+    ClothingUnderwearTopBraRed: 4294967295
+    ClothingUnderwearTopBraBlack: 4294967295
+    ClothingUnderwearTopBraSexsi: 4294967295
+    ClothingUnderwearTopBraCow: 4294967295
+    ClothingUnderwearSocksTroubleneko: 4294967295
+    ClothingUnderwearSocksHigh: 4294967295
+    ClothingUnderwearSocksPantyhose: 4294967295
+    ClothingUnderwearSocksShort: 4294967295
+    ClothingUnderwearSocksRadiantRed: 4294967295
+    ClothingUnderwearSocksNormal: 4294967295
+    ClothingUnderwearSocksRadiantBlackPolosatie: 4294967295
+    ClothingUnderwearSocksRadiantMeee: 4294967295
+    ClothingUnderwearSocksRadiantStriped: 4294967295
+    ClothingUnderwearSocksRadiantThighblue: 4294967295
+    ClothingUnderwearSocksRadiantSocksBlack: 4294967295
+    ClothingUnderwearSocksRadiantBlack: 4294967295
+    ClothingUnderwearSocksThigh: 4294967295
+    ClothingUnderwearSocksFishnettights: 4294967295
+    ClothingUnderwearSocksGarters: 4294967295
+    ClothingUnderwearSocksRadiantPink: 4294967295
+    ClothingUnderwearSocksRedStrip: 4294967295
+    ClothingUnderwearSocksThighWhiteStrip: 4294967295
+    ClothingUnderwearSocksThighRedStrip: 4294967295
+    ClothingUnderwearSocksThighPinkStrip: 4294967295
+    ClothingUnderwearSocksGreenStrip: 4294967295
+    ClothingUnderwearSocksThighCow: 4294967295
+    ClothingUnderwearSocksPolosN1: 4294967295
+    ClothingUnderwearSocksPolosN2: 4294967295
+    ClothingUnderwearSocksPolosN3: 4294967295
+    ClothingUnderwearSocksPolosN4: 4294967295
+    ClothingUnderwearSocksPolosN5: 4294967295
+    ClothingUnderwearSocksPolosN6: 4294967295
+    ClothingUnderwearSocksPolosN7: 4294967295
+    ClothingUnderwearSocksPolosN8: 4294967295
+    ClothingUnderwearSocksPolosN9: 4294967295
+    ClothingUnderwearSocksPolosN10: 4294967295
+    ClothingUnderwearSocksPolosN11: 4294967295
+    ClothingUnderwearSocksPolosN12: 4294967295
+    ClothingUnderwearSocksPolosN13: 4294967295
+    ClothingUnderwearSocksStockingsBow: 4294967295
+    ClothingUnderwearSocksStockingsBowRed: 4294967295
+    ClothingUnderwearSocksStockingsBowBlack: 4294967295
+    ClothingUnderwearSocksStockingsLace: 4294967295
+    ClothingUnderwearSocksStockingsLaceRed: 4294967295
+    ClothingUnderwearSocksStockingsLaceBlack: 4294967295
+    ClothingUnderwearSocksStockingsFrill: 4294967295
+    ClothingUnderwearSocksStockingsFrillRed: 4294967295
+    ClothingUnderwearSocksStockingsFrillBlack: 4294967295
+    ClothingUnderwearSocksStockingsScallop: 4294967295
+    ClothingUnderwearSocksStockingsScallopRed: 4294967295
+    ClothingUnderwearSocksStockingsScallopBlack: 4294967295
+    ClothingUnderwearSocksKneeBow: 4294967295
+    ClothingUnderwearSocksKneeBowRed: 4294967295
+    ClothingUnderwearSocksKneeBowBlack: 4294967295
+    ClothingUnderwearSocksKneeCuff: 4294967295
+    ClothingUnderwearSocksKneeCuffRed: 4294967295
+    ClothingUnderwearSocksKneeCuffBlack: 4294967295
     ClothingUnderwearTopSpaceNinja: 3
     ClothingUnderwearBottomBoxersSpaceNinja: 3
     ClothingUnderwearBottomPantiesSpaceNinja: 3
-
-
+  categories:
+    nudomat-category-bottoms:
+    - ClothingUnderwearBottomRadiantGarlandPanties
+    - ClothingUnderwearBottomRadiantHeartPatch
+    - ClothingUnderwearBottomRadiantStrappyBriefs
+    - ClothingUnderwearBottomPantiesNekoWhite
+    - ClothingUnderwearBottomPantiesSexsi
+    - ClothingUnderwearBottomPantiesRed
+    - ClothingUnderwearBottomRadiantPantiesRed
+    - ClothingUnderwearBottomPantiesWhiteFlur
+    - ClothingUnderwearBottomPantiesLace
+    - ClothingUnderwearBottomBoxersCMO
+    - ClothingUnderwearBottomBoxersHOP
+    - ClothingUnderwearBottomBoxersHOS
+    - ClothingUnderwearBottomBoxersQM
+    - ClothingUnderwearBottomBoxersRD
+    - ClothingUnderwearBottomBoxersCE
+    - ClothingUnderwearBottomRadiantBoxersNFSD
+    - ClothingUnderwearBottomRadiantPantiesNFSD
+    - ClothingUnderwearBottomPantiesTroubleneko
+    - ClothingUnderwearBottomPantiesCE
+    - ClothingUnderwearBottomPantiesCap
+    - ClothingUnderwearBottomPantiesRedGarters
+    - ClothingUnderwearBottomPantiesCMO
+    - ClothingUnderwearBottomPantiesRD
+    - ClothingUnderwearBottomRadiantPantiesPink
+    - ClothingUnderwearBottomPantiesKladmen
+    - ClothingUnderwearBottomBoxersSpaceNinja
+    - ClothingUnderwearBottomPantiesSpaceNinja
+    - ClothingUnderwearBottomPantiesCow
+    - ClothingUnderwearBottomPantiesHOP
+    - ClothingUnderwearBottomPantiesHOS
+    - ClothingUnderwearBottomPantiesQM
+    - ClothingUnderwearBottomRadiantBoxersBlack
+    - ClothingUnderwearBottomPantiesBlackFlur
+    - ClothingUnderwearBottomPantiesBlack
+    - ClothingUnderwearBottomPantiesMaid
+    - ClothingUnderwearBottomRadiantPantiesTrusikiblack
+    nudomat-category-tops:
+    - ClothingUnderwearTopRadiantGarlandBra
+    - ClothingUnderwearTopRadiantStrappyTop
+    - ClothingUnderwearTopNekoWhite
+    - ClothingUnderwearTopBraSexsi
+    - ClothingUnderwearTopRadiantSeeeexsi
+    - ClothingUnderwearTopRadiantRed
+    - ClothingUnderwearTopBraWhiteFur
+    - ClothingUnderwearTopBraRed
+    - ClothingUnderwearTopBraHOP
+    - ClothingUnderwearTopBraHOS
+    - ClothingUnderwearTopBraQM
+    - ClothingUnderwearTopBraTroubleneko
+    - ClothingUnderwearTopBraCE
+    - ClothingUnderwearTopBraCap
+    - ClothingUnderwearTopRadiantBlack
+    - ClothingUnderwearTopBraRedGarters
+    - ClothingUnderwearTopBraCMO
+    - ClothingUnderwearTopSpaceNinja
+    - ClothingUnderwearTopBraRD
+    - ClothingUnderwearTopRadiantPink
+    - ClothingUnderwearTopBraKladmen
+    - ClothingUnderwearTopBraCow
+    - ClothingUnderwearTopBraCorset
+    - ClothingUnderwearTopRadiantNeeeekoUwU
+    - ClothingUnderwearTopBraBlack
+    nudomat-category-socks:
+    - ClothingUnderwearSocksHigh
+    - ClothingUnderwearSocksKneeCuff
+    - ClothingUnderwearSocksShort
+    - ClothingUnderwearSocksRedStrip
+    - ClothingUnderwearSocksKneeCuffRed
+    - ClothingUnderwearSocksNormal
+    - ClothingUnderwearSocksRadiantBlackPolosatie
+    - ClothingUnderwearSocksRadiantMeee
+    - ClothingUnderwearSocksGreenStrip
+    - ClothingUnderwearSocksRadiantSocksBlack
+    - ClothingUnderwearSocksKneeCuffBlack
+    nudomat-category-stockings:
+    - ClothingUnderwearSocksKneeBow
+    - ClothingUnderwearSocksTroubleneko
+    - ClothingUnderwearSocksStockingsLaceRed
+    - ClothingUnderwearSocksRadiantRed
+    - ClothingUnderwearSocksStockingsBowRed
+    - ClothingUnderwearSocksStockingsFrillRed
+    - ClothingUnderwearSocksKneeBowRed
+    - ClothingUnderwearSocksStockingsScallopRed
+    - ClothingUnderwearSocksStockingsLace
+    - ClothingUnderwearSocksThighWhiteStrip
+    - ClothingUnderwearSocksRadiantStriped
+    - ClothingUnderwearSocksThighRedStrip
+    - ClothingUnderwearSocksThighPinkStrip
+    - ClothingUnderwearSocksPolosN1
+    - ClothingUnderwearSocksPolosN2
+    - ClothingUnderwearSocksPolosN3
+    - ClothingUnderwearSocksPolosN4
+    - ClothingUnderwearSocksPolosN5
+    - ClothingUnderwearSocksPolosN6
+    - ClothingUnderwearSocksPolosN7
+    - ClothingUnderwearSocksPolosN8
+    - ClothingUnderwearSocksPolosN9
+    - ClothingUnderwearSocksPolosN10
+    - ClothingUnderwearSocksPolosN11
+    - ClothingUnderwearSocksPolosN12
+    - ClothingUnderwearSocksPolosN13
+    - ClothingUnderwearSocksThighCow
+    - ClothingUnderwearSocksRadiantPink
+    - ClothingUnderwearSocksRadiantThighblue
+    - ClothingUnderwearSocksRadiantBlack
+    - ClothingUnderwearSocksThigh
+    - ClothingUnderwearSocksFishnettights
+    - ClothingUnderwearSocksStockingsBow
+    - ClothingUnderwearSocksStockingsFrill
+    - ClothingUnderwearSocksGarters
+    - ClothingUnderwearSocksStockingsScallop
+    - ClothingUnderwearSocksStockingsLaceBlack
+    - ClothingUnderwearSocksStockingsBowBlack
+    - ClothingUnderwearSocksStockingsFrillBlack
+    - ClothingUnderwearSocksKneeBowBlack
+    - ClothingUnderwearSocksStockingsScallopBlack
+    nudomat-category-tights:
+    - ClothingUnderwearSocksPantyhose
+    nudomat-category-sleepwear:
+    - ClothingUniformRadiantSleepwear

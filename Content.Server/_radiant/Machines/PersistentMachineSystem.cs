@@ -3,6 +3,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Content.Server.Chemistry.Components;
 using Content.Server.Database;
+using Content.Server.GameTicking;
 using Content.Server._radiant.ResearchBlueprints;
 using Content.Shared._radiant.ResearchBlueprints;
 using Content.Shared.Chemistry;
@@ -17,26 +18,30 @@ using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.Manager;
 using Robust.Shared.Serialization.Markdown;
-using Robust.Shared.Timing;
 using YamlDotNet.RepresentationModel;
 
 namespace Content.Server._radiant.Machines;
 
-/// <summary>One live machine per configured key. DB I/O never touches entities off the game thread.</summary>
-public sealed class PersistentMachineSystem : EntitySystem
+/// <summary>
+/// Restore the round-start archive on spawn. Only an InRound -> PostRound transition commits changes.
+/// Destruction, server shutdown and round cleanup must never replace the last good archive.
+/// </summary>
+public sealed partial class PersistentMachineSystem : EntitySystem
 {
-    [Dependency] private readonly IServerDbManager _db = default!;
-    [Dependency] private readonly ISerializationManager _serialization = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutions = default!;
-    [Dependency] private readonly SharedContainerSystem _containers = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly ITaskManager _tasks = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly MetaDataSystem _metadata = default!;
+    [Dependency] private IServerDbManager _db = default!;
+    [Dependency] private ISerializationManager _serialization = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutions = default!;
+    [Dependency] private SharedContainerSystem _containers = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private ITaskManager _tasks = default!;
+    [Dependency] private MetaDataSystem _metadata = default!;
 
     private readonly Dictionary<string, EntityUid> _claims = new();
     private readonly Dictionary<string, Task> _writes = new();
-    private readonly Dictionary<EntityUid, TimeSpan> _pending = new();
+    private readonly Dictionary<string, Task<RadiantMachineStorage?>> _reads = new();
+    private readonly Dictionary<string, (string Kind, string Payload)> _roundStart = new();
+    private int _generation;
+    private bool _roundEnded;
 
     public override void Initialize()
     {
@@ -48,12 +53,10 @@ public sealed class PersistentMachineSystem : EntitySystem
         { if (IsInventoryContainer(uid, args.Container.ID) && !comp.Available && !comp.Restoring && !comp.Closing) args.Cancel(); });
         SubscribeLocalEvent<PersistentMachineComponent, ContainerIsRemovingAttemptEvent>((uid, comp, args) =>
         { if (IsInventoryContainer(uid, args.Container.ID) && !comp.Available && !comp.Restoring && !comp.Closing && !TerminatingOrDeleted(uid)) args.Cancel(); });
-        SubscribeLocalEvent<PersistentMachineComponent, EntInsertedIntoContainerMessage>(OnInserted);
-        SubscribeLocalEvent<PersistentMachineComponent, EntRemovedFromContainerMessage>(OnRemoved);
-        SubscribeLocalEvent<PersistentMachineComponent, SolutionContainerChangedEvent>(OnSolutionChanged);
         SubscribeLocalEvent<PersistentMachineComponent, DestructionEventArgs>(OnDestroyed);
         SubscribeLocalEvent<PersistentMachineComponent, ExaminedEvent>((uid, comp, args) =>
             args.PushMarkup(Loc.GetString(comp.Failed ? "persistent-machine-error" : comp.Ready ? "persistent-machine-ready" : "persistent-machine-loading")));
+        SubscribeLocalEvent<GameRunLevelChangedEvent>(OnRunLevelChanged);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
     }
 
@@ -66,41 +69,53 @@ public sealed class PersistentMachineSystem : EntitySystem
             Log.Warning($"Persistent machine {ToPrettyString(ent)} has an invalid or duplicate storage key '{ent.Comp.StorageId}'.");
             return;
         }
-        ent.Comp.Kind = HasComp<BlueprintLibraryComponent>(ent) ? "blueprints" : HasComp<ChemMasterComponent>(ent) ? "chemicals" : "";
+        ent.Comp.Kind = HasComp<BlueprintLibraryComponent>(ent) ? "blueprints" :
+            HasComp<ChemMasterComponent>(ent) ? "chemicals" : HasComp<ContainerManagerComponent>(ent) ? "containers" : "";
         if (ent.Comp.Kind == "") { ent.Comp.Failed = true; return; }
         _claims[ent.Comp.StorageId] = ent;
-        _writes.TryGetValue(ent.Comp.StorageId, out var previous);
+        if (!_reads.TryGetValue(ent.Comp.StorageId, out var read))
+        {
+            _writes.TryGetValue(ent.Comp.StorageId, out var previous);
+            _reads[ent.Comp.StorageId] = read = ReadRoundStart(ent.Comp.StorageId, previous);
+        }
         var finished = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         ent.Comp.Loading = finished.Task;
-        _ = Load(ent.Owner, ent.Comp.StorageId, previous, finished);
+        _ = Load(ent.Owner, ent.Comp.StorageId, read, _generation, finished);
     }
 
-    private async Task Load(EntityUid uid, string key, Task? previous, TaskCompletionSource finished)
+    private async Task<RadiantMachineStorage?> ReadRoundStart(string key, Task? previous)
+    {
+        // A new round may start before the previous round's SQL operation has completed.
+        if (previous != null) await previous.ConfigureAwait(false);
+        return await _db.GetMachineStorageAsync(key).ConfigureAwait(false);
+    }
+
+    private async Task Load(EntityUid uid, string key, Task<RadiantMachineStorage?> read, int generation, TaskCompletionSource finished)
     {
         try
         {
-            if (previous != null) await previous.ConfigureAwait(false);
-            var row = await _db.GetMachineStorageAsync(key).ConfigureAwait(false);
+            var row = await read.ConfigureAwait(false);
             _tasks.RunOnMainThread(() =>
             {
                 try
                 {
-                    if (!TryComp<PersistentMachineComponent>(uid, out var comp) || comp.Closing || TerminatingOrDeleted(uid)) return;
-                    if (row != null)
+                    if (generation != _generation || !TryComp<PersistentMachineComponent>(uid, out var comp) || comp.Closing || TerminatingOrDeleted(uid)) return;
+                    if (!_roundStart.TryGetValue(key, out var start))
                     {
-                        if (row.Kind != comp.Kind) throw new InvalidDataException("The stored machine kind does not match this prototype.");
-                        var yaml = new YamlStream();
-                        using var reader = new StringReader(row.Payload);
-                        yaml.Load(reader);
-                        var snapshot = _serialization.Read<MachineStorageSnapshot>(yaml.Documents.Single().RootNode.ToDataNode(), notNullableOverride: true);
-                        Restore((uid, comp), snapshot);
-                        comp.LastPayload = row.Payload;
+                        start = row == null ? (comp.Kind, Serialize(Capture(uid))) : (row.Kind, row.Payload);
+                        _roundStart.Add(key, start);
                     }
+                    if (start.Kind != comp.Kind) throw new InvalidDataException("The stored machine kind does not match this prototype.");
+                    var yaml = new YamlStream();
+                    using var reader = new StringReader(start.Payload);
+                    yaml.Load(reader);
+                    var snapshot = _serialization.Read<MachineStorageSnapshot>(yaml.Documents.Single().RootNode.ToDataNode(), notNullableOverride: true);
+                    Restore((uid, comp), snapshot);
+                    comp.LastPayload = start.Payload;
                     comp.Ready = true;
                     comp.Failed = false;
                     if (HasComp<BlueprintLibraryComponent>(uid))
                         EntityManager.System<BlueprintResearchSystem>().UpdateLibrary(uid);
-                    _ = SaveNow(uid);
                 }
                 catch (Exception error)
                 {
@@ -114,7 +129,7 @@ public sealed class PersistentMachineSystem : EntitySystem
         {
             _tasks.RunOnMainThread(() =>
             {
-                if (TryComp<PersistentMachineComponent>(uid, out var comp)) comp.Failed = true;
+                if (generation == _generation && TryComp<PersistentMachineComponent>(uid, out var comp)) comp.Failed = true;
                 Log.Error($"Failed reading persistent machine '{key}': {error}");
                 finished.TrySetResult();
             });
@@ -127,10 +142,12 @@ public sealed class PersistentMachineSystem : EntitySystem
 
     private bool IsInventoryContainer(EntityUid uid, string id)
         => TryComp<BlueprintReceiverComponent>(uid, out var receiver) && receiver.ContainerId == id ||
-           HasComp<ChemMasterComponent>(uid) && id is SharedChemMaster.InputSlotName or SharedChemMaster.OutputSlotName;
+           HasComp<ChemMasterComponent>(uid) && id is SharedChemMaster.InputSlotName or SharedChemMaster.OutputSlotName ||
+           TryComp<PersistentMachineComponent>(uid, out var persistence) && persistence.Kind == "containers";
 
     private MachineStorageSnapshot Capture(EntityUid uid)
     {
+        if (Comp<PersistentMachineComponent>(uid).Kind == "containers") return CaptureContainers(uid);
         var snapshot = new MachineStorageSnapshot();
         foreach (var blueprint in Blueprints(uid))
         {
@@ -149,6 +166,7 @@ public sealed class PersistentMachineSystem : EntitySystem
 
     private void Restore(Entity<PersistentMachineComponent> ent, MachineStorageSnapshot snapshot)
     {
+        if (ent.Comp.Kind == "containers") { RestoreContainers(ent, snapshot); return; }
         if (snapshot.Version != 1) throw new InvalidDataException("Unsupported machine storage version.");
         foreach (var item in snapshot.Blueprints)
             if (!_prototypes.HasIndex<EntityPrototype>(item.Prototype)) throw new InvalidDataException($"Unknown stored blueprint prototype {item.Prototype}.");
@@ -189,103 +207,83 @@ public sealed class PersistentMachineSystem : EntitySystem
         finally { ent.Comp.Restoring = false; }
     }
 
-    public Task SaveNow(EntityUid uid)
+    private string Serialize(MachineStorageSnapshot snapshot)
     {
-        if (!TryComp<PersistentMachineComponent>(uid, out var comp) || !comp.Ready || comp.Closing || comp.Restoring || TerminatingOrDeleted(uid))
-            return Task.CompletedTask;
-        try
+        using var writer = new StringWriter();
+        // DataNode.Write preserves polymorphic !type tags, including DNA and disease data.
+        _serialization.WriteValue(snapshot, alwaysWrite: true, notNullableOverride: true).Write(writer);
+        return writer.ToString();
+    }
+
+    /// <summary>Wait for already captured end-of-round writes; this cannot force a mid-round save.</summary>
+    public Task WaitForWritesAsync() => Task.WhenAll(_writes.Values.ToArray());
+
+    private void OnRunLevelChanged(GameRunLevelChangedEvent args)
+    {
+        if (args.Old != GameRunLevel.InRound || args.New != GameRunLevel.PostRound || _roundEnded) return;
+        _roundEnded = true;
+        // Count ALL instances, including failed/duplicate machines. Never choose an arbitrary winner.
+        var groups = new Dictionary<string, List<Entity<PersistentMachineComponent>>>();
+        var query = EntityQueryEnumerator<PersistentMachineComponent>();
+        while (query.MoveNext(out var uid, out var comp))
         {
-            using var writer = new StringWriter();
-            // DataNode.Write preserves polymorphic !type tags (DNA, disease data, etc.).
-            _serialization.WriteValue(Capture(uid), alwaysWrite: true, notNullableOverride: true).Write(writer);
-            var payload = writer.ToString();
-            if (comp.LastPayload == payload) return _writes.GetValueOrDefault(comp.StorageId) ?? Task.CompletedTask;
-            comp.LastPayload = payload;
-            _writes.TryGetValue(comp.StorageId, out var previous);
-            return _writes[comp.StorageId] = SaveAfter(previous, uid, comp.StorageId, comp.Kind, payload);
+            if (TerminatingOrDeleted(uid) || comp.Closing) continue;
+            if (!groups.TryGetValue(comp.StorageId, out var instances)) groups[comp.StorageId] = instances = new();
+            instances.Add((uid, comp));
         }
-        catch (Exception error)
+        foreach (var (key, instances) in groups)
         {
-            comp.Failed = true;
-            comp.LastPayload = null;
-            _pending[uid] = _timing.CurTime + TimeSpan.FromSeconds(3);
-            Log.Error($"Failed serializing persistent machine '{comp.StorageId}': {error}");
-            return Task.CompletedTask;
+            if (instances.Count != 1)
+            {
+                Log.Warning($"Not saving persistent archive '{key}': {instances.Count} instances exist.");
+                continue;
+            }
+            var ent = instances[0];
+            if (!ent.Comp.Available || ent.Comp.Restoring || _claims.GetValueOrDefault(key) != ent.Owner ||
+                !_roundStart.TryGetValue(key, out var start) || start.Kind != ent.Comp.Kind) continue;
+            try
+            {
+                var payload = Serialize(Capture(ent));
+                _writes.TryGetValue(key, out var previous);
+                _writes[key] = SaveAfter(previous, key, ent.Comp.Kind, payload);
+            }
+            catch (Exception error)
+            {
+                Log.Error($"Not saving persistent archive '{key}'; keeping the previous snapshot: {error}");
+            }
         }
     }
 
-    private async Task SaveAfter(Task? previous, EntityUid uid, string key, string kind, string payload)
+    private async Task SaveAfter(Task? previous, string key, string kind, string payload)
     {
         try
         {
             if (previous != null) await previous.ConfigureAwait(false);
             await _db.SaveMachineStorageAsync(key, kind, payload).ConfigureAwait(false);
-            _tasks.RunOnMainThread(() => { if (TryComp<PersistentMachineComponent>(uid, out var comp)) comp.Failed = false; });
         }
-        catch (Exception error)
-        {
-            Log.Error($"Failed saving persistent machine '{key}': {error}");
-            _tasks.RunOnMainThread(() =>
-            {
-                if (!TryComp<PersistentMachineComponent>(uid, out var comp) || comp.Closing) return;
-                comp.Failed = true;
-                comp.LastPayload = null;
-                _pending[uid] = _timing.CurTime + TimeSpan.FromSeconds(3);
-            });
-        }
-    }
-
-    private void Changed(Entity<PersistentMachineComponent> ent)
-    {
-        if (ent.Comp.Ready && !ent.Comp.Restoring && !ent.Comp.Closing && !TerminatingOrDeleted(ent))
-            _ = SaveNow(ent);
-    }
-
-    private void OnInserted(Entity<PersistentMachineComponent> ent, ref EntInsertedIntoContainerMessage args) => Changed(ent);
-    private void OnRemoved(Entity<PersistentMachineComponent> ent, ref EntRemovedFromContainerMessage args) => Changed(ent);
-    private void OnSolutionChanged(Entity<PersistentMachineComponent> ent, ref SolutionContainerChangedEvent args)
-    { if (args.SolutionId == SharedChemMaster.BufferSolutionName) Changed(ent); }
-
-    public override void Update(float frameTime)
-    {
-        foreach (var (uid, time) in _pending.ToArray())
-            if (_timing.CurTime >= time)
-            {
-                _pending.Remove(uid);
-                _ = SaveNow(uid);
-            }
+        catch (Exception error) { Log.Error($"Failed saving persistent archive '{key}'; keeping the previous snapshot: {error}"); }
     }
 
     private void OnRoundRestart(RoundRestartCleanupEvent args)
     {
+        _generation++;
         var query = EntityQueryEnumerator<PersistentMachineComponent>();
-        while (query.MoveNext(out var uid, out var comp))
-        {
-            _ = SaveNow(uid);
-            comp.Closing = true;
-        }
-        _pending.Clear();
+        while (query.MoveNext(out _, out var comp)) comp.Closing = true;
         _claims.Clear();
+        _reads.Clear();
+        _roundStart.Clear();
+        _roundEnded = false;
     }
 
     private void OnDestroyed(EntityUid uid, PersistentMachineComponent comp, DestructionEventArgs args)
     {
-        if (!comp.Ready || comp.Closing) return;
-        comp.LastPayload = null;
-        comp.Restoring = true;
-        // Destruction drops real contents; the next instance must not recreate those items.
-        var empty = new MachineStorageSnapshot();
-        using var writer = new StringWriter();
-        _serialization.WriteValue(empty, alwaysWrite: true, notNullableOverride: true).Write(writer);
-        _writes.TryGetValue(comp.StorageId, out var previous);
-        _writes[comp.StorageId] = SaveAfter(previous, uid, comp.StorageId, comp.Kind, writer.ToString());
+        // Damage and dropped contents must not erase the committed round-start backup.
         comp.Closing = true;
     }
 
     private void OnShutdown(Entity<PersistentMachineComponent> ent, ref ComponentShutdown args)
     {
         ent.Comp.Closing = true;
-        _pending.Remove(ent);
         if (_claims.GetValueOrDefault(ent.Comp.StorageId) == ent.Owner) _claims.Remove(ent.Comp.StorageId);
     }
 }
