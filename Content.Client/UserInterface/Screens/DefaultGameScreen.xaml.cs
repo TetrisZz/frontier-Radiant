@@ -36,11 +36,9 @@ public sealed partial class DefaultGameScreen : InGameScreen
         Actions.ActionsContainer.MaxGridHeight = MainViewport.Size.Y - indent;
     }
 
-    private void ChatOnResizeFinish(Vector2 _)
+    private void ChatOnResizeFinish(Vector2 size)
     {
-        var marginBottom = Chat.GetValue<float>(MarginBottomProperty);
-        var marginLeft = Chat.GetValue<float>(MarginLeftProperty);
-        OnChatResized?.Invoke(new Vector2(marginBottom, marginLeft));
+        OnChatResized?.Invoke(size);
     }
 
     private void ChatOnResized()

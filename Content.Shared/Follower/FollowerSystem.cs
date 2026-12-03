@@ -70,22 +70,27 @@ public sealed class FollowerSystem : EntitySystem
 
     private void OnBeforeSave(BeforeSerializationEvent ev)
     {
-        // Some followers will not be map savable. This ensures that maps don't get saved with some entities that have
-        // empty/invalid followers, by just stopping any following happening on the map being saved.
-        // I hate this so much.
-        // TODO WeakEntityReference
-        // We need some way to store entity references in a way that doesn't imply that the entity still exists.
-        // Then we wouldn't have to deal with this shit.
+        // Unsavable followers must not leave dangling references in the saved hierarchy.
+        // Saving one deposit item is not a map save: unrelated ghosts must keep following.
 
-        var maps = ev.Entities.Select(x => Transform(x).MapUid).ToHashSet();
-
-        var query = AllEntityQuery<FollowerComponent, TransformComponent, MetaDataComponent>();
-        while (query.MoveNext(out var uid, out var follower, out var xform, out var meta))
+        var query = AllEntityQuery<FollowerComponent, MetaDataComponent>();
+        while (query.MoveNext(out var uid, out var follower, out var meta))
         {
             if (meta.EntityPrototype == null || meta.EntityPrototype.MapSavable)
                 continue;
 
-            if (!maps.Contains(xform.MapUid))
+            var target = follower.Following;
+            var savingTarget = false;
+            while (target.IsValid() && TryComp<TransformComponent>(target, out var targetTransform))
+            {
+                if (ev.Entities.Contains(target))
+                {
+                    savingTarget = true;
+                    break;
+                }
+                target = targetTransform.ParentUid;
+            }
+            if (!savingTarget)
                 continue;
 
             StopFollowingEntity(uid, follower.Following);

@@ -173,6 +173,7 @@ namespace Content.Client.Stylesheets
         {
             var notoSans8 = resCache.NotoStack(size: 8);
             var notoSans10 = resCache.NotoStack(size: 10);
+            var messengerFont = resCache.NotoStack(size: 11);
             var notoSansItalic10 = resCache.NotoStack(variation: "Italic", size: 10);
             var notoSans12 = resCache.NotoStack(size: 12);
             var notoSansItalic12 = resCache.NotoStack(variation: "Italic", size: 12);
@@ -1540,6 +1541,7 @@ namespace Content.Client.Stylesheets
                     .Prop(TextureButton.StylePropertyTexture, resCache.GetTexture("/Textures/Interface/VerbIcons/information.svg.192dpi.png")),
 
                 // Labels ---
+                Element().Class("MessengerCompactText").Prop("font", messengerFont),
                 Element<Label>().Class(StyleClassLabelBig)
                     .Prop(Label.StylePropertyFont, notoSans16),
 

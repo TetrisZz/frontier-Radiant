@@ -328,6 +328,7 @@ public sealed partial class ChatUIController : UIController
             return;
         }
 
+        screen.OnChatResized -= StoreChatSize;
         screen.OnChatResized += StoreChatSize;
 
         if (string.IsNullOrEmpty(sizing))
@@ -337,10 +338,12 @@ public sealed partial class ChatUIController : UIController
 
         var split = sizing.Split(",");
 
-        var chatSize = new Vector2(
-            float.Parse(split[0], CultureInfo.InvariantCulture),
-            float.Parse(split[1], CultureInfo.InvariantCulture));
-
+        if (split.Length != 2 ||
+            !float.TryParse(split[0], NumberStyles.Float, CultureInfo.InvariantCulture, out var x) ||
+            !float.TryParse(split[1], NumberStyles.Float, CultureInfo.InvariantCulture, out var y) ||
+            !float.IsFinite(x) || !float.IsFinite(y))
+            return;
+        var chatSize = new Vector2(x, y);
 
         screen.SetChatSize(chatSize);
     }

@@ -43,10 +43,16 @@ public sealed class ChatTextEditTest
                 LayoutContainer.SetAnchorPreset(chat, LayoutContainer.LayoutPreset.TopRight);
                 LayoutContainer.SetMarginLeft(chat, -500);
                 LayoutContainer.SetMarginRight(chat, -10);
-                LayoutContainer.SetMarginBottom(chat, floating ? 225 : 650);
+                LayoutContainer.SetMarginBottom(chat, floating ? 280 : 650);
                 for (var i = 0; i < 50; i++)
                     chat.AddLine("История сообщений — длинная строка для заполнения всего окна чата.", Color.White);
                 Layout();
+                if (floating)
+                {
+                    Assert.That(chat.GetValue<float>(LayoutContainer.MarginBottomProperty), Is.EqualTo(280),
+                        "Initial layout must preserve restored chat margins.");
+                    Assert.That(chat.GetValue<float>(LayoutContainer.MarginLeftProperty), Is.EqualTo(-500));
+                }
                 var bottom = chat.Rect.Bottom;
                 var inputTop = chat.ChatInput.GlobalPosition.Y;
                 var history = (OutputPanel)chat.ChatInput.Parent!.Children[0];
@@ -87,6 +93,17 @@ public sealed class ChatTextEditTest
                     Assert.That(chat.ChatInput.GlobalPosition.Y, Is.EqualTo(inputTop).Within(1),
                         "The input must extend down, not move upward into the history.");
                     Assert.That(history.Size.Y, Is.EqualTo(historyHeight).Within(1));
+                    Vector2? savedSize = null;
+                    ((ResizableChatBox)chat).OnChatResizeFinish += size => savedSize = size;
+                    var click = new GUIBoundKeyEventArgs(EngineKeyFunctions.UIClick, BoundKeyState.Down,
+                        pointer, default, new Vector2(chat.Size.X - 1, chat.Size.Y - 1), chat.PixelSize - Vector2.One);
+                    typeof(ResizableChatBox).GetMethod("KeyBindDown", BindingFlags.Instance | BindingFlags.NonPublic)!
+                        .Invoke(chat, [click]);
+                    typeof(ResizableChatBox).GetMethod("KeyBindUp", BindingFlags.Instance | BindingFlags.NonPublic)!
+                        .Invoke(chat, [click]);
+                    Assert.That(savedSize.HasValue, Is.True);
+                    Assert.That(savedSize!.Value.X, Is.EqualTo(280).Within(1), "Temporary composer growth must not become the saved window height.");
+                    Assert.That(savedSize.Value.Y, Is.EqualTo(-500).Within(1));
                 }
                 else
                 {

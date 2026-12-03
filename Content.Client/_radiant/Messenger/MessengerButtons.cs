@@ -1,10 +1,11 @@
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
+using System.Numerics;
 
 namespace Content.Client._radiant.Messenger;
 
-public sealed class MessengerButton : Button
+public class MessengerButton : Button
 {
     private bool _clickDown;
 
@@ -42,6 +43,28 @@ public sealed class MessengerButton : Button
         _clickDown = false;
         base.ControlFocusExited();
         DrawModeChanged();
+    }
+}
+
+/// <summary>A compact notification toggle that does not depend on an emoji font.</summary>
+public sealed class MessengerNotificationButton : MessengerButton
+{
+    protected override void Draw(DrawingHandleScreen handle)
+    {
+        base.Draw(handle);
+        var color = Color.FromHex(Pressed ? "#A5E6CE" : "#9AA6A7");
+        var origin = PixelSize / 2;
+        var scale = UIScale;
+        Vector2 Point(float x, float y) => origin + new Vector2(x, y) * scale;
+        handle.DrawLine(Point(-6, 4), Point(6, 4), color);
+        handle.DrawLine(Point(-6, 4), Point(-4, 0), color);
+        handle.DrawLine(Point(-4, 0), Point(-4, -4), color);
+        handle.DrawLine(Point(-4, -4), Point(0, -6), color);
+        handle.DrawLine(Point(0, -6), Point(4, -4), color);
+        handle.DrawLine(Point(4, -4), Point(4, 0), color);
+        handle.DrawLine(Point(4, 0), Point(6, 4), color);
+        handle.DrawCircle(Point(0, 6), scale, color);
+        if (!Pressed) handle.DrawLine(Point(-7, -7), Point(7, 7), color);
     }
 }
 

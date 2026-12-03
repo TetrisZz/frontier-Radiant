@@ -15,7 +15,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Server._radiant.Messenger;
 
-public sealed class MessengerCartridgeSystem : EntitySystem
+public sealed partial class MessengerCartridgeSystem : EntitySystem
 {
     [Dependency] private readonly CartridgeLoaderSystem _loader = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
@@ -28,6 +28,7 @@ public sealed class MessengerCartridgeSystem : EntitySystem
     {
         SubscribeLocalEvent<MessengerCartridgeComponent, CartridgeUiReadyEvent>(OnReady);
         SubscribeLocalEvent<MessengerCartridgeComponent, CartridgeMessageEvent>(OnMessage);
+        SubscribeLocalEvent<Content.Shared.GameTicking.RoundRestartCleanupEvent>(_ => _groups.Clear());
     }
 
     public override void Update(float frameTime)
@@ -35,6 +36,7 @@ public sealed class MessengerCartridgeSystem : EntitySystem
         if (_timing.CurTime < _nextRefresh)
             return;
         _nextRefresh = _timing.CurTime + TimeSpan.FromSeconds(2);
+        PruneGroups();
         var query = EntityQueryEnumerator<MessengerCartridgeComponent, CartridgeComponent>();
         while (query.MoveNext(out var uid, out var messenger, out var cartridge))
         {
@@ -76,11 +78,29 @@ public sealed class MessengerCartridgeSystem : EntitySystem
                 if (message.Target is { } selected && Contacts(pda, comp).Any(c => c.Address == selected))
                 {
                     comp.Selected = selected;
+                    comp.SelectedGroup = null;
                     comp.Unread.Remove(selected);
                 }
                 break;
             case MessengerAction.Send:
                 Send(pda, comp, message, args.Actor);
+                break;
+            case MessengerAction.CreateGroup:
+                CreateGroup(pda, comp, message, args.Actor);
+                break;
+            case MessengerAction.SelectGroup:
+                if (TryGetGroup(pda, message.GroupId, out var group))
+                {
+                    comp.Selected = null;
+                    comp.SelectedGroup = group.Id;
+                    comp.GroupUnread.Remove(group.Id);
+                }
+                break;
+            case MessengerAction.AddGroupMembers:
+                AddGroupMembers(pda, comp, message, args.Actor);
+                break;
+            case MessengerAction.LeaveGroup:
+                LeaveGroup(pda, comp, message, args.Actor);
                 break;
         }
         Refresh(uid, pda, comp);
@@ -88,6 +108,12 @@ public sealed class MessengerCartridgeSystem : EntitySystem
 
     private void Send(EntityUid pda, MessengerCartridgeComponent comp, MessengerUiMessage message, EntityUid actor)
     {
+        if (message.GroupId != null)
+        {
+            SendGroup(pda, comp, message, actor);
+            return;
+        }
+        if (comp.SelectedGroup != null) return;
         if (message.Target is not { } address || address != comp.Selected || string.IsNullOrEmpty(message.Text) ||
             message.Text.Length > MessengerUiMessage.MaxLength)
             return;
@@ -115,12 +141,12 @@ public sealed class MessengerCartridgeSystem : EntitySystem
         Append(receiver, new MessengerMessage(senderAddress, senderPda.OwnerName, text, _timing.CurTime, true));
         if (receiver.Selected != senderAddress || !IsActive(program.Value, target.Value))
             receiver.Unread[senderAddress] = Math.Min(receiver.Unread.GetValueOrDefault(senderAddress) + 1,
-                receiver.Messages.Count(m => m.Peer == senderAddress && m.Incoming));
+                receiver.Messages.Count(m => m.GroupId == null && m.Peer == senderAddress && m.Incoming));
         if (!receiver.Muted)
             _loader.SendNotification(target.Value, Loc.GetString("messenger-notification",
                 ("name", FormattedMessage.EscapeText(senderPda.OwnerName))), text);
         _logs.Add(LogType.PdaInteract, LogImpact.Low,
-            $"{ToPrettyString(actor)} sent a PDA message from {ToPrettyString(pda)} to {ToPrettyString(target.Value)}: {text}");
+            $"{ToPrettyString(actor)} sent a PDA message from {senderPda.OwnerName} ({ToPrettyString(pda)}) to {receiverPda.OwnerName} ({ToPrettyString(target.Value)}): {text}");
         if (IsActive(program.Value, target.Value))
             Refresh(program.Value, target.Value, receiver);
     }
@@ -131,8 +157,14 @@ public sealed class MessengerCartridgeSystem : EntitySystem
         if (comp.Messages.Count > HistoryLimit)
             comp.Messages.RemoveAt(0);
         // Keep metadata bounded along with the history, including deleted PDAs.
-        foreach (var peer in comp.Unread.Keys.Where(p => comp.Messages.All(m => m.Peer != p)).ToArray())
+        foreach (var peer in comp.Unread.Keys.Where(p => comp.Messages.All(m => m.GroupId != null || m.Peer != p)).ToArray())
             comp.Unread.Remove(peer);
+        foreach (var group in comp.GroupUnread.Keys.ToArray())
+        {
+            var count = comp.Messages.Count(m => m.GroupId == group && m.Incoming);
+            if (count == 0) comp.GroupUnread.Remove(group);
+            else comp.GroupUnread[group] = Math.Min(comp.GroupUnread[group], count);
+        }
     }
 
     private List<MessengerContact> Contacts(EntityUid pda, MessengerCartridgeComponent comp)
@@ -142,6 +174,7 @@ public sealed class MessengerCartridgeSystem : EntitySystem
         for (var i = 0; i < comp.Messages.Count; i++)
         {
             var message = comp.Messages[i];
+            if (message.GroupId != null) continue;
             activity[message.Peer] = i;
             contacts[message.Peer] = new MessengerContact(message.Peer, message.PeerName, false,
                 comp.Unread.GetValueOrDefault(message.Peer), message.Text);
@@ -163,9 +196,14 @@ public sealed class MessengerCartridgeSystem : EntitySystem
     {
         if (!IsActive(uid, pda))
             return;
-        if (comp.Selected is { } selected)
+        if (comp.SelectedGroup != null && !TryGetGroup(pda, comp.SelectedGroup, out _)) comp.SelectedGroup = null;
+        if (comp.SelectedGroup is { } selectedGroup)
+            comp.GroupUnread.Remove(selectedGroup);
+        else if (comp.Selected is { } selected)
             comp.Unread.Remove(selected);
         _loader.UpdateCartridgeUiState(pda, new MessengerUiState(Contacts(pda, comp),
-            comp.Messages.Where(m => m.Peer == comp.Selected).ToList(), comp.Selected, comp.Muted, comp.Error));
+            comp.Messages.Where(m => comp.SelectedGroup is { } id ? m.GroupId == id :
+                m.GroupId == null && m.Peer == comp.Selected).ToList(), comp.Selected, comp.Muted, comp.Error,
+            GroupContacts(pda, comp), comp.SelectedGroup));
     }
 }

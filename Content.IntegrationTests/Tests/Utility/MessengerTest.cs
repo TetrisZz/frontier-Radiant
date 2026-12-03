@@ -147,7 +147,7 @@ public sealed class MessengerTest
                     Assert.That(Descendants(ui).OfType<LineEdit>().All(input => input.Size.X > 0), Is.True);
                 }
                 ui.UpdateState(new MessengerUiState(contacts, new(), peer, true, "messenger-error-offline"));
-                Assert.That(Descendants(ui).OfType<CheckBox>().Single().Pressed, Is.False);
+                Assert.That(((Button)Descendants(ui).Single(control => control.Name == "MessengerNotifications")).Pressed, Is.False);
                 TestContext.Out.WriteLine("Messenger layout assertions completed");
             });
         }

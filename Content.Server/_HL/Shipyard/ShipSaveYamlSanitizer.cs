@@ -1134,7 +1134,8 @@ public static class ShipSaveYamlSanitizer
         {
             if (!root.TryGet("entities", out SequenceDataNode? entities) || entities == null)
                 return 0;
-            return ResetSavedUseDelays(entities) + ResetSavedEquipmentActions(entities) + (updateMetadata?.Invoke(root) ?? 0);
+            return ResetSavedUseDelays(entities) + ResetSavedEquipmentActions(entities) +
+                PruneContainerReferencesToRemovedEntities(entities, new HashSet<string>()) + (updateMetadata?.Invoke(root) ?? 0);
         }, out scrubbed);
 
     private static string RewriteStoredYaml(string yaml, Func<MappingDataNode, int> scrub, out int scrubbed)

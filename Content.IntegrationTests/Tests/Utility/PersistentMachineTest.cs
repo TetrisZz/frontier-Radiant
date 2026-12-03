@@ -136,6 +136,8 @@ public sealed class PersistentMachineTest
                 Assert.That(Buffer(ordinary).GetTotalPrototypeQuantity("Water"), Is.EqualTo(FixedPoint2.New(1000)), "Ordinary machines have the same per-type limit.");
                 Assert.That(ordinaryContents.Volume, Is.EqualTo(FixedPoint2.New(500)));
                 em.EventBus.RaiseEvent(EventSource.Local, new GameRunLevelChangedEvent(GameRunLevel.InRound, GameRunLevel.PostRound));
+                em.EventBus.RaiseEvent(EventSource.Local, new RoundRestartingEvent());
+                em.EventBus.RaiseEvent(EventSource.Local, new RoundRestartCleanupEvent());
                 saveLibrary = em.System<PersistentMachineSystem>().WaitForWritesAsync();
                 saveChem = saveLibrary;
             });
@@ -174,6 +176,8 @@ public sealed class PersistentMachineTest
                 em.EventBus.RaiseLocalEvent(library, eject);
                 Assert.That(container.ContainedEntities, Is.Empty);
                 em.EventBus.RaiseEvent(EventSource.Local, new GameRunLevelChangedEvent(GameRunLevel.InRound, GameRunLevel.PostRound));
+                em.EventBus.RaiseEvent(EventSource.Local, new RoundRestartingEvent());
+                em.EventBus.RaiseEvent(EventSource.Local, new RoundRestartCleanupEvent());
                 saveLibrary = em.System<PersistentMachineSystem>().WaitForWritesAsync();
             });
             await saveLibrary;
