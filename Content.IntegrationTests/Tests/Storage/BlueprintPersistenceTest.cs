@@ -9,6 +9,11 @@ using Content.Shared.Research.Components;
 using Robust.Shared.Containers;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Serialization;
+using Robust.Shared.Serialization.Markdown;
+using Robust.Shared.Serialization.Markdown.Mapping;
+using Robust.Shared.Serialization.Markdown.Sequence;
+using Robust.Shared.Serialization.Markdown.Value;
 
 namespace Content.IntegrationTests.Tests.Storage;
 
@@ -53,6 +58,26 @@ public sealed class BlueprintPersistenceTest
                         Assert.That(em.System<ShipyardGridSaveSystem>().TryBuildShipSaveYaml(grid, out yaml, out _), Is.True);
                     }
                     em.DeleteEntity(library);
+                    // Reproduce an old save carrying both the already rolled recipes and a generator.
+                    var root = (MappingDataNode)DataNodeParser.ParseYamlStream(new StringReader(yaml!)).Single().Root;
+                    foreach (MappingDataNode group in root.Get<SequenceDataNode>("entities"))
+                    {
+                        if (group.Get<ValueDataNode>("proto").Value != "ResearchRandomBlueprint") continue;
+                        foreach (MappingDataNode item in group.Get<SequenceDataNode>("entities"))
+                        {
+                            var components = item.Get<SequenceDataNode>("components");
+                            components.Add(new MappingDataNode
+                            {
+                                { "type", "RandomBlueprint" }, { "blueprint", "NFEngineering" },
+                                { "minRolls", "1" }, { "maxRolls", "1" },
+                            });
+                        }
+                    }
+                    using (var writer = new StringWriter())
+                    {
+                        root.Write(writer);
+                        yaml = writer.ToString();
+                    }
                     using var reader = new StringReader(yaml);
                     if (deposit)
                     {

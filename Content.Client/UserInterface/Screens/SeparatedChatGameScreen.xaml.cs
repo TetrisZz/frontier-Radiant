@@ -41,5 +41,6 @@ public sealed partial class SeparatedChatGameScreen : InGameScreen
     public override void SetChatSize(Vector2 size)
     {
         ScreenContainer.ResizeMode = SplitContainer.SplitResizeMode.RespectChildrenMinSize;
+        ScreenContainer.SplitFraction = Math.Clamp(size.X, 0f, 1f);
     }
 }

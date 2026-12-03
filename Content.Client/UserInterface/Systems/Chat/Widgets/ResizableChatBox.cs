@@ -43,6 +43,7 @@ public sealed class ResizableChatBox : ChatBox
             base.EnteredTree();
 
             _clyde.OnWindowResized += ClydeOnOnWindowResized;
+            ClampAfterDelay();
         }
 
         protected override void ExitedTree()
@@ -81,7 +82,10 @@ public sealed class ResizableChatBox : ChatBox
                 // If this is done in MouseDown, Godot won't fire MouseUp as you need focus to receive MouseUps.
                 UserInterfaceManager.KeyboardFocused?.ReleaseKeyboardFocus();
 
-                OnChatResizeFinish?.Invoke(Size);
+                // Persist the user's window size, excluding temporary multiline-input growth.
+                OnChatResizeFinish?.Invoke(new Vector2(
+                    GetValue<float>(LayoutContainer.MarginBottomProperty) - _inputExpansion,
+                    GetValue<float>(LayoutContainer.MarginLeftProperty)));
             }
 
             base.KeyBindUp(args);
@@ -188,15 +192,20 @@ public sealed class ResizableChatBox : ChatBox
             // Actual height may still be clipped to the old chat bounds at this point.
             // Grow from the requested height so a clipped editor cannot prevent its own expansion.
             var inputHeight = ChatInput.DesiredSize.Y;
-            if (Parent != null && inputHeight > 0 && !MathHelper.CloseTo(inputHeight, _lastInputHeight))
+            if (Parent != null && Size.X > 0 && Size.Y > 0 && inputHeight > 0 && !MathHelper.CloseTo(inputHeight, _lastInputHeight))
             {
                 _collapsedInputHeight ??= inputHeight - Math.Max(0,
                     ChatInput.Input.DesiredSize.Y - ChatInput.Input.SingleLineHeight);
                 _lastInputHeight = inputHeight;
                 var expansion = Math.Max(0, inputHeight - _collapsedInputHeight.Value);
-                var oldBottom = GetValue<float>(LayoutContainer.MarginBottomProperty);
-                ClampSize(desiredBottom: oldBottom + expansion - _inputExpansion);
-                _inputExpansion += GetValue<float>(LayoutContainer.MarginBottomProperty) - oldBottom;
+                // An initially empty composer must not reclamp margins restored from configuration
+                // before the screen has completed its first layout.
+                if (!MathHelper.CloseTo(expansion, _inputExpansion))
+                {
+                    var oldBottom = GetValue<float>(LayoutContainer.MarginBottomProperty);
+                    ClampSize(desiredBottom: oldBottom + expansion - _inputExpansion);
+                    _inputExpansion += GetValue<float>(LayoutContainer.MarginBottomProperty) - oldBottom;
+                }
             }
 
             // we do the clamping after a delay (after UI scale / window resize)

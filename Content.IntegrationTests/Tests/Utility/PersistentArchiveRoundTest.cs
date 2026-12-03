@@ -18,9 +18,11 @@ using Content.Shared.Lock;
 using Content.Shared.Paper;
 using Content.Shared.Research.Components;
 using Content.Shared.Storage;
+using Content.Shared.Storage.EntitySystems;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
+using Robust.Shared.Maths;
 
 namespace Content.IntegrationTests.Tests.Utility;
 
@@ -40,7 +42,7 @@ public sealed class PersistentArchiveRoundTest
     private const string LegacyBlueprints = """
         version: 1
         blueprints:
-        - prototype: ResearchRandomBlueprint
+        - prototype: NFBlueprintEngineeringRandom
           name: legacy captain jetpack
           blueprint:
             providedRecipes: [JetpackCaptain]
@@ -111,13 +113,15 @@ public sealed class PersistentArchiveRoundTest
                 Assert.That(BufferAmount(em, chem), Is.EqualTo(FixedPoint2.New(17)));
                 SetWater(em, chem, 42);
                 EndRound(em);
-                // Post-round grief must not alter the already captured commit.
+                // Changes made after the scoreboard must be captured at restart, not duplicated.
                 SetWater(em, chem, 1);
                 em.DeleteEntity(Contents(em, library, "blueprint").Single());
             });
             await Flush(pair);
+            Assert.That((await database.GetMachineStorageAsync(chemKey))!.Revision, Is.EqualTo(1), "The scoreboard must not commit an inventory players can still change.");
             await pair.Server.WaitAssertion(() =>
             {
+                em.EventBus.RaiseEvent(EventSource.Local, new RoundRestartingEvent());
                 em.EventBus.RaiseEvent(EventSource.Local, new RoundRestartCleanupEvent());
                 em.DeleteEntity(chem);
                 em.DeleteEntity(library);
@@ -127,8 +131,8 @@ public sealed class PersistentArchiveRoundTest
             await Loaded(pair, chem, library);
             await pair.Server.WaitAssertion(() =>
             {
-                Assert.That(BufferAmount(em, chem), Is.EqualTo(FixedPoint2.New(42)));
-                Assert.That(Contents(em, library, "blueprint"), Has.Count.EqualTo(1));
+                Assert.That(BufferAmount(em, chem), Is.EqualTo(FixedPoint2.New(1)));
+                Assert.That(Contents(em, library, "blueprint"), Is.Empty);
             });
             Assert.That((await database.GetMachineStorageAsync(chemKey))!.Revision, Is.EqualTo(2));
         }
@@ -162,6 +166,8 @@ public sealed class PersistentArchiveRoundTest
                         Assert.That(em.GetComponent<PersistentMachineComponent>(duplicate).Available, Is.False);
                     }
                     EndRound(em);
+                    em.EventBus.RaiseEvent(EventSource.Local, new RoundRestartingEvent());
+                    em.EventBus.RaiseEvent(EventSource.Local, new RoundRestartCleanupEvent());
                 });
                 await Flush(pair);
                 var row = await database.GetMachineStorageAsync(key);
@@ -226,8 +232,18 @@ public sealed class PersistentArchiveRoundTest
                 var loose = em.SpawnEntity("Paper", map.GridCoords);
                 em.GetComponent<PaperComponent>(loose).Content = "loose inventory record";
                 Insert(high, loose);
+                var bagLocation = new ItemStorageLocation(Angle.FromDegrees(180), new Vector2i(6, 2));
+                Assert.That(em.System<SharedStorageSystem>().TrySetItemStorageLocation((bag, null), (high, null), bagLocation), Is.True);
+                Assert.That(em.System<SharedStorageSystem>().TrySetItemStorageLocation((loose, null), (high, null),
+                    new ItemStorageLocation(Angle.FromDegrees(90), new Vector2i(4, 0))), Is.True);
+                // These prototypes deliberately forbid map saving; only those items should be skipped.
+                Insert(high, em.SpawnEntity("NFBlueprintEngineeringRandom", map.GridCoords));
+                Insert(bag, em.SpawnEntity("NFBlueprintScienceRandom", map.GridCoords));
+                Insert(bag, em.SpawnEntity("NFBlueprintEngineeringRandom", map.GridCoords));
                 Insert(medium, em.SpawnEntity("Wrench", map.GridCoords));
                 EndRound(em);
+                em.EventBus.RaiseEvent(EventSource.Local, new RoundRestartingEvent());
+                em.EventBus.RaiseEvent(EventSource.Local, new RoundRestartCleanupEvent());
             });
             await Flush(pair);
             var database = pair.Server.ResolveDependency<IServerDbManager>();
@@ -249,6 +265,11 @@ public sealed class PersistentArchiveRoundTest
                 Assert.That(roots, Has.Count.EqualTo(2));
                 Assert.That(em.GetComponent<PaperComponent>(roots.Single(item => em.HasComponent<PaperComponent>(item))).Content, Is.EqualTo("loose inventory record"));
                 var bag = roots.Single(item => em.HasComponent<StorageComponent>(item));
+                Assert.That(em.GetComponent<StorageComponent>(high).StoredItems[bag],
+                    Is.EqualTo(new ItemStorageLocation(Angle.FromDegrees(180), new Vector2i(6, 2))));
+                var loose = roots.Single(item => em.HasComponent<PaperComponent>(item));
+                Assert.That(em.GetComponent<StorageComponent>(high).StoredItems[loose],
+                    Is.EqualTo(new ItemStorageLocation(Angle.FromDegrees(90), new Vector2i(4, 0))));
                 Assert.That(em.GetComponent<MetaDataComponent>(bag).EntityName, Is.EqualTo("marked evidence bag"));
                 var bagItems = Contents(em, bag, StorageComponent.ContainerId);
                 Assert.That(bagItems, Has.Count.EqualTo(2));

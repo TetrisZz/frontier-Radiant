@@ -26,6 +26,13 @@ public sealed class RandomBlueprintSystem : EntitySystem
         if (!TryComp(ent, out BlueprintComponent? blueprintComp))
             return;
 
+        // A deserialized paper already contains its rolled recipes. Do not append another roll.
+        if (blueprintComp.ProvidedRecipes.Count > 0)
+        {
+            RemComp<RandomBlueprintComponent>(ent);
+            return;
+        }
+
         if (!_proto.TryIndex(ent.Comp.Blueprint, out var blueprintProto))
             return;
 
@@ -58,5 +65,7 @@ public sealed class RandomBlueprintSystem : EntitySystem
             _blueprintLathe.AddBlueprintRecipe((ent, blueprintComp), _random.PickAndTake(recipeList), false);
         }
         Dirty(ent, blueprintComp);
+        // Record this component as missing when saving, so restoration cannot roll it again.
+        RemComp<RandomBlueprintComponent>(ent);
     }
 }

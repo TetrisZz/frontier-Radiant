@@ -1,6 +1,7 @@
 using System.Threading.Tasks;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Research.Components;
+using Content.Shared.Storage;
 using Robust.Shared.Serialization;
 
 namespace Content.Server._radiant.Machines;
@@ -30,6 +31,9 @@ public sealed partial class MachineStorageSnapshot
     [DataField] public string? Entities;
     [DataField] public int EntityCount;
     [DataField] public Dictionary<string, List<int>> Containers = new();
+    // Optional for compatibility with existing v2 archives, which used automatic placement.
+    [DataField] public Dictionary<int, ItemStorageLocation> ItemLocations = new();
+    [DataField] public Dictionary<string, List<ItemStorageLocation>> SavedLocations = new();
 }
 
 [DataDefinition]

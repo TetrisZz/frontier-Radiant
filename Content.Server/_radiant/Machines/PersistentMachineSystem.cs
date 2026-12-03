@@ -5,6 +5,7 @@ using Content.Server.Chemistry.Components;
 using Content.Server.Database;
 using Content.Server.GameTicking;
 using Content.Server._radiant.ResearchBlueprints;
+using Content.Server._NF.Stacks.Components;
 using Content.Shared._radiant.ResearchBlueprints;
 using Content.Shared.Chemistry;
 using Content.Shared.Chemistry.EntitySystems;
@@ -23,8 +24,8 @@ using YamlDotNet.RepresentationModel;
 namespace Content.Server._radiant.Machines;
 
 /// <summary>
-/// Restore the round-start archive on spawn. Only an InRound -> PostRound transition commits changes.
-/// Destruction, server shutdown and round cleanup must never replace the last good archive.
+/// Restore the round-start archive on spawn. Commit a normally ended round immediately before cleanup.
+/// Destruction, server shutdown and aborted rounds never replace the last good archive.
 /// </summary>
 public sealed partial class PersistentMachineSystem : EntitySystem
 {
@@ -57,6 +58,7 @@ public sealed partial class PersistentMachineSystem : EntitySystem
         SubscribeLocalEvent<PersistentMachineComponent, ExaminedEvent>((uid, comp, args) =>
             args.PushMarkup(Loc.GetString(comp.Failed ? "persistent-machine-error" : comp.Ready ? "persistent-machine-ready" : "persistent-machine-loading")));
         SubscribeLocalEvent<GameRunLevelChangedEvent>(OnRunLevelChanged);
+        SubscribeLocalEvent<RoundRestartingEvent>(OnRoundRestarting);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
     }
 
@@ -188,6 +190,8 @@ public sealed partial class PersistentMachineSystem : EntitySystem
                     try
                     {
                         EntityManager.AddComponent(uid, _serialization.CreateCopy(item.Blueprint, notNullableOverride: true), overwrite: true);
+                        // Older archives stored the rolled result alongside a random-paper prototype.
+                        RemComp<RandomBlueprintComponent>(uid);
                         EntityManager.InitializeAndStartEntity(uid);
                         _metadata.SetEntityName(uid, item.Name);
                         if (!_containers.Insert(uid, container)) throw new InvalidDataException("Could not restore a stored blueprint into its machine.");
@@ -215,13 +219,17 @@ public sealed partial class PersistentMachineSystem : EntitySystem
         return writer.ToString();
     }
 
-    /// <summary>Wait for already captured end-of-round writes; this cannot force a mid-round save.</summary>
+    /// <summary>Wait for already captured restart writes; this cannot force a mid-round save.</summary>
     public Task WaitForWritesAsync() => Task.WhenAll(_writes.Values.ToArray());
 
     private void OnRunLevelChanged(GameRunLevelChangedEvent args)
     {
         if (args.Old != GameRunLevel.InRound || args.New != GameRunLevel.PostRound || _roundEnded) return;
         _roundEnded = true;
+    }
+
+    private void SaveArchives()
+    {
         // Count ALL instances, including failed/duplicate machines. Never choose an arbitrary winner.
         var groups = new Dictionary<string, List<Entity<PersistentMachineComponent>>>();
         var query = EntityQueryEnumerator<PersistentMachineComponent>();
@@ -273,6 +281,14 @@ public sealed partial class PersistentMachineSystem : EntitySystem
         _reads.Clear();
         _roundStart.Clear();
         _roundEnded = false;
+    }
+
+    private void OnRoundRestarting(RoundRestartingEvent args)
+    {
+        // Include post-round withdrawals/deposits, before any cleanup handler can remove items.
+        if (!_roundEnded) return;
+        _roundEnded = false;
+        SaveArchives();
     }
 
     private void OnDestroyed(EntityUid uid, PersistentMachineComponent comp, DestructionEventArgs args)
