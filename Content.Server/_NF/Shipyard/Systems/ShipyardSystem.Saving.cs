@@ -239,7 +239,7 @@ public sealed partial class ShipyardSystem
                 SaveError(uid, console, player, decision.PopupReasonLocId ?? "shipyard-load-invalid-signature");
                 return;
             }
-            var yaml = ShipSaveYamlSanitizer.ScrubShipLoadYaml(file.ShipYamlString(), out _);
+            var yaml = ShipSaveYamlSanitizer.ScrubShipLoadYaml(file.ShipYamlString(), out _, _prototypeManager);
             SetupShipyardIfNeeded();
             using var reader = new StringReader(yaml);
             if (ShipyardMap == null || !_mapLoader.TryLoadGrid(ShipyardMap.Value, reader, "saved ship",

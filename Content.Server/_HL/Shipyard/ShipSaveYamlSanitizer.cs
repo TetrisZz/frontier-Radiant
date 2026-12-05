@@ -651,6 +651,7 @@ public static class ShipSaveYamlSanitizer
             }
         }
 
+        ResetSavedPinpointers(protoSeq, prototypeManager);
         ResetSavedEquipmentActions(protoSeq);
         // Final pass: remove stale container/storage references to entities dropped above.
         PruneContainerReferencesToRemovedEntities(protoSeq, removedEntityUids);
@@ -677,7 +678,7 @@ public static class ShipSaveYamlSanitizer
     // the container slots that held them (a legacy artifact's grant action sits in its 'actions'
     // container). Prototype RENAMES are deliberately not handled here: triad_migration.yml applies
     // them inside the engine's deserializer, for this path and every other map load alike.
-    public static int ScrubShipLoadNode(MappingDataNode root)
+    public static int ScrubShipLoadNode(MappingDataNode root, IPrototypeManager? prototypeManager = null)
     {
         if (!root.TryGet("entities", out SequenceDataNode? protoSeq) || protoSeq == null)
             return 0;
@@ -686,7 +687,7 @@ public static class ShipSaveYamlSanitizer
         // interfaces so storage, gas tank, and other bound UIs work after loading those existing saves.
         var scrubbed = RestoreFilteredUserInterfaces(protoSeq);
         scrubbed += ClearSavedStationRecordKeys(protoSeq);
-        scrubbed += ResetSyndicatePoiPinpointers(protoSeq);
+        scrubbed += ResetSavedPinpointers(protoSeq, prototypeManager);
         scrubbed += ResetSavedUseDelays(protoSeq);
         scrubbed += ResetSavedEquipmentActions(protoSeq);
         var removedEntityUids = new HashSet<string>(StringComparer.Ordinal);
@@ -696,11 +697,10 @@ public static class ShipSaveYamlSanitizer
     }
 
     /// <summary>
-    /// Older ship saves may omit PinpointerComponent because its SyndicateFOB target is inherited
-    /// unchanged from PinpointerSyndicatePOI. Add an explicit override while importing those files,
-    /// so this one-round POI location is not restored from the prototype on every deployment.
+    /// Writes explicit overrides for pinpointer targets, including targets inherited from prototypes.
+    /// Drops tracking markers from entities that were linked to a pinpointer before the save.
     /// </summary>
-    private static int ResetSyndicatePoiPinpointers(SequenceDataNode protoSeq)
+    private static int ResetSavedPinpointers(SequenceDataNode protoSeq, IPrototypeManager? prototypeManager)
     {
         var reset = 0;
         foreach (var groupNode in protoSeq)
@@ -709,46 +709,56 @@ public static class ShipSaveYamlSanitizer
                 || !group.TryGet("entities", out SequenceDataNode? entities) || entities == null)
                 continue;
 
-            var isPoiPinpointer = group.TryGet("proto", out ValueDataNode? protoId)
-                && protoId?.Value == "PinpointerSyndicatePOI";
+            EntityPrototype? prototype = null;
+            if (group.TryGet("proto", out ValueDataNode? protoId) && protoId is { IsNull: false })
+                prototypeManager?.TryIndex<EntityPrototype>(protoId.Value, out prototype);
+            var inheritsPinpointer = prototype?.Components.ContainsKey("Pinpointer") == true;
+            var inheritsTrackingMarker = prototype?.Components.ContainsKey("PinpointerTarget") == true;
 
             foreach (var entityNode in entities)
             {
                 if (entityNode is not MappingDataNode entity)
                     continue;
 
-                if (!entity.TryGet("components", out SequenceDataNode? components) || components == null)
+                entity.TryGet("components", out SequenceDataNode? components);
+                entity.TryGet("missingComponents", out SequenceDataNode? missing);
+                var trackingIndex = components == null ? -1 : FindComponentIndex(components, "PinpointerTarget");
+                if (trackingIndex >= 0)
                 {
-                    if (!isPoiPinpointer)
-                        continue;
-
-                    components = new SequenceDataNode();
-                    entity["components"] = components;
+                    components!.RemoveAt(trackingIndex);
+                    reset++;
                 }
 
-                MappingDataNode? pinpointer = null;
-                foreach (var componentNode in components)
+                if (inheritsTrackingMarker && !IsMissing(missing, "PinpointerTarget"))
                 {
-                    if (componentNode is MappingDataNode component
-                        && component.TryGet("type", out ValueDataNode? type)
-                        && type?.Value == "Pinpointer")
-                    {
-                        pinpointer = component;
-                        break;
-                    }
+                    if (missing == null)
+                        entity["missingComponents"] = missing = new SequenceDataNode();
+                    missing.Add(new ValueDataNode("PinpointerTarget"));
+                    reset++;
                 }
 
-                var targetsSyndicateFob = pinpointer != null
-                    && pinpointer.TryGet("component", out ValueDataNode? target)
-                    && target?.Value == "SyndicateFOB";
-                if (!isPoiPinpointer && !targetsSyndicateFob)
+                var pinpointerIndex = components == null ? -1 : FindComponentIndex(components, "Pinpointer");
+                if (pinpointerIndex < 0 && (!inheritsPinpointer || IsMissing(missing, "Pinpointer")))
                     continue;
 
-                if (pinpointer == null)
+                MappingDataNode pinpointer;
+                if (pinpointerIndex >= 0)
                 {
+                    pinpointer = (MappingDataNode)components![pinpointerIndex];
+                }
+                else
+                {
+                    if (components == null)
+                        entity["components"] = components = new SequenceDataNode();
                     pinpointer = new MappingDataNode { { "type", new ValueDataNode("Pinpointer") } };
                     components.Add(pinpointer);
                 }
+
+                if (pinpointer.TryGet("component", out ValueDataNode? target) && target is { IsNull: true }
+                    && pinpointer.TryGet("targetName", out ValueDataNode? name) && name is { IsNull: true }
+                    && pinpointer.TryGet("canRetarget", out ValueDataNode? canRetarget) && canRetarget?.Value == "true"
+                    && pinpointer.TryGet("updateTargetName", out ValueDataNode? updateName) && updateName?.Value == "true")
+                    continue;
 
                 pinpointer["component"] = ValueDataNode.Null();
                 pinpointer["targetName"] = ValueDataNode.Null();
@@ -759,6 +769,9 @@ public static class ShipSaveYamlSanitizer
         }
 
         return reset;
+
+        static bool IsMissing(SequenceDataNode? missing, string component)
+            => missing?.Any(node => node is ValueDataNode value && value.Value == component) == true;
     }
 
     private static int ResetSavedEquipmentActions(SequenceDataNode protoSeq)
@@ -1122,19 +1135,20 @@ public static class ShipSaveYamlSanitizer
     /// whose nodes are missing, and dangling entity references, and re-emits it. Returns the text
     /// unchanged when there is nothing to remove or when it cannot be parsed.
     /// </summary>
-    public static string ScrubShipLoadYaml(string yaml, out int scrubbed)
-        => RewriteStoredYaml(yaml, ScrubShipLoadNode, out scrubbed);
+    public static string ScrubShipLoadYaml(string yaml, out int scrubbed, IPrototypeManager? prototypeManager = null)
+        => RewriteStoredYaml(yaml, root => ScrubShipLoadNode(root, prototypeManager), out scrubbed);
 
     /// <summary>
-    /// Clears transient item timers for deposit storage, without ship-specific content filtering.
+    /// Clears transient item timers and pinpointer targets without ship-specific content filtering.
     /// Applied on both write and read so existing database records are repaired as well.
     /// </summary>
-    public static string ScrubStoredItemYaml(string yaml, out int scrubbed, Func<MappingDataNode, int>? updateMetadata = null)
+    public static string ScrubStoredItemYaml(string yaml, out int scrubbed,
+        Func<MappingDataNode, int>? updateMetadata = null, IPrototypeManager? prototypeManager = null)
         => RewriteStoredYaml(yaml, root =>
         {
             if (!root.TryGet("entities", out SequenceDataNode? entities) || entities == null)
                 return 0;
-            return ResetSavedUseDelays(entities) + ResetSavedEquipmentActions(entities) +
+            return ResetSavedPinpointers(entities, prototypeManager) + ResetSavedUseDelays(entities) + ResetSavedEquipmentActions(entities) +
                 PruneContainerReferencesToRemovedEntities(entities, new HashSet<string>()) + (updateMetadata?.Invoke(root) ?? 0);
         }, out scrubbed);
 
