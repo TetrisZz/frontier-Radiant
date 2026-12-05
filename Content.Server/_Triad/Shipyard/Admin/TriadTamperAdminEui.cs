@@ -130,7 +130,7 @@ public sealed partial class TriadTamperAdminEui : BaseEui, ITriadTamperAuditObse
 
             case TriadTamperAdminGrantPermitMessage gp:
             {
-                // Grant a one-session permit for this exact ship file, including a sold/revoked save.
+                // The server decides whether this file needs a recovery or an import permit.
                 var adminId = Player.UserId.UserId;
                 var grantedAt = DateTime.UtcNow;
                 // Capture the round on the main thread; recording happens after the async grant.
@@ -146,7 +146,37 @@ public sealed partial class TriadTamperAdminEui : BaseEui, ITriadTamperAuditObse
                 _ = RevokePermitAsync(rp.Target, adminId, roundId);
                 break;
             }
+
+            case TriadTamperAdminSetLoadBlockMessage block:
+                SetLoadBlock(block);
+                break;
         }
+    }
+
+    private void SetLoadBlock(TriadTamperAdminSetLoadBlockMessage message)
+    {
+        var row = _state.AuditPage.FirstOrDefault(entry => entry.Id == message.AuditRowId);
+        if (row == null || row.ShipHashHex.Length != 64)
+            return;
+
+        var hash = row.ShipHashHex.ToUpperInvariant();
+        try
+        {
+            var policy = _entMan.System<TriadTamperPolicyService>();
+            if (policy.SetShipLoadBlock(hash, message.Blocked))
+            {
+                var roundId = CurrentRoundId();
+                policy.RecordAdminAction(
+                    message.Blocked ? TriadShipyardEventType.LoadBlockGranted : TriadShipyardEventType.LoadBlockRevoked,
+                    row.PlayerUserId, row.PlayerName, Player.UserId.UserId, roundId > 0 ? roundId : null,
+                    Convert.FromHexString(hash), row.ShipName);
+            }
+        }
+        catch (Exception exception)
+        {
+            Robust.Shared.Log.Logger.ErrorS("triad.tamper", $"Unable to change ship load block: {exception}");
+        }
+        _ = RefreshAsync();
     }
 
     // Parse the client-sent event-type names into the enum, dropping any that don't match. Never
@@ -243,8 +273,11 @@ public sealed partial class TriadTamperAdminEui : BaseEui, ITriadTamperAuditObse
         var names = await ResolveNamesAsync(nameIds);
 
         var permitDtos = new List<PermitDto>(permits.Count);
+        var policy = _entMan.System<TriadTamperPolicyService>();
         foreach (var p in permits)
         {
+            if (!policy.HasActiveShipLoadPermit(p.PlayerUserId, currentRound))
+                continue;
             permitDtos.Add(new PermitDto(
                 p.PlayerUserId,
                 names.GetValueOrDefault(p.PlayerUserId),
@@ -257,12 +290,17 @@ public sealed partial class TriadTamperAdminEui : BaseEui, ITriadTamperAuditObse
         // Audit rows: the acting admin's name only matters on admin-action rows (the rest have no
         // AdminUserId), and it was already resolved in the batch above.
         var auditRows = new List<AuditRowDto>(page.Rows.Count);
+        var signing = _entMan.System<ShipSaveSigningSystem>();
+        var blockedByHash = new Dictionary<string, bool>();
         foreach (var r in page.Rows)
         {
             var fingerprint = r.PublicKey != null
                 ? HexFingerprint.Format(SHA256.HashData(r.PublicKey))
                 : null;
             var adminName = r.AdminUserId.HasValue ? names.GetValueOrDefault(r.AdminUserId.Value) : null;
+            var hash = HexFingerprint.Format(r.ShipHash);
+            if (r.ShipHash.Length == 32 && !blockedByHash.ContainsKey(hash))
+                blockedByHash[hash] = signing.IsLoadBlocked(hash.ToUpperInvariant());
             auditRows.Add(new AuditRowDto(
                 r.Id,
                 r.At,
@@ -270,13 +308,14 @@ public sealed partial class TriadTamperAdminEui : BaseEui, ITriadTamperAuditObse
                 r.PlayerUserId,
                 r.PlayerName,
                 r.ShipName,
-                HexFingerprint.Format(r.ShipHash),
+                hash,
                 fingerprint,
                 r.SaveTimeAppraisal,
                 r.LoadTimeAppraisal,
                 r.VesselId,
                 r.MapId,
-                adminName));
+                adminName,
+                blockedByHash.GetValueOrDefault(hash)));
         }
 
         if (_closed || version != _refreshVersion || !_admins.HasAdminFlag(Player, AdminFlags.Admin))
@@ -308,25 +347,27 @@ public sealed partial class TriadTamperAdminEui : BaseEui, ITriadTamperAuditObse
             return;
         try
         {
+            var status = _entMan.System<ShipSaveSigningSystem>().GetStatus(shipHashHex.ToUpperInvariant());
+            if (status is ShipSaveStatus.Deployed or ShipSaveStatus.Superseded or ShipSaveStatus.Blocked)
+                return;
+
             notes = notes is { } value ? value[..Math.Min(value.Length, 500)] : null;
             await _permitStore.GrantAsync(target, adminId, grantedAt, notes, default);
             // Closing the audit window after clicking Grant must not cancel the action. The exact-file
             // permit is revoked by the player's disconnect handler. Undo it if the target disconnected
             // while the database write was pending.
-            if (session.Status == Robust.Shared.Enums.SessionStatus.Disconnected)
-            {
-                await _permitStore.RevokeAsync(target, default);
-                return;
-            }
             var policy = _entMan.System<TriadTamperPolicyService>();
-            if (!policy.GrantShipLoadPermit(target, shipHashHex))
+            if (!_admins.HasAdminFlag(Player, AdminFlags.Admin)
+                || session.Status == Robust.Shared.Enums.SessionStatus.Disconnected
+                || !policy.GrantShipLoadPermit(target, shipHashHex, adminId, roundId, status))
             {
-                await _permitStore.RevokeAsync(target, default);
+                if (!policy.HasActiveShipLoadPermit(target, CurrentRoundId()))
+                    await _permitStore.RevokeAsync(target, default);
                 return;
             }
-            var targetName = await ResolveNameAsync(target);
-            policy.RecordPermitAction(
-                TriadShipyardEventType.PermitGranted, target, targetName, adminId, roundId > 0 ? roundId : null);
+            policy.RecordAdminAction(
+                TriadShipyardEventType.PermitGranted, target, session.Name, adminId,
+                roundId > 0 ? roundId : null, Convert.FromHexString(shipHashHex));
             if (!_closed && _admins.HasAdminFlag(Player, AdminFlags.Admin))
                 await RefreshAsync();
         }
@@ -343,7 +384,7 @@ public sealed partial class TriadTamperAdminEui : BaseEui, ITriadTamperAuditObse
             _entMan.System<TriadTamperPolicyService>().RevokeShipLoadPermits(target);
             await _permitStore.RevokeAsync(target, default);
             var targetName = await ResolveNameAsync(target);
-            _entMan.System<TriadTamperPolicyService>().RecordPermitAction(
+            _entMan.System<TriadTamperPolicyService>().RecordAdminAction(
                 TriadShipyardEventType.PermitRevoked, target, targetName, adminId, roundId > 0 ? roundId : null);
             await RefreshAsync();
         }

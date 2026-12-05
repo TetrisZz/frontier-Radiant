@@ -10,7 +10,7 @@ namespace Content.Tests.Server._Triad;
 public sealed class ShipSaveAvailabilityTest
 {
     [Test]
-    public void DeploymentBlocksDuplicatesButCanRecoverAfterRestart()
+    public void DeploymentRequiresRecoveryAfterRestart()
     {
         var files = new VirtualWritableDirProvider();
         var running = new ShipSaveAvailabilityStore(files, Guid.NewGuid());
@@ -22,10 +22,16 @@ public sealed class ShipSaveAvailabilityTest
         running.Deploy("ship");
         Assert.That(running.IsAvailable("ship"), Is.False);
         var restarted = new ShipSaveAvailabilityStore(files, Guid.NewGuid());
-        Assert.That(restarted.IsAvailable("ship"), Is.True);
+        Assert.That(restarted.GetStatus("ship"), Is.EqualTo(ShipSaveStatus.RecoveryRequired));
+        Assert.That(restarted.SetBlocked("ship", true), Is.True);
+        var blockedRestart = new ShipSaveAvailabilityStore(files, Guid.NewGuid());
+        Assert.That(blockedRestart.GetStatus("ship"), Is.EqualTo(ShipSaveStatus.Blocked));
+        Assert.That(blockedRestart.SetBlocked("ship", false), Is.True);
+        Assert.That(restarted.GetStatus("ship"), Is.EqualTo(ShipSaveStatus.RecoveryRequired));
         restarted.Deploy("ship");
         Assert.That(restarted.IsAvailable("ship"), Is.False);
-        Assert.That(new ShipSaveAvailabilityStore(files, Guid.NewGuid()).IsAvailable("ship"), Is.True);
+        Assert.That(new ShipSaveAvailabilityStore(files, Guid.NewGuid()).GetStatus("ship"),
+            Is.EqualTo(ShipSaveStatus.RecoveryRequired));
     }
 
     [Test]
@@ -33,17 +39,18 @@ public sealed class ShipSaveAvailabilityTest
     {
         var files = new VirtualWritableDirProvider();
         var running = new ShipSaveAvailabilityStore(files, Guid.NewGuid());
-        running.MakeAvailable("old");
-        running.Deploy("old");
-        running.MakeAvailable("new");
-        running.Revoke("old");
-        Assert.That(running.IsKnown("old"), Is.True, "Revoked files must not look like unknown legacy imports");
+        var old = new string('A', 64);
+        var next = new string('B', 64);
+        running.MakeAvailable(old);
+        running.Deploy(old);
+        running.Replace(old, next);
         var restarted = new ShipSaveAvailabilityStore(files, Guid.NewGuid());
-        Assert.That(restarted.IsAvailable("old"), Is.False);
-        Assert.That(restarted.IsAvailable("new"), Is.True);
-        restarted.Deploy("new");
-        restarted.Revoke("new");
-        Assert.That(new ShipSaveAvailabilityStore(files, Guid.NewGuid()).IsAvailable("new"), Is.False);
+        Assert.That(restarted.GetStatus(old), Is.EqualTo(ShipSaveStatus.Superseded));
+        Assert.That(restarted.IsAvailable(next), Is.True);
+        restarted.Deploy(next);
+        restarted.Revoke(next);
+        Assert.That(new ShipSaveAvailabilityStore(files, Guid.NewGuid()).GetStatus(next),
+            Is.EqualTo(ShipSaveStatus.Revoked));
     }
 
     [Test]
@@ -51,13 +58,19 @@ public sealed class ShipSaveAvailabilityTest
     {
         var files = new VirtualWritableDirProvider();
         var running = new ShipSaveAvailabilityStore(files, Guid.NewGuid());
-        running.MakeAvailable("old");
-        running.Deploy("old");
-        running.MakeAvailable("failed");
-        running.Revoke("failed");
+        var old = new string('A', 64);
+        var next = new string('B', 64);
+        running.MakeAvailable(old);
+        running.Deploy(old);
+        // Simulate termination after writing the candidate, before publishing the replacement link.
+        using (var stream = files.OpenWrite(new ResPath($"/Shipyard/available/{next}.bin")))
+        {
+            stream.WriteByte(4);
+            stream.Write(Convert.FromHexString(old));
+        }
         var restarted = new ShipSaveAvailabilityStore(files, Guid.NewGuid());
-        Assert.That(restarted.IsAvailable("old"), Is.True);
-        Assert.That(restarted.IsAvailable("failed"), Is.False);
+        Assert.That(restarted.GetStatus(old), Is.EqualTo(ShipSaveStatus.RecoveryRequired));
+        Assert.That(restarted.GetStatus(next), Is.EqualTo(ShipSaveStatus.Superseded));
     }
 
     [Test]

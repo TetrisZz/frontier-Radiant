@@ -191,12 +191,11 @@ public sealed partial class ShipyardGridSaveSystem : EntitySystem
             return;
         }
         var station = _station.GetOwningStation(save.Grid);
-        var replacedPath = TryComp<DeployedShipSaveComponent>(save.Grid, out var deployment)
-            && deployment.Loader == save.Session.UserId ? deployment.SourceFilePath : null;
+        TryComp<DeployedShipSaveComponent>(save.Grid, out var deployment);
+        var replacedPath = deployment != null && deployment.Loader == save.Session.UserId ? deployment.SourceFilePath : null;
         try
         {
-            _signing.MakeAvailable(save.File);
-            QueueDel(save.Grid);
+            _signing.CommitSave(save.File, deployment);
         }
         catch (Exception exception)
         {
@@ -213,6 +212,7 @@ public sealed partial class ShipyardGridSaveSystem : EntitySystem
             return;
         }
 
+        QueueDel(save.Grid);
         _tamperPolicy.RecordSave(save.File, save.Session, Name(save.Grid));
 
         // The file and grid removal are committed. A bookkeeping error is not a failed save.
