@@ -29,6 +29,10 @@ public enum TriadShipyardEventType
     LoadRejectedUnsigned         = 9,
     LoadRejectedInvalidSignature = 10,
     LoadRejectedForeignKey       = 11,
+    LoadRecoveryRequired        = 12,
+    LoadRecovered                = 13,
+    LoadBlockGranted             = 14,
+    LoadBlockRevoked             = 15,
 }
 
 public class TriadShipyardAuditEvent

@@ -414,7 +414,7 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
                 {
                     root[DepositLocationKey] = _serialization.WriteValue(location, alwaysWrite: true);
                     return 1;
-                });
+                }, _prototypeManager);
                 if (changes == 0)
                     throw new InvalidDataException("Could not write the deposit box position.");
                 entityDataList.Add(snapshot);
@@ -682,7 +682,7 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
                     if (root.TryGet(DepositLocationKey, out MappingDataNode? savedLocation))
                         location = _serialization.Read<ItemStorageLocation>(savedLocation);
                     return 0;
-                }));
+                }, _prototypeManager));
                 if (!_loader.TryLoadEntity(reader, "safety deposit box", out var entity))
                     throw new InvalidDataException($"Failed to load a saved item from safety deposit box {boxId}.");
 
