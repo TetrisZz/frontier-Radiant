@@ -84,7 +84,7 @@ public sealed partial class TriadTamperAdminWindow : DefaultWindow
         _actionBoxes = new List<(CheckBox, string[])>
         {
             (ActionSaveSigned, new[] { "SaveSigned" }),
-            (ActionVerifiedTrusted, new[] { "LoadVerifiedTrusted" }),
+            (ActionVerifiedTrusted, new[] { "LoadVerifiedTrusted", "LoadRecovered" }),
             (ActionVerifiedUntrusted, new[] { "LoadVerifiedUntrusted" }),
             (ActionUnsigned, new[] { "LoadUnsigned" }),
             (ActionInvalidSignature, new[] { "LoadInvalidSignature" }),
@@ -96,14 +96,27 @@ public sealed partial class TriadTamperAdminWindow : DefaultWindow
                 "LoadRejectedUnsigned",
                 "LoadRejectedInvalidSignature",
                 "LoadRejectedForeignKey",
+                "LoadRecoveryRequired",
             }),
             (ActionPermitGranted, new[] { "PermitGranted" }),
             (ActionPermitRevoked, new[] { "PermitRevoked" }),
+            (ActionLoadBlocks, new[] { "LoadBlockGranted", "LoadBlockRevoked" }),
         };
         foreach (var (box, _) in _actionBoxes)
             box.Pressed = true;
 
         GrantPermitButton.OnPressed += _ => GrantPermitForSelected();
+        LoadBlockButton.OnPressed += _ =>
+        {
+            if (_selectedRow is { } row)
+            {
+                _eui.Send(new TriadTamperAdminSetLoadBlockMessage
+                {
+                    AuditRowId = row.Id,
+                    Blocked = !row.LoadBlocked,
+                });
+            }
+        };
     }
 
     public void UpdateState(TriadTamperAdminEuiState state)
@@ -319,6 +332,10 @@ public sealed partial class TriadTamperAdminWindow : DefaultWindow
     private void UpdateFooter()
     {
         var r = _selectedRow;
+        LoadBlockButton.Disabled = r?.ShipHashHex.Length != 64;
+        LoadBlockButton.Text = Loc.GetString(r?.LoadBlocked == true
+            ? "tamper-audit-unblock-load"
+            : "tamper-audit-block-load");
         if (r == null)
         {
             SelectedLabel.Text = Loc.GetString("tamper-audit-select");
@@ -341,7 +358,10 @@ public sealed partial class TriadTamperAdminWindow : DefaultWindow
         SelectedLabel.Text = Loc.GetString("tamper-audit-selected", ("ship", ship),
             ("key", keyDesc), ("hash", ShortHash(r.ShipHashHex)));
 
-        GrantPermitButton.Disabled = false;
+        GrantPermitButton.Text = Loc.GetString(r.EventType == "LoadRecoveryRequired"
+            ? "tamper-audit-grant-recovery"
+            : "tamper-audit-grant");
+        GrantPermitButton.Disabled = r.ShipHashHex.Length != 64 || r.LoadBlocked;
     }
 
     private void GrantPermitForSelected()
@@ -430,11 +450,11 @@ public sealed partial class TriadTamperAdminWindow : DefaultWindow
 
     private static Color Bucket(string eventType) => eventType switch
     {
-        "SaveSigned" or "LoadVerifiedTrusted" => InfoColor,
-        "LoadVerifiedUntrusted" or "LoadUnsigned" or "LoadMigrated" => NoticeColor,
+        "SaveSigned" or "LoadVerifiedTrusted" or "LoadRecovered" => InfoColor,
+        "LoadVerifiedUntrusted" or "LoadUnsigned" or "LoadMigrated" or "LoadRecoveryRequired" => NoticeColor,
         "LoadInvalidSignature" or "LoadRejected"
             or "LoadRejectedUnsigned" or "LoadRejectedInvalidSignature" or "LoadRejectedForeignKey" => RejectColor,
-        "PermitGranted" or "PermitRevoked" => AdminColor,
+        "PermitGranted" or "PermitRevoked" or "LoadBlockGranted" or "LoadBlockRevoked" => AdminColor,
         _ => Color.Gray,
     };
 

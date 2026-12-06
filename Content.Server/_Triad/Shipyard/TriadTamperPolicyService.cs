@@ -7,6 +7,7 @@ using System.Threading.Channels;
 using System.Threading.Tasks;
 using Content.Server._Triad.Shipyard.Persistence;
 using Content.Server.Database;
+using Content.Server.GameTicking;
 using Content.Shared._Triad.CCVar;
 using Robust.Shared.Configuration;
 using Robust.Shared.GameObjects;
@@ -23,7 +24,8 @@ public readonly record struct LoadDecision(
     bool Allow,
     TriadShipyardEventType ResolvedEvent,
     string? PopupReasonLocId,
-    bool HasShipPermit = false);
+    bool HasShipPermit = false,
+    Guid? RecoveryAdminId = null);
 
 public sealed partial class TriadTamperPolicyService : EntitySystem
 {
@@ -49,7 +51,8 @@ public sealed partial class TriadTamperPolicyService : EntitySystem
     // Update keeps the EUI StateDirty/QueueStateUpdate calls on the main thread instead of the
     // consumer's thread-pool thread. A set that races just past an Update read simply lands next tick.
     private int _auditCommittedSinceTick;
-    private readonly ConcurrentDictionary<(Guid UserId, string ShipHash), byte> _shipLoadPermits = new();
+    private readonly ConcurrentDictionary<(Guid UserId, string ShipHash), ShipLoadPermit> _shipLoadPermits = new();
+    private readonly record struct ShipLoadPermit(Guid AdminId, int? RecoveryRound);
 
     public override void Initialize()
     {
@@ -250,11 +253,32 @@ public sealed partial class TriadTamperPolicyService : EntitySystem
 
     public LoadDecision EvaluateLoad(AuthenticatedShipFile envelope, NetUserId player, string? shipName)
     {
-        var mode = ResolveMode();
         var shipHash = Convert.ToHexString(envelope.GetHash());
-        var hasShipPermit = _permitStore.HasPermitFor(player.UserId)
-            && _shipLoadPermits.ContainsKey((player.UserId, shipHash));
+        var status = _signing.GetStatus(shipHash);
+        if (status == ShipSaveStatus.Blocked)
+            return new LoadDecision(false, TriadShipyardEventType.LoadRejected, "shipyard-load-blocked");
 
+        var hasPermit = _shipLoadPermits.TryGetValue((player.UserId, shipHash), out var permit)
+            && _permitStore.HasPermitFor(player.UserId);
+        var hasShipPermit = hasPermit && permit.RecoveryRound == null;
+
+        if (status is ShipSaveStatus.Deployed or ShipSaveStatus.Superseded)
+            return new LoadDecision(false, TriadShipyardEventType.LoadRejected, "shipyard-load-unavailable");
+
+        if (status == ShipSaveStatus.RecoveryRequired)
+        {
+            if (!_signing.IsTrusted(envelope))
+                return new LoadDecision(false, TriadShipyardEventType.LoadRejected, "shipyard-load-invalid-signature");
+            if (!hasPermit || permit.RecoveryRound != EntityManager.System<GameTicker>().RoundId)
+                return new LoadDecision(false, TriadShipyardEventType.LoadRecoveryRequired, "shipyard-load-recovery-required");
+            return new LoadDecision(true, TriadShipyardEventType.LoadRecovered, null, true, permit.AdminId);
+        }
+
+        if (!hasShipPermit && (status == ShipSaveStatus.Revoked
+            || status == ShipSaveStatus.Unknown && envelope.GetInstancePublicKeyInfo() != null && _signing.IsTrusted(envelope)))
+            return new LoadDecision(false, TriadShipyardEventType.LoadRejected, "shipyard-load-unavailable");
+
+        var mode = ResolveMode();
         if (mode == TamperMode.Off)
             return new LoadDecision(true, TriadShipyardEventType.LoadVerifiedTrusted, null, hasShipPermit);
 
@@ -265,7 +289,7 @@ public sealed partial class TriadTamperPolicyService : EntitySystem
         // under enforce and only ever flagged (never trusted) under notify.
         var ours = signatureValid && _signing.IsTrusted(envelope);
 
-        // Ships signed by our own key are always allowed and never migrated.
+        // Once availability is confirmed, local signatures need no migration.
         if (ours)
             return new LoadDecision(true, TriadShipyardEventType.LoadVerifiedTrusted, null, hasShipPermit);
 
@@ -295,12 +319,40 @@ public sealed partial class TriadTamperPolicyService : EntitySystem
         return new LoadDecision(false, TriadShipyardEventType.LoadRejectedForeignKey, "shipyard-tamper-blocked-untrusted-key");
     }
 
-    public bool GrantShipLoadPermit(Guid playerUserId, string shipHashHex)
+    internal bool GrantShipLoadPermit(Guid playerUserId, string shipHashHex, Guid adminId,
+        int roundId, ShipSaveStatus expectedStatus)
     {
-        if (shipHashHex.Length != 64 || !shipHashHex.All(Uri.IsHexDigit))
+        if (shipHashHex.Length != 64 || !shipHashHex.All(Uri.IsHexDigit)
+            || roundId != EntityManager.System<GameTicker>().RoundId)
             return false;
 
-        _shipLoadPermits[(playerUserId, shipHashHex.ToUpperInvariant())] = 0;
+        var hash = shipHashHex.ToUpperInvariant();
+        var status = _signing.GetStatus(hash);
+        if (status != expectedStatus || status is ShipSaveStatus.Deployed or ShipSaveStatus.Superseded or ShipSaveStatus.Blocked)
+            return false;
+
+        _shipLoadPermits[(playerUserId, hash)] = new(adminId, status == ShipSaveStatus.RecoveryRequired ? roundId : null);
+        return true;
+    }
+
+    internal bool HasActiveShipLoadPermit(Guid playerUserId, int roundId)
+        => _shipLoadPermits.Any(entry => entry.Key.UserId == playerUserId
+            && (entry.Value.RecoveryRound == null || entry.Value.RecoveryRound == roundId));
+
+    internal bool SetShipLoadBlock(string hash, bool blocked)
+    {
+        if (!_signing.SetLoadBlocked(hash, blocked))
+            return false;
+
+        if (blocked)
+        {
+            foreach (var key in _shipLoadPermits.Keys)
+            {
+                if (key.ShipHash == hash)
+                    _shipLoadPermits.TryRemove(key, out _);
+            }
+        }
+
         return true;
     }
 
@@ -317,7 +369,7 @@ public sealed partial class TriadTamperPolicyService : EntitySystem
 
         // The database row backs the admin UI's active-permit list. Clear it once the sole granted
         // file has been imported; other grants for the same player remain valid until used/revoked.
-        if (_shipLoadPermits.Keys.Any(key => key.UserId == playerUserId))
+        if (HasActiveShipLoadPermit(playerUserId, EntityManager.System<GameTicker>().RoundId))
             return;
 
         _ = RevokeConsumedPermitAsync(playerUserId);
@@ -389,11 +441,11 @@ public sealed partial class TriadTamperPolicyService : EntitySystem
     }
 
     public void RecordLoad(AuthenticatedShipFile file, ICommonSession player, string? shipName,
-        TriadShipyardEventType eventType, int? appraisal, string? sourcePath)
+        TriadShipyardEventType eventType, int? appraisal, string? sourcePath, Guid? recoveryAdminId = null)
     {
         var roundId = EntityManager.System<Content.Server.GameTicking.GameTicker>().RoundId;
         _ = RecordLoadAsync(file, player.UserId, player.Name, shipName, eventType, appraisal,
-            roundId > 0 ? roundId : null, null, null, null, sourcePath, null);
+            roundId > 0 ? roundId : null, null, null, null, sourcePath, null, recoveryAdminId);
     }
 
     public Task RecordLoadAsync(
@@ -408,9 +460,11 @@ public sealed partial class TriadTamperPolicyService : EntitySystem
         string? vesselId,
         string? mapId,
         string? sourceFilePath,
-        string? deedHolderEntity)
+        string? deedHolderEntity,
+        Guid? recoveryAdminId = null)
     {
-        if (ResolveMode() == TamperMode.Off)
+        if (ResolveMode() == TamperMode.Off
+            && eventType is not (TriadShipyardEventType.LoadRecovered or TriadShipyardEventType.LoadRecoveryRequired))
             return Task.CompletedTask;
 
         Enqueue(new TriadShipyardAuditEvent
@@ -430,6 +484,7 @@ public sealed partial class TriadTamperPolicyService : EntitySystem
             MapId = mapId,
             SourceFilePath = sourceFilePath,
             DeedHolderEntity = deedHolderEntity,
+            AdminUserId = recoveryAdminId,
         });
         return Task.CompletedTask;
     }
@@ -450,7 +505,7 @@ public sealed partial class TriadTamperPolicyService : EntitySystem
             PlayerUserId = player.UserId,
             PlayerName = playerName,
             // No ship hash on a rejected load (often there's no valid payload at all). The column is
-            // non-null, so carry an empty hash like RecordPermitAction does.
+            // non-null, so carry an empty hash.
             ShipHash = Array.Empty<byte>(),
             SourceFilePath = sourceFilePath,
             RoundId = roundId,
@@ -459,16 +514,16 @@ public sealed partial class TriadTamperPolicyService : EntitySystem
     }
 
     /// <summary>
-    /// Record an admin permit action (grant/revoke) into the audit feed. Routed through the same
-    /// channel as load/save events so it batches and triggers the live-update fan-out. The acting
-    /// admin lands in AdminUserId; the target player + ship hash identify what the permit covers.
+    /// Record a permit or load block change in the shipyard audit.
     /// </summary>
-    public void RecordPermitAction(
+    public void RecordAdminAction(
         TriadShipyardEventType eventType,
         Guid targetPlayer,
         string? targetPlayerName,
         Guid adminUserId,
-        int? roundId)
+        int? roundId,
+        byte[]? shipHash = null,
+        string? shipName = null)
     {
         Enqueue(new TriadShipyardAuditEvent
         {
@@ -476,9 +531,8 @@ public sealed partial class TriadTamperPolicyService : EntitySystem
             EventType = eventType,
             PlayerUserId = targetPlayer,
             PlayerName = targetPlayerName,
-            // Per-player permits aren't ship-specific; the audit ShipHash column is non-null, so
-            // permit-action rows carry an empty hash.
-            ShipHash = Array.Empty<byte>(),
+            ShipName = shipName,
+            ShipHash = shipHash ?? Array.Empty<byte>(),
             AdminUserId = adminUserId,
             RoundId = roundId,
         });

@@ -44,7 +44,8 @@ public sealed record AuditRowDto(
     string? MapId,
     // Set on admin-action rows (PermitGranted / PermitRevoked): the acting admin's resolved name.
     // Null on player save/load rows.
-    string? AdminName);
+    string? AdminName,
+    bool LoadBlocked = false);
 
 [Serializable, NetSerializable]
 public sealed record PermitDto(
@@ -89,4 +90,11 @@ public sealed class TriadTamperAdminGrantPermitMessage : EuiMessageBase
 public sealed class TriadTamperAdminRevokePermitMessage : EuiMessageBase
 {
     public Guid Target { get; set; }
+}
+
+[Serializable, NetSerializable]
+public sealed class TriadTamperAdminSetLoadBlockMessage : EuiMessageBase
+{
+    public long AuditRowId { get; set; }
+    public bool Blocked { get; set; }
 }

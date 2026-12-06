@@ -39,6 +39,7 @@
                         <CheckBox Name="ActionRejected" Text="{Loc tamper-audit-rejected}" />
                         <CheckBox Name="ActionPermitGranted" Text="{Loc tamper-audit-granted}" />
                         <CheckBox Name="ActionPermitRevoked" Text="{Loc tamper-audit-revoked}" />
+                        <CheckBox Name="ActionLoadBlocks" Text="{Loc tamper-audit-load-blocks}" />
                     </BoxContainer>
                 </PanelContainer>
 
@@ -56,6 +57,7 @@
                             <BoxContainer Orientation="Horizontal" Margin="0 2 0 0">
                                 <Button Name="GrantPermitButton" Text="{Loc tamper-audit-grant}" Disabled="True" />
                                 <LineEdit Name="NotesInput" PlaceHolder="{Loc tamper-audit-notes-placeholder}" HorizontalExpand="True" Margin="4 0 0 0" />
+                                <Button Name="LoadBlockButton" Text="{Loc tamper-audit-block-load}" Disabled="True" Margin="4 0 0 0" />
                             </BoxContainer>
                         </BoxContainer>
                     </PanelContainer>

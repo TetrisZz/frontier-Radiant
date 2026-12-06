@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using Content.Server._Triad.Shipyard;
 using Content.Server._Triad.Shipyard.Persistence;
 using Content.Server.Database;
+using Content.Server.GameTicking;
 using Content.Shared._Triad.CCVar;
 using Robust.Shared.Configuration;
 using Robust.Shared.GameObjects;
@@ -35,6 +36,7 @@ public sealed class ShipTamperAuditTest
             {
                 var signing = entities.System<ShipSaveSigningSystem>();
                 trusted = signing.Sign("ship: local", 100);
+                signing.MakeAvailable(trusted);
                 var key = AuthenticatedShipFile.GetStaticPrivateKeyInfo();
                 try
                 {
@@ -74,6 +76,9 @@ public sealed class ShipTamperAuditTest
             await pair.Server.WaitAssertion(() =>
             {
                 var policy = entities.System<TriadTamperPolicyService>();
+                var roundId = entities.System<GameTicker>().RoundId;
+                Assert.That(policy.GrantShipLoadPermit(user.UserId, Convert.ToHexString(unsigned.GetHash()),
+                    admin, roundId, ShipSaveStatus.Unknown), Is.True);
                 Assert.That(policy.EvaluateLoad(unsigned, user, null).ResolvedEvent,
                     Is.EqualTo(TriadShipyardEventType.LoadMigrated));
                 var migrated = policy.ReSignForMigration(unsigned, 10);

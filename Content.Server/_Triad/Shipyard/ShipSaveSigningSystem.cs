@@ -21,15 +21,12 @@ public sealed class ShipSaveSigningSystem : EntitySystem
         base.Initialize();
         _availability = new ShipSaveAvailabilityStore(_resources.UserData, Guid.NewGuid());
         SubscribeLocalEvent<DeployedShipSaveComponent, EntityTerminatingEvent>(OnDeployedShipDeleted);
-        SubscribeLocalEvent<GameRunLevelChangedEvent>(OnRunLevelChanged);
+        SubscribeLocalEvent<RoundRestartingEvent>(OnRoundRestarting);
     }
 
-    private void OnRunLevelChanged(GameRunLevelChangedEvent args)
+    private void OnRoundRestarting(RoundRestartingEvent args)
     {
-        if (args.New != GameRunLevel.PreRoundLobby)
-            return;
-
-        // This runs before players/maps are cleaned up, including a restart while still in the lobby.
+        // Preserve the previous version for admin recovery before round cleanup deletes the grid.
         var deployments = EntityQueryEnumerator<DeployedShipSaveComponent>();
         var released = new List<EntityUid>();
         while (deployments.MoveNext(out var uid, out var deployment))
@@ -37,7 +34,7 @@ public sealed class ShipSaveSigningSystem : EntitySystem
             // A sale or replacement save already committed must not be undone by a round restart.
             if (TerminatingOrDeleted(uid) || EntityManager.IsQueuedForDeletion(uid))
                 continue;
-            _availability.MakeAvailable(deployment.Hash);
+            _availability.RequireRecovery(deployment.Hash);
             released.Add(uid);
         }
 
@@ -97,6 +94,11 @@ public sealed class ShipSaveSigningSystem : EntitySystem
 
     private static string Hash(AuthenticatedShipFile file) => Convert.ToHexString(file.GetHash());
 
+    internal ShipSaveStatus GetStatus(AuthenticatedShipFile file) => GetStatus(Hash(file));
+    internal ShipSaveStatus GetStatus(string hash) => _availability.GetStatus(hash);
+    internal bool IsLoadBlocked(string hash) => _availability.IsBlocked(hash);
+    internal bool SetLoadBlocked(string hash, bool blocked) => _availability.SetBlocked(hash, blocked);
+
     public bool IsAvailable(AuthenticatedShipFile file)
     {
         return _availability.IsAvailable(Hash(file));
@@ -107,6 +109,17 @@ public sealed class ShipSaveSigningSystem : EntitySystem
     public void MakeAvailable(AuthenticatedShipFile file)
     {
         _availability.MakeAvailable(Hash(file));
+    }
+
+    internal void CommitSave(AuthenticatedShipFile file, DeployedShipSaveComponent? previous)
+    {
+        if (previous == null)
+        {
+            MakeAvailable(file);
+            return;
+        }
+
+        _availability.Replace(previous.Hash, Hash(file));
     }
 
     public void Deploy(AuthenticatedShipFile file, EntityUid grid, ICommonSession session, string? sourceFilePath)

@@ -71,7 +71,7 @@ public sealed partial class PersistentMachineSystem
         if (snapshot.EntityCount == 0) return snapshot;
         using var writer = new StringWriter();
         serializer.Write().Write(writer);
-        snapshot.Entities = ShipSaveYamlSanitizer.ScrubStoredItemYaml(writer.ToString(), out _);
+        snapshot.Entities = ShipSaveYamlSanitizer.ScrubStoredItemYaml(writer.ToString(), out _, prototypeManager: _prototypes);
         return snapshot;
 
         void Skip(EntityUid item, string reason)
@@ -112,8 +112,8 @@ public sealed partial class PersistentMachineSystem
             var items = new Dictionary<int, EntityUid>();
             if (snapshot.Entities != null)
             {
-                // Use the same clock/action repair as deposits, without ship cargo filtering.
-                using var reader = new StringReader(ShipSaveYamlSanitizer.ScrubStoredItemYaml(snapshot.Entities, out _));
+                using var reader = new StringReader(ShipSaveYamlSanitizer.ScrubStoredItemYaml(snapshot.Entities, out _,
+                    prototypeManager: _prototypes));
                 if (!_mapLoader.TryLoadGeneric(reader, "persistent container archive", out loaded,
                         new MapLoadOptions { DeserializationOptions = new DeserializationOptions { StoreYamlUids = true } }))
                     throw new InvalidDataException("Failed loading the inventory entity graph.");
