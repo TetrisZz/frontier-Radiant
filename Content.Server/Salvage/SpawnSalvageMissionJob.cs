@@ -14,6 +14,7 @@ using Content.Server.Salvage.Expeditions;
 using Content.Shared.Atmos;
 using Content.Shared.Construction.EntitySystems;
 using Content.Shared.Dataset;
+using Content.Shared.EntityTable;
 using Content.Shared.Gravity;
 using Content.Shared.Parallax.Biomes;
 using Content.Shared.Physics;
@@ -351,7 +352,7 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
 
             try
             {
-                await SpawnRandomEntry((mapUid, grid), entry, dungeon, random);
+                await SpawnRandomEntry((mapUid, grid), entry.Proto, dungeon, random);
             }
             catch (Exception e)
             {
@@ -386,12 +387,19 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
                             break;
 
                         _sawmill.Debug($"Spawning dungeon loot {entry.Proto}");
-                        await SpawnRandomEntry((mapUid, grid), entry, dungeon, random);
+                        await SpawnRandomEntry((mapUid, grid), entry.Proto, dungeon, random);
                     }
                     break;
                 default:
                     throw new NotImplementedException();
             }
+        }
+
+        if (allLoot.BonusLoot is { } bonusLoot)
+        {
+            var entityTable = _entManager.System<EntityTableSystem>();
+            foreach (var prototype in entityTable.GetSpawns(_prototypeManager.Index(bonusLoot), random))
+                await SpawnRandomEntry((mapUid, grid), prototype, dungeon, random);
         }
 
         // Frontier: delay ship FTL
@@ -405,7 +413,7 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
         return true;
     }
 
-    private async Task SpawnRandomEntry(Entity<MapGridComponent> grid, IBudgetEntry entry, Dungeon dungeon, Random random)
+    private async Task SpawnRandomEntry(Entity<MapGridComponent> grid, EntProtoId prototype, Dungeon dungeon, Random random)
     {
         await SuspendIfOutOfTime();
 
@@ -429,7 +437,7 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
                     continue;
                 }
 
-                var uid = _entManager.SpawnAtPosition(entry.Proto, _map.GridTileToLocal(grid, grid, tile));
+                var uid = _entManager.SpawnAtPosition(prototype, _map.GridTileToLocal(grid, grid, tile));
                 _entManager.RemoveComponent<GhostRoleComponent>(uid);
                 _entManager.RemoveComponent<GhostTakeoverAvailableComponent>(uid);
                 return;

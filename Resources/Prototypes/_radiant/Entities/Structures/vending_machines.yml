@@ -1,5 +1,5 @@
 - type: entity
-  parent: [BaseStructureDisableAnchoring, VendingMachine] # Frontier
+  parent: VendingMachine
   id: VendingMachineRadiant
   name: НюдоМат
   description: Специальный автомат для простого и интимного белья
@@ -27,7 +27,7 @@
     pack: NudomatPurchasePhrases
 
 - type: entity
-  parent: [BaseStructureDisableAnchoring, VendingMachine] # Frontier
+  parent: VendingMachine
   id: SexVendingMachineRadiant
   name: Секс-шоп
   description: Специальный автомат для...Для чего?
@@ -114,7 +114,7 @@
     color: "#9589d6"
 
 - type: entity
-  parent: [BaseStructureDisableAnchoring, VendingMachine] # Frontier
+  parent: VendingMachine
   id: VendingMachineHomka
   name: ХомкоМат
   description: Специальный автомат с инклюзивной одеждой.

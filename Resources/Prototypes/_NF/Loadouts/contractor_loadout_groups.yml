@@ -2,6 +2,8 @@
   id: ContractorJumpsuit
   name: loadout-group-contractor-jumpsuit
   loadouts:
+  - ContractorClothingUniformRadiantGownBlack
+  - ContractorClothingUniformRadiantGownWhite
   - ContractorClothingUniformRadiantLaceWingDress
   - ContractorClothingUniformRadiantAsymmetricSkirt
   - ContractorClothingUniformRadiantAsymmetricSkirtWhite
@@ -388,6 +390,10 @@
   name: loadout-group-contractor-outerclothing
   minLimit: 0
   loadouts:
+  - ContractorClothingOuterRadiantShawlWhite
+  - ContractorClothingOuterRadiantShawlBlack
+  - ContractorClothingOuterRadiantBomberGrey
+  - ContractorClothingOuterRadiantWinterCoat
   - ContractorClothingOuterRadiantBathrobe
   - ContractorClothingOuterHardsuitVoidParamed
   - ContractorClothingOuterCoatRobesGoblin # Goblin specific item

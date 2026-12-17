@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Original Solaris/Azure Peak and upstream contributors. Source: https://github.com/NovaSector/Solaris/blob/main/icons/mob/sprite_accessory/elf.dmi (DMI SHA256 69b9e8c34f28258ed0196d5ed1a6ea3006bc9478beaa0ce2c679c07f460ac393). States: elf_ADJ, elf_FRONT, elfw_ADJ, elfw_FRONT, elfshort_ADJ, elfshort_FRONT, elfsmall_ADJ, elfsmall_FRONT, elflong_ADJ, elflong_FRONT. Repacked four directions and converted to neutral grayscale for tinting; elven ear ADJ and FRONT frames are combined by direction. License: https://creativecommons.org/licenses/by-sa/3.0/.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "elf_standard",
+      "directions": 4
+    },
+    {
+      "name": "elf_wood",
+      "directions": 4
+    },
+    {
+      "name": "elf_short",
+      "directions": 4
+    },
+    {
+      "name": "elf_small",
+      "directions": 4
+    },
+    {
+      "name": "elf_long",
+      "directions": 4
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+marking-SolarisElfEarsStandard = Эльфийские уши (NEW)
+marking-SolarisElfEarsStandard-elf_standard = Уши
+marking-SolarisElfEarsWood = Уши лесного эльфа (NEW)
+marking-SolarisElfEarsWood-elf_wood = Уши
+marking-SolarisElfEarsShort = Короткие эльфийские уши (NEW)
+marking-SolarisElfEarsShort-elf_short = Уши
+marking-SolarisElfEarsSmall = Маленькие эльфийские уши (NEW)
+marking-SolarisElfEarsSmall-elf_small = Уши
+marking-SolarisElfEarsLong = Длинные эльфийские уши (NEW)
+marking-SolarisElfEarsLong-elf_long = Уши
+
+marking-SolarisElfEarsStandardSide = { marking-SolarisElfEarsStandard }
+marking-SolarisElfEarsStandardSide-elf_standard = { marking-SolarisElfEarsStandard-elf_standard }
+marking-SolarisElfEarsWoodSide = { marking-SolarisElfEarsWood }
+marking-SolarisElfEarsWoodSide-elf_wood = { marking-SolarisElfEarsWood-elf_wood }
+marking-SolarisElfEarsShortSide = { marking-SolarisElfEarsShort }
+marking-SolarisElfEarsShortSide-elf_short = { marking-SolarisElfEarsShort-elf_short }
+marking-SolarisElfEarsSmallSide = { marking-SolarisElfEarsSmall }
+marking-SolarisElfEarsSmallSide-elf_small = { marking-SolarisElfEarsSmall-elf_small }
+marking-SolarisElfEarsLongSide = { marking-SolarisElfEarsLong }
+marking-SolarisElfEarsLongSide-elf_long = { marking-SolarisElfEarsLong-elf_long }

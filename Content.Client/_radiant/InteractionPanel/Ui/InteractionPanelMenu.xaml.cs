@@ -1413,8 +1413,11 @@ namespace Content.Client.Interaction.Panel.Ui
                              collisionMask: Content.Shared.Physics.CollisionGroup.Impassable, popup: false))
                     reason = "interaction-panel-unavailable-obstacle";
             }
-            if (reason == null && _entManager.System<InteractionClothingSystem>().IsBlocked(user, target, prototype, out var targetBlocked))
+            var clothing = _entManager.System<InteractionClothingSystem>();
+            if (reason == null && clothing.IsBlocked(user, target, prototype, out var targetBlocked))
                 reason = targetBlocked ? "interaction-panel-unavailable-target-clothing" : "interaction-panel-unavailable-user-clothing";
+            if (reason == null && prototype.TargetNeckwearToUntie is { } tag && clothing.GetTiedNeckwear(target, tag) == null)
+                reason = "interaction-panel-unavailable-tied-neckwear";
             var changed = button.Disabled != (reason != null);
             button.Disabled = reason != null;
             button.ToolTip = reason == null ? button.Text : $"{button.Text}\n{Loc.GetString(reason)}";

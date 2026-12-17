@@ -1,0 +1,8 @@
+- type: entity
+  parent: ServiceTechFabCircuitboard
+  id: RadiantAdultTechFabCircuitboard
+  name: adult techfab machine board
+  description: A machine board for an adult techfab.
+  components:
+  - type: MachineBoard
+    prototype: RadiantAdultTechFab

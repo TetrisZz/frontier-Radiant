@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Numerics;
 using Content.Server.Body.Components;
@@ -17,10 +18,12 @@ using Content.Shared.Interaction;
 using Content.Shared.DragDrop;
 using Content.Shared.Lathe.Prototypes;
 using Robust.Client.GameObjects;
+using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.Analyzers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.GameStates;
 using Robust.Shared.Map;
+using Robust.Shared.Maths;
 using Robust.Shared.Timing;
 using ServerIV = Content.Server._radiant.Medical.IV.IVDripSystem;
 
@@ -44,10 +47,10 @@ public sealed class IVDripTest
     damageContainer: Biological
 ";
 
-    [TestCase("RadiantIVDrip")]
-    [TestCase("RadiantIVDripTelescopic")]
-    public async Task DosesAreTimedConservativeAndRespectSkillsAndDetachment(string prototype)
+    [Test]
+    public async Task DosesAreTimedConservativeAndRespectSkillsAndDetachment()
     {
+        const string prototype = "RadiantIVDrip";
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Fresh = true, Destructive = true });
         try
         {
@@ -190,21 +193,82 @@ public sealed class IVDripTest
                 var stand = em.SpawnEntity(prototype, new MapCoordinates(Vector2.Zero, mapId));
                 var iv = em.GetComponent<IVDripComponent>(stand);
                 var sprite = em.GetComponent<SpriteComponent>(stand);
+                var sprites = em.System<SpriteSystem>();
+                Assert.That(sprites.TryGetLayer((stand, sprite), IVDripVisuals.Bag, out var bag, true), Is.True);
+                Assert.That(sprites.TryGetLayer((stand, sprite), IVDripVisuals.Liquid, out var liquid, true), Is.True);
+                Assert.That(sprites.TryGetLayer((stand, sprite), IVDripVisuals.Flow, out var flow, true), Is.True);
+                Assert.That(bag!.Visible, Is.False);
+
+                static void Refresh(IEntityManager em, EntityUid uid, IVDripComponent component)
+                {
+                    var changed = new AfterAutoHandleStateEvent();
+                    em.EventBus.RaiseComponentEvent(uid, component, ref changed);
+                }
+
                 iv.HasBag = true;
+                Refresh(em, stand, iv);
+                Assert.That(bag.Visible, Is.True);
+                Assert.That(liquid!.Visible, Is.False);
+
                 iv.FillPercentage = 50;
+                iv.FillColor = Color.Red;
                 foreach (var flowing in new[] { false, true })
                 foreach (var injecting in new[] { false, true })
                 {
                     iv.Flowing = flowing;
                     iv.Injecting = injecting;
-                    var changed = new AfterAutoHandleStateEvent();
-                    em.EventBus.RaiseComponentEvent(stand, iv, ref changed);
-                    var state = (injecting ? flowing ? "injecting" : "injectidle" : flowing ? "donating" : "donateidle")
-                        + (iv.Telescopic ? "_tele" : "");
-                    Assert.That(sprite.LayerGetState(sprite.LayerMapGet(IVDripVisuals.Stand)).ToString(), Is.EqualTo(state));
-                    Assert.That(sprite.BaseRSI!.TryGetState(state, out _), Is.True);
+                    Refresh(em, stand, iv);
+                    Assert.That(flow!.Visible, Is.EqualTo(flowing));
+                    if (flowing)
+                        Assert.That(sprite.LayerGetState(sprite.LayerMapGet(IVDripVisuals.Flow)).ToString(),
+                            Is.EqualTo(injecting ? "inject_flow" : "draw_flow"));
                 }
+                Assert.That(liquid.Visible, Is.True);
+                Assert.That(liquid.Color, Is.EqualTo(Color.Red));
+                Assert.That(sprite.LayerGetState(sprite.LayerMapGet(IVDripVisuals.Liquid)).ToString(), Is.EqualTo("liquid-3"));
+
+                iv.HasBag = false;
+                Refresh(em, stand, iv);
+                Assert.That(bag.Visible || liquid.Visible || flow!.Visible, Is.False);
                 em.DeleteEntity(mapUid);
+            });
+        }
+        finally { await pair.CleanReturnAsync(); }
+    }
+
+    [Test]
+    public async Task LegacyStandLoadsWithItsFluidBag()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Fresh = true, Destructive = true });
+        try
+        {
+            var map = await pair.CreateTestMap();
+            await pair.Server.WaitAssertion(() =>
+            {
+                var em = pair.Server.EntMan;
+                var slots = em.System<ItemSlotsSystem>();
+                var maps = em.System<MapLoaderSystem>();
+                var stand = em.SpawnEntity("RadiantIVDrip", map.GridCoords);
+                var bag = em.SpawnEntity("RadiantIVBagBlood", map.GridCoords);
+                Assert.That(slots.TryInsert(stand, "iv_bag", bag, null), Is.True);
+                using var snapshot = new StringWriter();
+                Assert.That(maps.TrySaveGrid(map.Grid.Owner, snapshot), Is.True);
+                var yaml = snapshot.ToString();
+                Assert.That(yaml, Does.Contain("proto: RadiantIVDrip"));
+
+                using var legacy = new StringReader(yaml.Replace("proto: RadiantIVDrip", "proto: RadiantIVDripTelescopic"));
+                Assert.That(maps.TryLoadGrid(map.MapId, legacy, "legacy IV stand",
+                    out var loaded, offset: new Vector2(20, 0)), Is.True);
+
+                var restored = em.EntityQuery<IVDripComponent, MetaDataComponent, TransformComponent>(true)
+                    .Single(entry => entry.Item3.GridUid == loaded!.Value.Owner);
+                Assert.That(restored.Item2.EntityPrototype?.ID, Is.EqualTo("RadiantIVDrip"));
+                var restoredBag = slots.GetItemOrNull(restored.Item2.Owner, "iv_bag");
+                Assert.That(em.GetComponent<MetaDataComponent>(restoredBag!.Value).EntityPrototype?.ID,
+                    Is.EqualTo("RadiantIVBagBlood"));
+                var solutions = em.System<SharedSolutionContainerSystem>();
+                Assert.That(solutions.TryGetSolution(restoredBag.Value, "iv_bag", out _, out var solution), Is.True);
+                Assert.That(solution!.Volume, Is.EqualTo(FixedPoint2.New(200)));
             });
         }
         finally { await pair.CleanReturnAsync(); }

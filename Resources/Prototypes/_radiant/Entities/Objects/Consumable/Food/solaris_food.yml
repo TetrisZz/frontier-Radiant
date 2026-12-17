@@ -1,0 +1,168 @@
+- type: entity
+  parent: FoodMealBase
+  id: FoodBakedRadiantKhachapuri
+  name: khachapuri
+  description: A fresh flatbread filled with cheese and topped with an egg.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/solaris_food.rsi
+    state: khachapuri
+  - type: FlavorProfile
+    flavors: [cheesy, egg]
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Protein
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 2
+
+- type: entity
+  parent: FoodMealBase
+  id: FoodMealRadiantKhinkali
+  name: khinkali
+  description: Pouches of tender dough filled with meat, onion and broth.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/solaris_food.rsi
+    state: khinkali
+  - type: FlavorProfile
+    flavors: [meaty, peppery]
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 13
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Protein
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 1
+
+- type: entity
+  parent: FoodBakedBase
+  id: FoodBakedRadiantChocolateBunny
+  name: chocolate bunny
+  description: A little bunny molded from milk chocolate.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/solaris_food.rsi
+    state: chocolatebunny
+  - type: FlavorProfile
+    flavors: [chocolate, sweet]
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 8
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Sugar
+          Quantity: 4
+
+- type: entity
+  parent: FoodBakedBase
+  id: FoodMealRadiantScotchEgg
+  name: Scotch egg
+  description: A boiled egg wrapped in meat and baked in a crisp crumb.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/solaris_food.rsi
+    state: scotchegg
+  - type: FlavorProfile
+    flavors: [egg, meaty]
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 11
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+        - ReagentId: Protein
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 1
+
+- type: entity
+  parent: FoodBakedBase
+  id: FoodBakedRadiantCandiedApple
+  name: candied apple
+  description: A crisp apple on a skewer under a shiny sugar glaze.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/solaris_food.rsi
+    state: candiedapple
+  - type: FlavorProfile
+    flavors: [apple, sweet]
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Sugar
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: Edible
+    trash: [FoodKebabSkewer]
+
+- type: entity
+  parent: FoodCakeBase
+  id: FoodCakeRadiantEnergy
+  name: energy cake
+  description: A sponge cake soaked in an energy drink, with a bright, fizzy glaze.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/solaris_food.rsi
+    state: energycake
+  - type: FlavorProfile
+    flavors: [energydrink, sweet]
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 55
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 20
+        - ReagentId: Vitamin
+          Quantity: 5
+        - ReagentId: EnergyDrink
+          Quantity: 15
+  - type: SliceableFood
+    slice: FoodCakeRadiantEnergySlice
+  - type: Item
+    sprite: Objects/Consumable/Food/Baked/cake.rsi
+    heldPrefix: plain
+
+- type: entity
+  parent: FoodCakeSliceBase
+  id: FoodCakeRadiantEnergySlice
+  name: slice of energy cake
+  description: A slice of fizzy sponge cake.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/solaris_food.rsi
+    state: energycakeslice
+  - type: FlavorProfile
+    flavors: [energydrink, sweet]
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 11
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 1
+        - ReagentId: EnergyDrink
+          Quantity: 3
+  - type: Item
+    sprite: Objects/Consumable/Food/Baked/cake.rsi
+    heldPrefix: plain-slice

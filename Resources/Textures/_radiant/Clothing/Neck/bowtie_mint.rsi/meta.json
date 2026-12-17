@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from Booberstation (DimWhat and contributors), repacked for SS14.",
+  "size": {
+    "y": 32,
+    "x": 32
+  },
+  "states": [
+    {
+      "name": "icon"
+    },
+    {
+      "name": "tied-equipped-NECK",
+      "directions": 4
+    },
+    {
+      "name": "icon-untied"
+    },
+    {
+      "name": "equipped-NECK",
+      "directions": 4
+    }
+  ]
+}

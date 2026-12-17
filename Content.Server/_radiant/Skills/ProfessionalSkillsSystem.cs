@@ -1,5 +1,6 @@
 using Content.Shared._radiant.Skills;
 using Content.Shared.GameTicking;
+using Content.Shared.Silicons.Borgs.Components;
 
 namespace Content.Server._radiant.Skills;
 
@@ -13,6 +14,9 @@ public sealed class ProfessionalSkillsSystem : EntitySystem
 
     private void OnSpawn(PlayerSpawnCompleteEvent args)
     {
+        if (HasComp<BorgChassisComponent>(args.Mob))
+            return;
+
         var skills = EnsureComp<ProfessionalSkillsComponent>(args.Mob);
         // Snapshot at spawn: saving a new lobby build cannot change the current character.
         skills.Levels = ProfessionalSkillRules.Normalize(args.Profile.SkillLevels);

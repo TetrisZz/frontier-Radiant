@@ -1,0 +1,82 @@
+- type: construction
+  id: RadiantShibariStand
+  graph: RadiantRestraintStands
+  startNode: start
+  targetNode: shibariStand
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RadiantXFrame
+  graph: RadiantRestraintStands
+  startNode: start
+  targetNode: xFrame
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: constructionGraph
+  id: RadiantRestraintStands
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: shibariStand
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Steel
+        amount: 4
+        doAfter: 2
+      - material: Plastic
+        amount: 2
+        doAfter: 1
+    - to: xFrame
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: WoodPlank
+        amount: 4
+        doAfter: 2
+      - material: Steel
+        amount: 2
+        doAfter: 1
+  - node: shibariStand
+    entity: RadiantShibariStand
+    edges:
+    - to: start
+      completed:
+      - !type:EmptyContainer
+        container: restraint_rope
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 4
+      - !type:SpawnPrototype
+        prototype: SheetPlastic1
+        amount: 2
+      steps:
+      - tool: Screwing
+        doAfter: 2
+  - node: xFrame
+    entity: RadiantXFrame
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: MaterialWoodPlank1
+        amount: 4
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 2
+      steps:
+      - tool: Screwing
+        doAfter: 2

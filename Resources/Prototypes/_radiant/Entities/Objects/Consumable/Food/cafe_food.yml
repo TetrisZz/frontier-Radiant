@@ -1,0 +1,157 @@
+- type: entity
+  parent: FoodCakeBase
+  id: FoodRadiantStarCake
+  name: star cake
+  description: A layered cake filled with tropical fruit and cream.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/tropical_desserts.rsi
+    state: starcake
+  - type: SliceableFood
+    count: 5
+    slice: FoodRadiantStarCakeSlice
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRadiantStarCupcake
+  name: star cupcake
+  description: A small cupcake topped with pineapple.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/tropical_desserts.rsi
+    state: cupcakestar
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 7
+        - ReagentId: Sugar
+          Quantity: 3
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRadiantStarCompote
+  name: pineapple compote
+  description: Pineapple stewed in cognac and sugar.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/tropical_desserts.rsi
+    state: compote
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 7
+        - ReagentId: Sugar
+          Quantity: 3
+
+- type: entity
+  parent: FoodPieBase
+  id: FoodRadiantStarPie
+  name: star fruit pie
+  description: A crisp pie with sweet-tart pineapple filling.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/tropical_desserts.rsi
+    state: starfruitpie
+  - type: SliceableFood
+    count: 4
+    slice: FoodRadiantStarPieSlice
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRadiantStarMacaron
+  name: star macaron
+  description: A pineapple-filled macaron.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/tropical_desserts.rsi
+    state: macaron_4
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 7
+        - ReagentId: Sugar
+          Quantity: 3
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRadiantMartianParmesan
+  name: Martian chicken parmesan sandwich
+  description: Fried chicken, tomato and cheese in a sandwich.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cafe_meals.rsi
+    state: chickenparm
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRadiantTiramisu
+  name: tiramisu
+  description: Coffee-soaked sponge layered with cream and cocoa.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cafe_meals.rsi
+    state: tiramisu
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 7
+        - ReagentId: Sugar
+          Quantity: 3
+
+- type: entity
+  parent: FoodInjectableBase
+  id: FoodRadiantRedBayMeatballs
+  name: spiced chicken meatball skewers
+  description: Skewered chicken meatballs seasoned with ground pepper.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cafe_meals.rsi
+    state: redbayballs
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 10
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  parent: FoodCakeSliceBase
+  id: FoodRadiantStarCakeSlice
+  name: slice of star cake
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/tropical_desserts.rsi
+    state: starcake_slice
+
+- type: entity
+  parent: FoodPieSliceBase
+  id: FoodRadiantStarPieSlice
+  name: slice of star fruit pie
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/tropical_desserts.rsi
+    state: starfruitpie_slice

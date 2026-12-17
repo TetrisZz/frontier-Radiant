@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Original sprites by Solaris and upstream contributors. Converted from https://github.com/NovaSector/Solaris/blob/main/icons/obj/food/food.dmi and https://github.com/NovaSector/Solaris/blob/main/icons/obj/food/piecake.dmi. Source states are retained. License: https://creativecommons.org/licenses/by-sa/3.0/",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "khachapuri"
+    },
+    {
+      "name": "khinkali"
+    },
+    {
+      "name": "chocolatebunny"
+    },
+    {
+      "name": "scotchegg"
+    },
+    {
+      "name": "candiedapple"
+    },
+    {
+      "name": "energycake",
+      "delays": [
+        [
+          0.2,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "energycakeslice",
+      "delays": [
+        [
+          0.2,
+          0.2
+        ]
+      ]
+    }
+  ]
+}

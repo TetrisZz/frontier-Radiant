@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Original sprites by Solaris / Azure Peak contributors. DMI states converted to RSI for Radiant Sector: https://github.com/NovaSector/Solaris/tree/main/icons/roguetown/misc/fireplace64.dmi, fireplace1. License: https://creativecommons.org/licenses/by-sa/3.0/",
+  "size": {
+    "x": 64,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "burning",
+      "delays": [
+        [
+          0.12,
+          0.12,
+          0.12,
+          0.12,
+          0.12,
+          0.12
+        ]
+      ]
+    }
+  ]
+}

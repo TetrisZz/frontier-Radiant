@@ -1,0 +1,119 @@
+- type: marking
+  id: SolarisElfEarsStandard
+  bodyFeatures: [Ears]
+  bodyPart: HeadTop
+  markingCategory: HeadTop
+  followSkinColor: true
+  forcedColoring: true
+  speciesRestriction: [Human, Sheleg]
+  sprites:
+  - sprite: _radiant/Mobs/Customization/solaris_elf_ears.rsi
+    state: elf_standard
+
+- type: marking
+  id: SolarisElfEarsWood
+  bodyFeatures: [Ears]
+  bodyPart: HeadTop
+  markingCategory: HeadTop
+  followSkinColor: true
+  forcedColoring: true
+  speciesRestriction: [Human, Sheleg]
+  sprites:
+  - sprite: _radiant/Mobs/Customization/solaris_elf_ears.rsi
+    state: elf_wood
+
+- type: marking
+  id: SolarisElfEarsShort
+  bodyFeatures: [Ears]
+  bodyPart: HeadTop
+  markingCategory: HeadTop
+  followSkinColor: true
+  forcedColoring: true
+  speciesRestriction: [Human, Sheleg]
+  sprites:
+  - sprite: _radiant/Mobs/Customization/solaris_elf_ears.rsi
+    state: elf_short
+
+- type: marking
+  id: SolarisElfEarsSmall
+  bodyFeatures: [Ears]
+  bodyPart: HeadTop
+  markingCategory: HeadTop
+  followSkinColor: true
+  forcedColoring: true
+  speciesRestriction: [Human, Sheleg]
+  sprites:
+  - sprite: _radiant/Mobs/Customization/solaris_elf_ears.rsi
+    state: elf_small
+
+- type: marking
+  id: SolarisElfEarsLong
+  bodyFeatures: [Ears]
+  bodyPart: HeadTop
+  markingCategory: HeadTop
+  followSkinColor: true
+  forcedColoring: true
+  speciesRestriction: [Human, Sheleg]
+  sprites:
+  - sprite: _radiant/Mobs/Customization/solaris_elf_ears.rsi
+    state: elf_long
+
+- type: marking
+  id: SolarisElfEarsStandardSide
+  bodyFeatures: [Ears]
+  bodyPart: HeadSide
+  markingCategory: HeadSide
+  followSkinColor: true
+  forcedColoring: true
+  speciesRestriction: [DemonSpecies, Oni]
+  sprites:
+  - sprite: _radiant/Mobs/Customization/solaris_elf_ears.rsi
+    state: elf_standard
+
+- type: marking
+  id: SolarisElfEarsWoodSide
+  bodyFeatures: [Ears]
+  bodyPart: HeadSide
+  markingCategory: HeadSide
+  followSkinColor: true
+  forcedColoring: true
+  speciesRestriction: [DemonSpecies, Oni]
+  sprites:
+  - sprite: _radiant/Mobs/Customization/solaris_elf_ears.rsi
+    state: elf_wood
+
+- type: marking
+  id: SolarisElfEarsShortSide
+  bodyFeatures: [Ears]
+  bodyPart: HeadSide
+  markingCategory: HeadSide
+  followSkinColor: true
+  forcedColoring: true
+  speciesRestriction: [DemonSpecies, Oni]
+  sprites:
+  - sprite: _radiant/Mobs/Customization/solaris_elf_ears.rsi
+    state: elf_short
+
+- type: marking
+  id: SolarisElfEarsSmallSide
+  bodyFeatures: [Ears]
+  bodyPart: HeadSide
+  markingCategory: HeadSide
+  followSkinColor: true
+  forcedColoring: true
+  speciesRestriction: [DemonSpecies, Oni]
+  sprites:
+  - sprite: _radiant/Mobs/Customization/solaris_elf_ears.rsi
+    state: elf_small
+
+- type: marking
+  id: SolarisElfEarsLongSide
+  bodyFeatures: [Ears]
+  bodyPart: HeadSide
+  markingCategory: HeadSide
+  followSkinColor: true
+  forcedColoring: true
+  speciesRestriction: [DemonSpecies, Oni]
+  sprites:
+  - sprite: _radiant/Mobs/Customization/solaris_elf_ears.rsi
+    state: elf_long

@@ -108,3 +108,52 @@
   - sprite: _radiant/Mobs/Customization/Arcana/horns.rsi
     state: horns_upright
 
+- type: marking
+  id: ArcanaHornsSarkaz
+  bodyFeatures: [Horns]
+  bodyPart: HeadTop
+  markingCategory: HeadTop
+  speciesRestriction: [DemonSpecies]
+  sprites:
+  - sprite: _radiant/Mobs/Customization/Arcana/horns.rsi
+    state: horns_sarkaz
+
+- type: marking
+  id: ArcanaHornsGoblin
+  bodyFeatures: [Horns]
+  bodyPart: HeadTop
+  markingCategory: HeadTop
+  speciesRestriction: [DemonSpecies]
+  sprites:
+  - sprite: _radiant/Mobs/Customization/Arcana/horns.rsi
+    state: horns_goblin
+
+- type: marking
+  id: ArcanaHornsZardCloth
+  bodyFeatures: [Horns]
+  bodyPart: HeadTop
+  markingCategory: HeadTop
+  speciesRestriction: [DemonSpecies]
+  coloring:
+    default:
+      type: !type:SimpleColoring
+        color: "#555555"
+    layers:
+      horns_zard_cloth:
+        type: !type:SimpleColoring
+          color: "#B41919"
+  sprites:
+  - sprite: _radiant/Mobs/Customization/Arcana/horns.rsi
+    state: horns_zard
+  - sprite: _radiant/Mobs/Customization/Arcana/horns.rsi
+    state: horns_zard_cloth
+
+- type: marking
+  id: ArcanaHornsStabbers
+  bodyFeatures: [Horns]
+  bodyPart: HeadTop
+  markingCategory: HeadTop
+  speciesRestriction: [DemonSpecies]
+  sprites:
+  - sprite: _radiant/Mobs/Customization/Arcana/horns.rsi
+    state: horns_stabbers

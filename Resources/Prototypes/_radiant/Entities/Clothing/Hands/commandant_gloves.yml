@@ -1,0 +1,14 @@
+- type: entity
+  parent: ClothingHandsGlovesCombat
+  id: ClothingHandsRadiantCommandantGloves
+  name: commandant's gloves
+  description: Silver-trimmed combat gloves issued to the Acorp commandant. They are insulated and fire-resistant.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Hands/commandant_gloves.rsi
+  - type: Item
+    inhandVisuals:
+      left: []
+      right: []
+  - type: Clothing
+    sprite: _radiant/Clothing/Hands/commandant_gloves.rsi

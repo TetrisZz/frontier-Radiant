@@ -1,0 +1,104 @@
+- type: entity
+  abstract: true
+  parent: SeatBase
+  id: RadiantRestraintStandBase
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Strap
+    position: Stand
+    buckleDoafterTime: 5
+    maintainSpriteLayers: true
+    whitelist:
+      components: [HumanoidAppearance]
+  - type: RestraintStand
+  - type: Appearance
+  - type: StaticPrice
+    price: 120
+
+- type: entity
+  parent: RadiantRestraintStandBase
+  id: RadiantShibariStand
+  name: shibari stand
+  description: A standing frame for shibari ropes. Fit the ropes before use. Click the stand or the buckle alert to release.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Furniture/shibari_stand.rsi
+    offset: 0,0.5
+    layers:
+    - state: stand
+    - state: ropes_back
+      map: [ropesBack]
+      visible: false
+    - state: ropes_front
+      map: [ropesFront]
+      visible: false
+  - type: Icon
+    sprite: _radiant/Structures/Furniture/shibari_stand.rsi
+    state: stand
+  - type: Strap
+    buckleOffset: 0,0.15
+    selfUnbuckleDelay: 4
+  - type: RestraintStand
+    ropeSlot: restraint_rope
+  - type: ItemSlots
+    slots:
+      restraint_rope:
+        name: restraint-stand-rope-slot
+        insertVerbText: restraint-stand-insert-rope
+        ejectVerbText: restraint-stand-eject-rope
+        insertSound: null
+        ejectSound: null
+        ejectOnBreak: true
+        whitelist:
+          tags: [RestraintStandRope]
+  - type: ContainerContainer
+    containers:
+      restraint_rope: !type:ContainerSlot {}
+  - type: GenericVisualizer
+    visuals:
+      enum.StrapVisuals.State:
+        ropesBack:
+          True: { visible: true }
+          False: { visible: false }
+        ropesFront:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Construction
+    graph: RadiantRestraintStands
+    node: shibariStand
+
+- type: entity
+  parent: RadiantRestraintStandBase
+  id: RadiantXFrame
+  name: X-frame
+  description: A frame with built-in restraints. The clamps close when occupied. Click the frame or the buckle alert to release.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Furniture/x_frame.rsi
+    layers:
+    - state: open
+      map: [frame]
+    - state: clamps
+      map: [clamps]
+      visible: false
+  - type: Icon
+    sprite: _radiant/Structures/Furniture/x_frame.rsi
+    state: open
+  - type: Strap
+    buckleOffset: 0,0.08
+    selfUnbuckleDelay: 6
+  - type: GenericVisualizer
+    visuals:
+      enum.StrapVisuals.State:
+        frame:
+          True: { state: closed }
+          False: { state: open }
+        clamps:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Construction
+    graph: RadiantRestraintStands
+    node: xFrame

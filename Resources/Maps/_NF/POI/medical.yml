@@ -45503,6 +45503,11 @@ entities:
       pos: -4.3001404,-16.89741
 - proto: RadiantIVDrip
   entities:
+  - uid: 8152
+    components:
+    - type: Transform
+      parent: 1
+      pos: -6.5,-3.5
   - uid: 8153
     components:
     - type: Transform
@@ -45521,13 +45526,6 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 31.5,8.5
-- proto: RadiantIVDripTelescopic
-  entities:
-  - uid: 8152
-    components:
-    - type: Transform
-      parent: 1
-      pos: -6.5,-3.5
 - proto: RadiantRailing
   entities:
   - uid: 5468

@@ -1,0 +1,51 @@
+- type: entity
+  parent: ClothingOuterBase
+  id: ClothingOuterRadiantShawlWhite
+  name: white shawl
+  description: A piece of everyday outerwear.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/OuterClothing/shawl_white.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/OuterClothing/shawl_white.rsi
+  - type: StaticPrice
+    vendPrice: 450
+
+- type: entity
+  parent: ClothingOuterBase
+  id: ClothingOuterRadiantShawlBlack
+  name: black shawl
+  description: A piece of everyday outerwear.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/OuterClothing/shawl_black.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/OuterClothing/shawl_black.rsi
+  - type: StaticPrice
+    vendPrice: 450
+
+- type: entity
+  parent: ClothingOuterBase
+  id: ClothingOuterRadiantBomberGrey
+  name: grey bomber jacket
+  description: A piece of everyday outerwear.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/OuterClothing/bomber_gray.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/OuterClothing/bomber_gray.rsi
+  - type: StaticPrice
+    vendPrice: 450
+
+- type: entity
+  parent: ClothingOuterBase
+  id: ClothingOuterRadiantWinterCoat
+  name: brown fur coat
+  description: A piece of everyday outerwear.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/OuterClothing/fur_coat_brown.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/OuterClothing/fur_coat_brown.rsi
+  - type: StaticPrice
+    vendPrice: 450

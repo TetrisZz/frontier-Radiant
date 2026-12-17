@@ -15,7 +15,6 @@ public sealed partial class IVDripComponent : Component
     [DataField] public TimeSpan TransferInterval = TimeSpan.FromSeconds(3);
     [DataField] public float Range = 2;
     [DataField] public string Slot = "iv_bag";
-    [DataField, AutoNetworkedField] public bool Telescopic;
     [AutoNetworkedField] public bool HasBag;
     [AutoNetworkedField] public bool Flowing;
     [AutoNetworkedField] public int FillPercentage;
@@ -33,6 +32,7 @@ public sealed partial class IVBagComponent : Component
 [Serializable, NetSerializable]
 public enum IVDripVisuals : byte
 {
-    Stand,
+    Flow,
+    Bag,
     Liquid,
 }

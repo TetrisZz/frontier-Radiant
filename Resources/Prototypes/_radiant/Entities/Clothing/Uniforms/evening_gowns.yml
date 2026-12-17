@@ -1,0 +1,27 @@
+- type: entity
+  parent: ClothingUniformSkirtBase
+  id: ClothingUniformRadiantGownBlack
+  name: black evening gown
+  description: A floor-length evening gown.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/evening_gown_black.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/evening_gown_black.rsi
+  - type: DisableDisplacements
+  - type: StaticPrice
+    vendPrice: 1000
+
+- type: entity
+  parent: ClothingUniformSkirtBase
+  id: ClothingUniformRadiantGownWhite
+  name: white evening gown
+  description: A floor-length evening gown.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Uniforms/evening_gown_white.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Uniforms/evening_gown_white.rsi
+  - type: DisableDisplacements
+  - type: StaticPrice
+    vendPrice: 1000

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from FluffySTG/NovaSector.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "grey"
+    },
+    {
+      "name": "grey_closed"
+    },
+    {
+      "name": "black"
+    },
+    {
+      "name": "black_closed"
+    },
+    {
+      "name": "fox"
+    },
+    {
+      "name": "fox_closed"
+    },
+    {
+      "name": "bunny"
+    },
+    {
+      "name": "bunny_closed"
+    }
+  ]
+}

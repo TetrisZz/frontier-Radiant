@@ -1,0 +1,13 @@
+- type: reaction
+  id: RadiantStellarTwist
+  reactants:
+    JuicePineapple:
+      amount: 2
+    Rum:
+      amount: 2
+    Cognac:
+      amount: 1
+    SodaWater:
+      amount: 1
+  products:
+    RadiantStellarTwist: 6

@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from Apocrypha13/Darkpack13.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "comfy",
+      "directions": 4
+    },
+    {
+      "name": "comfy_dark",
+      "directions": 4
+    },
+    {
+      "name": "comfy_green",
+      "directions": 4
+    },
+    {
+      "name": "comfy_blue",
+      "directions": 4
+    },
+    {
+      "name": "comfy_red",
+      "directions": 4
+    },
+    {
+      "name": "chair",
+      "directions": 4
+    },
+    {
+      "name": "chair_blue",
+      "directions": 4
+    },
+    {
+      "name": "chair_green",
+      "directions": 4
+    },
+    {
+      "name": "chair_red",
+      "directions": 4
+    },
+    {
+      "name": "officechair",
+      "directions": 4
+    },
+    {
+      "name": "officechair_blue",
+      "directions": 4
+    },
+    {
+      "name": "officechair_green",
+      "directions": 4
+    },
+    {
+      "name": "officechair_red",
+      "directions": 4
+    },
+    {
+      "name": "officechair_black",
+      "directions": 4
+    },
+    {
+      "name": "bar"
+    },
+    {
+      "name": "bar_blue"
+    },
+    {
+      "name": "bar_green"
+    },
+    {
+      "name": "bar_red"
+    },
+    {
+      "name": "bar_black"
+    },
+    {
+      "name": "wooden_chair",
+      "directions": 4
+    },
+    {
+      "name": "wooden_chair_red",
+      "directions": 4
+    },
+    {
+      "name": "plastic_chair",
+      "directions": 4
+    },
+    {
+      "name": "comfy_armrest",
+      "directions": 4
+    },
+    {
+      "name": "comfy_dark_armrest",
+      "directions": 4
+    },
+    {
+      "name": "comfy_green_armrest",
+      "directions": 4
+    },
+    {
+      "name": "comfy_blue_armrest",
+      "directions": 4
+    },
+    {
+      "name": "comfy_red_armrest",
+      "directions": 4
+    }
+  ]
+}

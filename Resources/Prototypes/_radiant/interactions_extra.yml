@@ -261,6 +261,24 @@
   userMessages: ["chat-interaction-unbutton-shirt-message"]
   targetMessages: ["chat-interaction-unbutton-shirt-message-target"]
 
+- type: interaction
+  parent: BaseCheckErpStatus
+  id: InteractionUntieBowTie
+  category: body
+  name: radiant-bow-tie-untie
+  targetNeckwearToUntie: RadiantBowTie
+  userMessages: ["interaction-untie-bow-tie-message"]
+  targetMessages: ["interaction-untie-bow-tie-target"]
+
+- type: interaction
+  parent: BaseCheckErpStatus
+  id: InteractionUntieNecktie
+  category: body
+  name: radiant-necktie-untie
+  targetNeckwearToUntie: RadiantNecktie
+  userMessages: ["interaction-untie-necktie-message"]
+  targetMessages: ["interaction-untie-necktie-target"]
+
 # ERP solo (extra)
 - type: interaction
   parent: BaseCheckErpStatus

@@ -1,0 +1,50 @@
+- type: construction
+  id: RadiantArchedFireplace
+  graph: RadiantArchedFireplace
+  startNode: start
+  targetNode: hearth
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: constructionGraph
+  id: RadiantArchedFireplace
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: hearth
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Steel
+        amount: 8
+        doAfter: 2
+      - material: MetalRod
+        amount: 4
+        doAfter: 1
+      - material: Glass
+        amount: 2
+        doAfter: 1
+      - tool: Welding
+        doAfter: 3
+
+  - node: hearth
+    entity: RadiantArchedFireplace
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 4
+      - !type:SpawnPrototype
+        prototype: PartRodMetal1
+        amount: 2
+      steps:
+      - tool: Prying
+        doAfter: 3

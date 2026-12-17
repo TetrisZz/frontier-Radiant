@@ -100,6 +100,24 @@
     entity: Pole
 
 - type: entity
+  parent: BaseRadiantFlatpackSexShop
+  id: RadiantShibariStandFlatpack
+  name: flatpacked shibari stand
+  description: A kit for assembling a shibari stand.
+  components:
+  - type: Flatpack
+    entity: RadiantShibariStand
+
+- type: entity
+  parent: BaseRadiantFlatpackSexShop
+  id: RadiantXFrameFlatpack
+  name: flatpacked X-frame
+  description: A kit for assembling an X-frame.
+  components:
+  - type: Flatpack
+    entity: RadiantXFrame
+
+- type: entity
   parent: HoverbikeFlatpack
   id: SkateboardFlatpackRS
   name: упакованный скейтборд

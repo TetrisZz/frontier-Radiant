@@ -1,0 +1,9 @@
+radiant-bow-tie-tie = Tie bow tie
+radiant-bow-tie-untie = Untie bow tie
+radiant-necktie-tie = Tie necktie
+radiant-necktie-untie = Untie necktie
+interaction-panel-unavailable-tied-neckwear = The character is not wearing the matching tied accessory.
+interaction-untie-bow-tie-message = unties { $target }'s bow tie
+interaction-untie-bow-tie-target = { $user } unties your bow tie.
+interaction-untie-necktie-message = unties { $target }'s necktie
+interaction-untie-necktie-target = { $user } unties your necktie.

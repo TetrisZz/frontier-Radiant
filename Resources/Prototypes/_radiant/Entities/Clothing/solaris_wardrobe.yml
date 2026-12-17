@@ -1,0 +1,219 @@
+- type: entity
+  abstract: true
+  parent: ClothingUniformSkirtBase
+  id: ClothingUniformRadiantGownBase
+  components:
+  - type: DisableDisplacements
+  - type: AntiqueCloakColor
+    colors: []
+    channels: []
+    equippedSlot: jumpsuit
+    recolorText: solaris-gown-recolor
+    hasFeminineVariant: true
+  - type: UserInterface
+    interfaces:
+      enum.AntiqueCloakColorUiKey.Key:
+        type: AntiqueCloakColorBoundUserInterface
+
+- type: entity
+  abstract: true
+  parent: ClothingUniformRadiantGownBase
+  id: ClothingUniformRadiantGownOneColors
+  components:
+  - type: Sprite
+    layers:
+    - state: tint-1
+      map: [antique-cloak-item-1]
+  - type: Clothing
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-INNERCLOTHING-1
+        map: [antique-cloak-jumpsuit-1]
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-1
+        map: [antique-cloak-left-1]
+      right:
+      - state: inhand-right-1
+        map: [antique-cloak-right-1]
+
+- type: entity
+  abstract: true
+  parent: ClothingUniformRadiantGownBase
+  id: ClothingUniformRadiantGownTwoColors
+  components:
+  - type: Sprite
+    layers:
+    - state: tint-1
+      map: [antique-cloak-item-1]
+    - state: tint-2
+      map: [antique-cloak-item-2]
+  - type: Clothing
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-INNERCLOTHING-1
+        map: [antique-cloak-jumpsuit-1]
+      - state: equipped-INNERCLOTHING-2
+        map: [antique-cloak-jumpsuit-2]
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-1
+        map: [antique-cloak-left-1]
+      - state: inhand-left-2
+        map: [antique-cloak-left-2]
+      right:
+      - state: inhand-right-1
+        map: [antique-cloak-right-1]
+      - state: inhand-right-2
+        map: [antique-cloak-right-2]
+
+- type: entity
+  parent: ClothingUniformRadiantGownTwoColors
+  id: ClothingUniformRadiantSpringGown
+  name: spring gown
+  description: A tailored gown with fabric that can be recolored.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/SolarisWardrobe/springgown.rsi
+  - type: AntiqueCloakColor
+    colors: ["#FFFFFF", "#366849"]
+    channels: [antique-cloak-channel-fabric, solaris-gown-channel-detail]
+
+- type: entity
+  parent: ClothingUniformRadiantGownOneColors
+  id: ClothingUniformRadiantSummerGown
+  name: summer gown
+  description: A tailored gown with fabric that can be recolored.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/SolarisWardrobe/summergown.rsi
+  - type: AntiqueCloakColor
+    colors: ["#E395BB"]
+    channels: [antique-cloak-channel-fabric]
+
+- type: entity
+  parent: ClothingUniformRadiantGownTwoColors
+  id: ClothingUniformRadiantAutumnGown
+  name: autumn gown
+  description: A tailored gown with fabric that can be recolored.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/SolarisWardrobe/fallgown.rsi
+  - type: AntiqueCloakColor
+    colors: ["#FFFFFF", "#8B3F00"]
+    channels: [antique-cloak-channel-fabric, solaris-gown-channel-detail]
+
+- type: entity
+  parent: ClothingUniformRadiantGownTwoColors
+  id: ClothingUniformRadiantWinterGown
+  name: winter gown
+  description: A tailored gown with fabric that can be recolored.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/SolarisWardrobe/wintergown.rsi
+  - type: AntiqueCloakColor
+    colors: ["#FFFFFF", "#45749D"]
+    channels: [antique-cloak-channel-fabric, solaris-gown-channel-detail]
+
+- type: entity
+  parent: ClothingUniformRadiantGownTwoColors
+  id: ClothingUniformRadiantCourtGown
+  name: court ball gown
+  description: A tailored gown with fabric that can be recolored.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/SolarisWardrobe/royaldress.rsi
+  - type: AntiqueCloakColor
+    colors: ["#E0D3C6", "#434042"]
+    channels: [antique-cloak-channel-fabric, solaris-gown-channel-detail]
+
+- type: entity
+  parent: ClothingUniformRadiantGownTwoColors
+  id: ClothingUniformRadiantCeremonialGown
+  name: ceremonial gown
+  description: A tailored gown with fabric that can be recolored.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/SolarisWardrobe/princess.rsi
+  - type: AntiqueCloakColor
+    colors: ["#DDD5CA", "#356480"]
+    channels: [antique-cloak-channel-fabric, solaris-gown-channel-detail]
+
+- type: entity
+  parent: ClothingUniformRadiantGownTwoColors
+  id: ClothingUniformRadiantWinterCourtGown
+  name: winter court dress
+  description: A tailored gown with fabric that can be recolored.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/SolarisWardrobe/winterdress.rsi
+  - type: AntiqueCloakColor
+    colors: ["#DED6D3", "#424046"]
+    channels: [antique-cloak-channel-fabric, solaris-gown-channel-detail]
+
+- type: entity
+  parent: ClothingUniformSkirtBase
+  id: ClothingUniformRadiantMaidDress
+  name: maid dress
+  description: A classic black dress with a white collar.
+  components:
+  - type: DisableDisplacements
+  - type: Sprite
+    sprite: _radiant/Clothing/SolarisWardrobe/maiddress.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/SolarisWardrobe/maiddress.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: ClothingOuterRadiantMaidApron
+  name: maid apron
+  description: A short white apron to wear over a dress.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/SolarisWardrobe/maidapron.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/SolarisWardrobe/maidapron.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadRadiantMaidHeadband
+  name: maid headband
+  description: A white fabric headband with a frilled edge.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/SolarisWardrobe/maidhead.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/SolarisWardrobe/maidhead.rsi
+
+- type: entity
+  parent: ClothingBeltBase
+  id: ClothingBeltRadiantMaidSash
+  name: maid sash
+  description: A cloth sash tied around the waist.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/SolarisWardrobe/maidsash.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/SolarisWardrobe/maidsash.rsi
+
+- type: entity
+  parent: BoxCardboard
+  id: BoxRadiantMaidSet
+  name: classic maid outfit kit
+  description: Contains a dress, apron, headband and cloth sash.
+  components:
+  - type: Storage
+    maxItemSize: Normal
+    grid:
+    - 0,0,3,3
+  - type: StorageFill
+    contents:
+    - id: ClothingUniformRadiantMaidDress
+    - id: ClothingOuterRadiantMaidApron
+    - id: ClothingHeadRadiantMaidHeadband
+    - id: ClothingBeltRadiantMaidSash
+  - type: StaticPrice
+    price: 200
+    vendPrice: 700

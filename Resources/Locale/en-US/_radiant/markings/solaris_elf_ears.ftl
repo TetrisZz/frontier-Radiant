@@ -1,0 +1,21 @@
+marking-SolarisElfEarsStandard = Elven ears (NEW)
+marking-SolarisElfEarsStandard-elf_standard = Ears
+marking-SolarisElfEarsWood = Wood elf ears (NEW)
+marking-SolarisElfEarsWood-elf_wood = Ears
+marking-SolarisElfEarsShort = Short elven ears (NEW)
+marking-SolarisElfEarsShort-elf_short = Ears
+marking-SolarisElfEarsSmall = Small elven ears (NEW)
+marking-SolarisElfEarsSmall-elf_small = Ears
+marking-SolarisElfEarsLong = Long elven ears (NEW)
+marking-SolarisElfEarsLong-elf_long = Ears
+
+marking-SolarisElfEarsStandardSide = { marking-SolarisElfEarsStandard }
+marking-SolarisElfEarsStandardSide-elf_standard = { marking-SolarisElfEarsStandard-elf_standard }
+marking-SolarisElfEarsWoodSide = { marking-SolarisElfEarsWood }
+marking-SolarisElfEarsWoodSide-elf_wood = { marking-SolarisElfEarsWood-elf_wood }
+marking-SolarisElfEarsShortSide = { marking-SolarisElfEarsShort }
+marking-SolarisElfEarsShortSide-elf_short = { marking-SolarisElfEarsShort-elf_short }
+marking-SolarisElfEarsSmallSide = { marking-SolarisElfEarsSmall }
+marking-SolarisElfEarsSmallSide-elf_small = { marking-SolarisElfEarsSmall-elf_small }
+marking-SolarisElfEarsLongSide = { marking-SolarisElfEarsLong }
+marking-SolarisElfEarsLongSide-elf_long = { marking-SolarisElfEarsLong-elf_long }

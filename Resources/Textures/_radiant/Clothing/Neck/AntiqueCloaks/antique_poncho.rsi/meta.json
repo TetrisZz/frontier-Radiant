@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Antique Xylix Cloak from the Solaris/Azure sprite contributors, adapted by Winter Frost for NovaSector (https://github.com/NovaSector/NovaSector/pull/6286) and by M.A.R for BlueMoon Station. Source and credits: https://github.com/BlueMoon-Labs/BlueMoon-Station/blob/09400cff305a64187ed38011eb0b6706ecd635c5/modular_bluemoon/icons/xylix_cloak.LICENSE.md. Converted to RSI with custom in-hand sprites for Radiant Sector. License: https://creativecommons.org/licenses/by-sa/3.0/.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon"
+    },
+    {
+      "name": "tint-1"
+    },
+    {
+      "name": "equipped-NECK-1",
+      "directions": 4
+    },
+    {
+      "name": "tint-2"
+    },
+    {
+      "name": "equipped-NECK-2",
+      "directions": 4
+    },
+    {
+      "name": "tint-3"
+    },
+    {
+      "name": "equipped-NECK-3",
+      "directions": 4
+    },
+    {
+      "name": "inhand-left-1",
+      "directions": 4
+    },
+    {
+      "name": "inhand-left-2",
+      "directions": 4
+    },
+    {
+      "name": "inhand-left-3",
+      "directions": 4
+    },
+    {
+      "name": "inhand-right-1",
+      "directions": 4
+    },
+    {
+      "name": "inhand-right-2",
+      "directions": 4
+    },
+    {
+      "name": "inhand-right-3",
+      "directions": 4
+    }
+  ]
+}

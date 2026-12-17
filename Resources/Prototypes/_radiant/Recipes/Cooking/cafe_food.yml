@@ -1,0 +1,106 @@
+- type: microwaveMealRecipe
+  id: RecipeRadiantStarCake
+  name: radiant-cafe-recipe-starcake
+  result: FoodRadiantStarCake
+  time: 12
+  group: Cake
+  solids:
+    FoodCakeBatter: 1
+    FoodPineappleSlice: 2
+  reagents:
+    Cream: 10
+  recipeType: Oven
+
+- type: microwaveMealRecipe
+  id: RecipeRadiantStarCupcake
+  name: radiant-cafe-recipe-starcupcake
+  result: FoodRadiantStarCupcake
+  time: 12
+  group: Dessert
+  solids:
+    FoodDoughSlice: 1
+    FoodPineappleSlice: 1
+  reagents:
+    Milk: 5
+    Sugar: 5
+  recipeType: Oven
+
+- type: microwaveMealRecipe
+  id: RecipeRadiantStarCompote
+  name: radiant-cafe-recipe-starcompote
+  result: FoodRadiantStarCompote
+  time: 12
+  group: Dessert
+  solids:
+    FoodPineappleSlice: 2
+  reagents:
+    Cognac: 5
+    Sugar: 10
+  recipeType: Microwave
+
+- type: microwaveMealRecipe
+  id: RecipeRadiantStarPie
+  name: radiant-cafe-recipe-starpie
+  result: FoodRadiantStarPie
+  time: 12
+  group: Dessert
+  solids:
+    FoodDoughPie: 1
+    FoodPineappleSlice: 2
+  reagents:
+    Sugar: 10
+  recipeType: Oven
+
+- type: microwaveMealRecipe
+  id: RecipeRadiantStarMacaron
+  name: radiant-cafe-recipe-starmacaron
+  result: FoodRadiantStarMacaron
+  time: 12
+  group: Dessert
+  solids:
+    FoodPineappleSlice: 1
+  reagents:
+    Egg: 6
+    Flour: 5
+    Sugar: 8
+  recipeType: Oven
+
+- type: microwaveMealRecipe
+  id: RecipeRadiantMartianParmesan
+  name: radiant-cafe-recipe-martianparmesan
+  result: FoodRadiantMartianParmesan
+  time: 5
+  group: Savory
+  solids:
+    FoodBreadPlainSlice: 2
+    FoodMeatChickenFried: 1
+    FoodCheeseSlice: 1
+    FoodTomato: 1
+  recipeType: Assembler
+
+- type: microwaveMealRecipe
+  id: RecipeRadiantTiramisu
+  name: radiant-cafe-recipe-tiramisu
+  result: FoodRadiantTiramisu
+  time: 5
+  group: Dessert
+  solids:
+    FoodCakePlainSlice: 1
+  reagents:
+    Coffee: 10
+    Cream: 10
+    CocoaPowder: 5
+  recipeType: Assembler
+
+- type: microwaveMealRecipe
+  id: RecipeRadiantRedBayMeatballs
+  name: radiant-cafe-recipe-redbaymeatballs
+  result: FoodRadiantRedBayMeatballs
+  time: 12
+  group: Savory
+  solids:
+    FoodMeatChickenCutlet: 2
+    FoodKebabSkewer: 1
+  reagents:
+    Blackpepper: 3
+  recipeType: Oven

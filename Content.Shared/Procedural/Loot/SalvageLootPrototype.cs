@@ -1,3 +1,4 @@
+using Content.Shared.EntityTable;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Procedural.Loot;
@@ -20,4 +21,10 @@ public sealed partial class SalvageLootPrototype : IPrototype
     /// </summary>
     [DataField("loots")]
     public List<IDungeonLoot> LootRules = new();
+
+    /// <summary>
+    /// An optional loot table rolled once after generating ordinary dungeon loot.
+    /// </summary>
+    [DataField]
+    public ProtoId<EntityTablePrototype>? BonusLoot;
 }
