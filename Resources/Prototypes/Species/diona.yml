@@ -17,6 +17,7 @@
   id: MobDionaSprites
   sprites:
     Head: MobDionaHead
+    Hair: MobHumanoidAnyMarking
     HeadTop: MobHumanoidAnyMarking
     HeadSide: MobHumanoidAnyMarking
     UndergarmentTop: MobHumanoidAnyMarking
@@ -36,6 +37,9 @@
   id: MobDionaMarkingLimits
   onlyWhitelisted: true
   points:
+    Hair:
+      points: 1
+      required: false
     Head:
       points: 2
       required: false

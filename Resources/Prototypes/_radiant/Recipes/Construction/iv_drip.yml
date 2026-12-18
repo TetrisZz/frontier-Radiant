@@ -9,20 +9,7 @@
   objectType: Structure
   icon:
     sprite: _radiant/Structures/Medical/iv_drip.rsi
-    state: iv_drip
-
-- type: construction
-  id: RadiantIVDripTelescopic
-  name: construction-name-radiant-iv-telescopic
-  description: construction-desc-radiant-iv
-  graph: RadiantIVDripTelescopic
-  startNode: start
-  targetNode: stand
-  category: construction-category-furniture
-  objectType: Structure
-  icon:
-    sprite: _radiant/Structures/Medical/iv_drip.rsi
-    state: iv_drip_tele
+    state: breath_machine
 
 - type: constructionGraph
   id: RadiantIVDrip
@@ -41,6 +28,7 @@
   - node: stand
     entity: RadiantIVDrip
 
+# Older saves can still contain a construction started with this graph.
 - type: constructionGraph
   id: RadiantIVDripTelescopic
   start: start
@@ -56,4 +44,4 @@
         amount: 2
         doAfter: 1
   - node: stand
-    entity: RadiantIVDripTelescopic
+    entity: RadiantIVDrip

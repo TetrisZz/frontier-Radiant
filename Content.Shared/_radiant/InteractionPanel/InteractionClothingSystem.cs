@@ -1,5 +1,8 @@
 using Content.Shared.Chat.Prototypes;
 using Content.Shared.Inventory;
+using Content.Shared.Item.ItemToggle.Components;
+using Content.Shared.Tag;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Interaction.Panel;
 
@@ -7,6 +10,19 @@ namespace Content.Shared.Interaction.Panel;
 public sealed class InteractionClothingSystem : EntitySystem
 {
     [Dependency] private readonly InventorySystem _inventory = default!;
+    [Dependency] private readonly TagSystem _tags = default!;
+
+    public EntityUid? GetTiedNeckwear(EntityUid? target, ProtoId<TagPrototype> tag)
+    {
+        if (target is not { } wearer
+            || !_inventory.TryGetSlotEntity(wearer, "neck", out var accessory)
+            || !_tags.HasTag(accessory.Value, tag)
+            || !TryComp<ItemToggleComponent>(accessory, out var toggle)
+            || !toggle.Activated)
+            return null;
+
+        return accessory;
+    }
 
     public bool IsBlocked(EntityUid user, EntityUid? target, InteractionPrototype prototype, out bool targetBlocked)
     {

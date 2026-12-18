@@ -1,0 +1,929 @@
+- type: construction
+  id: RadiantArmchair
+  graph: RadiantLoungeFurniture
+  startNode: start
+  targetNode: RadiantArmchair
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RadiantArmchairDark
+  graph: RadiantLoungeFurniture
+  startNode: start
+  targetNode: RadiantArmchairDark
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RadiantArmchairGreen
+  graph: RadiantLoungeFurniture
+  startNode: start
+  targetNode: RadiantArmchairGreen
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RadiantArmchairBlue
+  graph: RadiantLoungeFurniture
+  startNode: start
+  targetNode: RadiantArmchairBlue
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RadiantArmchairRed
+  graph: RadiantLoungeFurniture
+  startNode: start
+  targetNode: RadiantArmchairRed
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RadiantPaddedChair
+  graph: RadiantLoungeFurniture
+  startNode: start
+  targetNode: RadiantPaddedChair
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RadiantPaddedChairBlue
+  graph: RadiantLoungeFurniture
+  startNode: start
+  targetNode: RadiantPaddedChairBlue
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RadiantPaddedChairGreen
+  graph: RadiantLoungeFurniture
+  startNode: start
+  targetNode: RadiantPaddedChairGreen
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RadiantPaddedChairRed
+  graph: RadiantLoungeFurniture
+  startNode: start
+  targetNode: RadiantPaddedChairRed
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RadiantOfficeChair
+  graph: RadiantLoungeFurniture
+  startNode: start
+  targetNode: RadiantOfficeChair
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RadiantOfficeChairBlue
+  graph: RadiantLoungeFurniture
+  startNode: start
+  targetNode: RadiantOfficeChairBlue
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RadiantOfficeChairGreen
+  graph: RadiantLoungeFurniture
+  startNode: start
+  targetNode: RadiantOfficeChairGreen
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RadiantOfficeChairRed
+  graph: RadiantLoungeFurniture
+  startNode: start
+  targetNode: RadiantOfficeChairRed
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RadiantOfficeChairBlack
+  graph: RadiantLoungeFurniture
+  startNode: start
+  targetNode: RadiantOfficeChairBlack
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RadiantBarstool
+  graph: RadiantLoungeFurniture
+  startNode: start
+  targetNode: RadiantBarstool
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RadiantBarstoolBlue
+  graph: RadiantLoungeFurniture
+  startNode: start
+  targetNode: RadiantBarstoolBlue
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RadiantBarstoolGreen
+  graph: RadiantLoungeFurniture
+  startNode: start
+  targetNode: RadiantBarstoolGreen
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RadiantBarstoolRed
+  graph: RadiantLoungeFurniture
+  startNode: start
+  targetNode: RadiantBarstoolRed
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RadiantBarstoolBlack
+  graph: RadiantLoungeFurniture
+  startNode: start
+  targetNode: RadiantBarstoolBlack
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RadiantWoodChair
+  graph: RadiantLoungeFurniture
+  startNode: start
+  targetNode: RadiantWoodChair
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RadiantWoodChairRed
+  graph: RadiantLoungeFurniture
+  startNode: start
+  targetNode: RadiantWoodChairRed
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RadiantPlasticChair
+  graph: RadiantLoungeFurniture
+  startNode: start
+  targetNode: RadiantPlasticChair
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RadiantDinerSofaLeft
+  name: construction-recipe-radiant-diner-sofa-left
+  graph: RadiantLoungeFurniture
+  startNode: start
+  targetNode: RadiantDinerSofaLeft
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RadiantDinerSofaMiddle
+  name: construction-recipe-radiant-diner-sofa-middle
+  graph: RadiantLoungeFurniture
+  startNode: start
+  targetNode: RadiantDinerSofaMiddle
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RadiantDinerSofaRight
+  name: construction-recipe-radiant-diner-sofa-right
+  graph: RadiantLoungeFurniture
+  startNode: start
+  targetNode: RadiantDinerSofaRight
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  id: RadiantDinerBooth
+  graph: RadiantLoungeFurniture
+  startNode: start
+  targetNode: RadiantDinerBooth
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: constructionGraph
+  id: RadiantLoungeFurniture
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: RadiantArmchair
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: WoodPlank
+        amount: 2
+        doAfter: 2
+      - material: Cloth
+        amount: 3
+        doAfter: 2
+    - to: RadiantArmchairDark
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: WoodPlank
+        amount: 2
+        doAfter: 2
+      - material: Cloth
+        amount: 3
+        doAfter: 2
+    - to: RadiantArmchairGreen
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: WoodPlank
+        amount: 2
+        doAfter: 2
+      - material: Cloth
+        amount: 3
+        doAfter: 2
+    - to: RadiantArmchairBlue
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: WoodPlank
+        amount: 2
+        doAfter: 2
+      - material: Cloth
+        amount: 3
+        doAfter: 2
+    - to: RadiantArmchairRed
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: WoodPlank
+        amount: 2
+        doAfter: 2
+      - material: Cloth
+        amount: 3
+        doAfter: 2
+    - to: RadiantPaddedChair
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Steel
+        amount: 2
+        doAfter: 2
+      - material: Cloth
+        amount: 1
+        doAfter: 2
+    - to: RadiantPaddedChairBlue
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Steel
+        amount: 2
+        doAfter: 2
+      - material: Cloth
+        amount: 1
+        doAfter: 2
+    - to: RadiantPaddedChairGreen
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Steel
+        amount: 2
+        doAfter: 2
+      - material: Cloth
+        amount: 1
+        doAfter: 2
+    - to: RadiantPaddedChairRed
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Steel
+        amount: 2
+        doAfter: 2
+      - material: Cloth
+        amount: 1
+        doAfter: 2
+    - to: RadiantOfficeChair
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Steel
+        amount: 3
+        doAfter: 2
+      - material: Cloth
+        amount: 2
+        doAfter: 2
+    - to: RadiantOfficeChairBlue
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Steel
+        amount: 3
+        doAfter: 2
+      - material: Cloth
+        amount: 2
+        doAfter: 2
+    - to: RadiantOfficeChairGreen
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Steel
+        amount: 3
+        doAfter: 2
+      - material: Cloth
+        amount: 2
+        doAfter: 2
+    - to: RadiantOfficeChairRed
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Steel
+        amount: 3
+        doAfter: 2
+      - material: Cloth
+        amount: 2
+        doAfter: 2
+    - to: RadiantOfficeChairBlack
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Steel
+        amount: 3
+        doAfter: 2
+      - material: Cloth
+        amount: 2
+        doAfter: 2
+    - to: RadiantBarstool
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Steel
+        amount: 2
+        doAfter: 2
+      - material: Cloth
+        amount: 1
+        doAfter: 2
+    - to: RadiantBarstoolBlue
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Steel
+        amount: 2
+        doAfter: 2
+      - material: Cloth
+        amount: 1
+        doAfter: 2
+    - to: RadiantBarstoolGreen
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Steel
+        amount: 2
+        doAfter: 2
+      - material: Cloth
+        amount: 1
+        doAfter: 2
+    - to: RadiantBarstoolRed
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Steel
+        amount: 2
+        doAfter: 2
+      - material: Cloth
+        amount: 1
+        doAfter: 2
+    - to: RadiantBarstoolBlack
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Steel
+        amount: 2
+        doAfter: 2
+      - material: Cloth
+        amount: 1
+        doAfter: 2
+    - to: RadiantWoodChair
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: WoodPlank
+        amount: 3
+        doAfter: 2
+    - to: RadiantWoodChairRed
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: WoodPlank
+        amount: 3
+        doAfter: 2
+    - to: RadiantPlasticChair
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Plastic
+        amount: 3
+        doAfter: 2
+    - to: RadiantDinerSofaLeft
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: WoodPlank
+        amount: 3
+        doAfter: 2
+      - material: Cloth
+        amount: 3
+        doAfter: 2
+    - to: RadiantDinerSofaMiddle
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: WoodPlank
+        amount: 3
+        doAfter: 2
+      - material: Cloth
+        amount: 3
+        doAfter: 2
+    - to: RadiantDinerSofaRight
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: WoodPlank
+        amount: 3
+        doAfter: 2
+      - material: Cloth
+        amount: 3
+        doAfter: 2
+    - to: RadiantDinerBooth
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: WoodPlank
+        amount: 3
+        doAfter: 2
+      - material: Cloth
+        amount: 4
+        doAfter: 2
+  - node: RadiantArmchair
+    entity: RadiantArmchair
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: MaterialWoodPlank1
+        amount: 2
+      - !type:SpawnPrototype
+        prototype: MaterialCloth1
+        amount: 3
+      steps:
+      - tool: Screwing
+        doAfter: 2
+  - node: RadiantArmchairDark
+    entity: RadiantArmchairDark
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: MaterialWoodPlank1
+        amount: 2
+      - !type:SpawnPrototype
+        prototype: MaterialCloth1
+        amount: 3
+      steps:
+      - tool: Screwing
+        doAfter: 2
+  - node: RadiantArmchairGreen
+    entity: RadiantArmchairGreen
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: MaterialWoodPlank1
+        amount: 2
+      - !type:SpawnPrototype
+        prototype: MaterialCloth1
+        amount: 3
+      steps:
+      - tool: Screwing
+        doAfter: 2
+  - node: RadiantArmchairBlue
+    entity: RadiantArmchairBlue
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: MaterialWoodPlank1
+        amount: 2
+      - !type:SpawnPrototype
+        prototype: MaterialCloth1
+        amount: 3
+      steps:
+      - tool: Screwing
+        doAfter: 2
+  - node: RadiantArmchairRed
+    entity: RadiantArmchairRed
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: MaterialWoodPlank1
+        amount: 2
+      - !type:SpawnPrototype
+        prototype: MaterialCloth1
+        amount: 3
+      steps:
+      - tool: Screwing
+        doAfter: 2
+  - node: RadiantPaddedChair
+    entity: RadiantPaddedChair
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 2
+      - !type:SpawnPrototype
+        prototype: MaterialCloth1
+        amount: 1
+      steps:
+      - tool: Screwing
+        doAfter: 2
+  - node: RadiantPaddedChairBlue
+    entity: RadiantPaddedChairBlue
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 2
+      - !type:SpawnPrototype
+        prototype: MaterialCloth1
+        amount: 1
+      steps:
+      - tool: Screwing
+        doAfter: 2
+  - node: RadiantPaddedChairGreen
+    entity: RadiantPaddedChairGreen
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 2
+      - !type:SpawnPrototype
+        prototype: MaterialCloth1
+        amount: 1
+      steps:
+      - tool: Screwing
+        doAfter: 2
+  - node: RadiantPaddedChairRed
+    entity: RadiantPaddedChairRed
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 2
+      - !type:SpawnPrototype
+        prototype: MaterialCloth1
+        amount: 1
+      steps:
+      - tool: Screwing
+        doAfter: 2
+  - node: RadiantOfficeChair
+    entity: RadiantOfficeChair
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 3
+      - !type:SpawnPrototype
+        prototype: MaterialCloth1
+        amount: 2
+      steps:
+      - tool: Screwing
+        doAfter: 2
+  - node: RadiantOfficeChairBlue
+    entity: RadiantOfficeChairBlue
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 3
+      - !type:SpawnPrototype
+        prototype: MaterialCloth1
+        amount: 2
+      steps:
+      - tool: Screwing
+        doAfter: 2
+  - node: RadiantOfficeChairGreen
+    entity: RadiantOfficeChairGreen
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 3
+      - !type:SpawnPrototype
+        prototype: MaterialCloth1
+        amount: 2
+      steps:
+      - tool: Screwing
+        doAfter: 2
+  - node: RadiantOfficeChairRed
+    entity: RadiantOfficeChairRed
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 3
+      - !type:SpawnPrototype
+        prototype: MaterialCloth1
+        amount: 2
+      steps:
+      - tool: Screwing
+        doAfter: 2
+  - node: RadiantOfficeChairBlack
+    entity: RadiantOfficeChairBlack
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 3
+      - !type:SpawnPrototype
+        prototype: MaterialCloth1
+        amount: 2
+      steps:
+      - tool: Screwing
+        doAfter: 2
+  - node: RadiantBarstool
+    entity: RadiantBarstool
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 2
+      - !type:SpawnPrototype
+        prototype: MaterialCloth1
+        amount: 1
+      steps:
+      - tool: Screwing
+        doAfter: 2
+  - node: RadiantBarstoolBlue
+    entity: RadiantBarstoolBlue
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 2
+      - !type:SpawnPrototype
+        prototype: MaterialCloth1
+        amount: 1
+      steps:
+      - tool: Screwing
+        doAfter: 2
+  - node: RadiantBarstoolGreen
+    entity: RadiantBarstoolGreen
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 2
+      - !type:SpawnPrototype
+        prototype: MaterialCloth1
+        amount: 1
+      steps:
+      - tool: Screwing
+        doAfter: 2
+  - node: RadiantBarstoolRed
+    entity: RadiantBarstoolRed
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 2
+      - !type:SpawnPrototype
+        prototype: MaterialCloth1
+        amount: 1
+      steps:
+      - tool: Screwing
+        doAfter: 2
+  - node: RadiantBarstoolBlack
+    entity: RadiantBarstoolBlack
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 2
+      - !type:SpawnPrototype
+        prototype: MaterialCloth1
+        amount: 1
+      steps:
+      - tool: Screwing
+        doAfter: 2
+  - node: RadiantWoodChair
+    entity: RadiantWoodChair
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: MaterialWoodPlank1
+        amount: 3
+      steps:
+      - tool: Screwing
+        doAfter: 2
+  - node: RadiantWoodChairRed
+    entity: RadiantWoodChairRed
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: MaterialWoodPlank1
+        amount: 3
+      steps:
+      - tool: Screwing
+        doAfter: 2
+  - node: RadiantPlasticChair
+    entity: RadiantPlasticChair
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetPlastic1
+        amount: 3
+      steps:
+      - tool: Screwing
+        doAfter: 2
+  - node: RadiantDinerSofaLeft
+    entity: RadiantDinerSofaLeft
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: MaterialWoodPlank1
+        amount: 3
+      - !type:SpawnPrototype
+        prototype: MaterialCloth1
+        amount: 3
+      steps:
+      - tool: Screwing
+        doAfter: 2
+  - node: RadiantDinerSofaMiddle
+    entity: RadiantDinerSofaMiddle
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: MaterialWoodPlank1
+        amount: 3
+      - !type:SpawnPrototype
+        prototype: MaterialCloth1
+        amount: 3
+      steps:
+      - tool: Screwing
+        doAfter: 2
+  - node: RadiantDinerSofaRight
+    entity: RadiantDinerSofaRight
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: MaterialWoodPlank1
+        amount: 3
+      - !type:SpawnPrototype
+        prototype: MaterialCloth1
+        amount: 3
+      steps:
+      - tool: Screwing
+        doAfter: 2
+  - node: RadiantDinerBooth
+    entity: RadiantDinerBooth
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: MaterialWoodPlank1
+        amount: 3
+      - !type:SpawnPrototype
+        prototype: MaterialCloth1
+        amount: 4
+      steps:
+      - tool: Screwing
+        doAfter: 2

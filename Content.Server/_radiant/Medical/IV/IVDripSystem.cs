@@ -324,7 +324,7 @@ public sealed class IVDripSystem : SharedIVDripSystem
             && _solutions.TryGetSolution(bag, pack.Solution, out _, out var solution))
         {
             hasBag = true;
-            percent = solution.MaxVolume > 0 ? (int)(solution.Volume.Double() / solution.MaxVolume.Double() * 100) : 0;
+            percent = solution.MaxVolume > 0 ? (int)Math.Ceiling(solution.Volume.Double() / solution.MaxVolume.Double() * 100) : 0;
             color = solution.GetColor(_prototypes);
         }
         if (stand.Comp.HasBag == hasBag && stand.Comp.FillPercentage == percent && stand.Comp.FillColor == color)

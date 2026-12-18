@@ -54,6 +54,7 @@ public abstract partial class SharedBuckleSystem
         SubscribeLocalEvent<BuckleComponent, UpdateCanMoveEvent>(OnBuckleUpdateCanMove);
 
         SubscribeLocalEvent<BuckleComponent, BuckleDoAfterEvent>(OnBuckleDoafter);
+        SubscribeLocalEvent<BuckleComponent, SelfUnbuckleDoAfterEvent>(OnSelfUnbuckleDoAfter);
         SubscribeLocalEvent<BuckleComponent, DoAfterAttemptEvent<BuckleDoAfterEvent>>((uid, comp, ev) =>
         {
             BuckleDoafterEarly((uid, comp), ev.Event, ev);
@@ -406,8 +407,7 @@ public abstract partial class SharedBuckleSystem
     /// <param name="user">The entity doing the unbuckling.</param>
     /// <param name="buckleComp">The buckle component of the entity to unbuckle.</param>
     /// <returns>
-    ///     true if the owner was unbuckled, otherwise false even if the owner
-    ///     was previously already unbuckled.
+    ///     True if the owner was unbuckled immediately. A delayed release returns false and starts a do-after.
     /// </returns>
     public bool TryUnbuckle(EntityUid buckleUid,
         EntityUid? user,
@@ -425,8 +425,32 @@ public abstract partial class SharedBuckleSystem
         if (!CanUnbuckle(buckle, user, popup, out var strap))
             return false;
 
+        if (user == buckle.Owner && strap.Comp.SelfUnbuckleDelay > TimeSpan.Zero)
+        {
+            var args = new DoAfterArgs(EntityManager, buckle.Owner, strap.Comp.SelfUnbuckleDelay,
+                new SelfUnbuckleDoAfterEvent(), buckle.Owner, strap.Owner)
+            {
+                BreakOnDamage = true,
+                BreakOnMove = true,
+                CancelDuplicate = false,
+            };
+            _doAfter.TryStartDoAfter(args);
+            return false;
+        }
+
         Unbuckle(buckle!, strap, user);
         return true;
+    }
+
+    private void OnSelfUnbuckleDoAfter(Entity<BuckleComponent> buckle, ref SelfUnbuckleDoAfterEvent args)
+    {
+        if (args.Cancelled || args.Handled || args.Target != buckle.Comp.BuckledTo ||
+            buckle.Comp.BuckleTime > args.DoAfter.StartTime ||
+            !CanUnbuckle(buckle.AsNullable(), args.User, false, out var strap))
+            return;
+
+        Unbuckle(buckle, strap, args.User);
+        args.Handled = true;
     }
 
     public void Unbuckle(Entity<BuckleComponent?> buckle, EntityUid? user)

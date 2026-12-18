@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from FluffySTG/NovaSector.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "blank"
+    },
+    {
+      "name": "dark"
+    },
+    {
+      "name": "space"
+    },
+    {
+      "name": "hearts"
+    },
+    {
+      "name": "heart_monster"
+    },
+    {
+      "name": "ally"
+    },
+    {
+      "name": "ship"
+    },
+    {
+      "name": "lavaland"
+    },
+    {
+      "name": "rainy"
+    },
+    {
+      "name": "heart"
+    }
+  ]
+}

@@ -1,5 +1,8 @@
 using System;
 using Content.Shared._radiant.Skills;
+using Content.Shared.GameTicking;
+using Content.Shared.Interaction.Events;
+using Content.Shared.Preferences;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.GameObjects;
@@ -10,6 +13,53 @@ namespace Content.IntegrationTests.Tests.Preferences;
 [TestFixture]
 public sealed class ProfessionalSkillGameplayTest
 {
+    [Test]
+    public async Task LobbyBorgUsesEquipmentWithoutProfileSkills()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings
+            { Connected = true, Fresh = true, Destructive = true });
+        try
+        {
+            var map = await pair.CreateTestMap();
+            await pair.Server.WaitAssertion(() =>
+            {
+                var entities = pair.Server.EntMan;
+                var skills = entities.System<SharedProfessionalSkillsSystem>();
+                var profile = new HumanoidCharacterProfile();
+                var borg = entities.SpawnEntity("PlayerBorgBattery", map.GridCoords);
+                var humanoid = entities.SpawnEntity("MobHumanDummy", map.GridCoords);
+                var analyzer = entities.SpawnEntity("PlantAnalyzer", map.GridCoords);
+
+                entities.EventBus.RaiseEvent(EventSource.Local,
+                    new PlayerSpawnCompleteEvent(borg, pair.Player!, "Borg", false, true, 0, map.MapUid, profile));
+                entities.EventBus.RaiseEvent(EventSource.Local,
+                    new PlayerSpawnCompleteEvent(humanoid, pair.Player!, "MedicalDoctor", false, true, 0, map.MapUid, profile));
+
+                Assert.That(entities.HasComponent<ProfessionalSkillsComponent>(borg), Is.False);
+                Assert.That(entities.HasComponent<ProfessionalSkillsComponent>(humanoid), Is.True);
+                Assert.That(skills.CanUse(humanoid, analyzer, SkillAction.Use, popup: false), Is.False);
+
+                // A chassis with stray profile data must still pass equipment and interface checks.
+                entities.AddComponent<ProfessionalSkillsComponent>(borg);
+                foreach (var skill in Enum.GetValues<ProfessionalSkill>())
+                {
+                    var maximum = ProfessionalSkillRules.Maximum(skill);
+                    Assert.That(skills.Level(borg, skill), Is.EqualTo(maximum), skill.ToString());
+                    Assert.That(skills.Check(borg, skill, maximum, popup: false), Is.True, skill.ToString());
+                    Assert.That(skills.Check(humanoid, skill, 1, popup: false), Is.False, skill.ToString());
+                }
+                var use = new UseAttemptEvent(borg, analyzer, showSkillPopup: false);
+                entities.EventBus.RaiseLocalEvent(borg, use);
+                Assert.That(use.Cancelled, Is.False);
+                Assert.That(skills.CanUse(borg, analyzer, SkillAction.Interface, popup: false), Is.True);
+            });
+        }
+        finally
+        {
+            await pair.CleanReturnAsync();
+        }
+    }
+
     [Test]
     public async Task TestProfessionalSkillGameplay()
     {

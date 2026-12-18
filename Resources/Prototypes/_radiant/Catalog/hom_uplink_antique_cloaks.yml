@@ -1,0 +1,79 @@
+- type: listing
+  id: UplinkHomAntiqueShortCloak
+  name: ent-ClothingNeckRadiantAntiqueShortCloak
+  description: uplink-hom-antique-cloak-desc
+  productEntity: ClothingNeckRadiantAntiqueShortCloak
+  icon: { sprite: _radiant/Clothing/Neck/AntiqueCloaks/short_cloak.rsi, state: icon }
+  cost:
+    Cristalhom: 3
+  categories:
+  - UplinkHomUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - HomUplink
+
+- type: listing
+  id: UplinkHomAntiqueSigilCloak
+  name: ent-ClothingNeckRadiantAntiqueSigilCloak
+  description: uplink-hom-antique-cloak-desc
+  productEntity: ClothingNeckRadiantAntiqueSigilCloak
+  icon: { sprite: _radiant/Clothing/Neck/AntiqueCloaks/sigil_cloak.rsi, state: icon }
+  cost:
+    Cristalhom: 3
+  categories:
+  - UplinkHomUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - HomUplink
+
+- type: listing
+  id: UplinkHomAntiqueTrimmedCloak
+  name: ent-ClothingNeckRadiantAntiqueTrimmedCloak
+  description: uplink-hom-antique-cloak-desc
+  productEntity: ClothingNeckRadiantAntiqueTrimmedCloak
+  icon: { sprite: _radiant/Clothing/Neck/AntiqueCloaks/trimmed_cloak.rsi, state: icon }
+  cost:
+    Cristalhom: 3
+  categories:
+  - UplinkHomUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - HomUplink
+
+- type: listing
+  id: UplinkHomAntiqueJeweledCloak
+  name: ent-ClothingNeckRadiantAntiqueJeweledCloak
+  description: uplink-hom-antique-cloak-desc
+  productEntity: ClothingNeckRadiantAntiqueJeweledCloak
+  icon: { sprite: _radiant/Clothing/Neck/AntiqueCloaks/jeweled_cloak.rsi, state: icon }
+  cost:
+    Cristalhom: 3
+  categories:
+  - UplinkHomUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - HomUplink
+
+- type: listing
+  id: UplinkHomAntiquePonchoCloak
+  name: ent-ClothingNeckRadiantAntiquePonchoCloak
+  description: uplink-hom-antique-cloak-desc
+  productEntity: ClothingNeckRadiantAntiquePonchoCloak
+  icon: { sprite: _radiant/Clothing/Neck/AntiqueCloaks/antique_poncho.rsi, state: icon }
+  cost:
+    Cristalhom: 3
+  categories:
+  - UplinkHomUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - HomUplink

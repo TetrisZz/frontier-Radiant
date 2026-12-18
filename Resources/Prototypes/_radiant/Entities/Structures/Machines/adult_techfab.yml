@@ -1,0 +1,31 @@
+- type: entity
+  parent: BaseLatheLube
+  id: RadiantAdultTechFab
+  name: adult techfab
+  description: A specialized fabricator for adult apparel, accessories and equipment.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Machines/adult_techfab.rsi
+    snapCardinals: true
+    layers:
+    - state: icon
+      map: ["enum.LatheVisualLayers.IsRunning"]
+    - state: sign
+    - sprite: Structures/Machines/techfab.rsi
+      state: unlit
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+    - sprite: Structures/Machines/techfab.rsi
+      state: inserting
+      map: ["enum.MaterialStorageVisualLayers.Inserting"]
+    - sprite: Structures/Machines/techfab.rsi
+      state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: Machine
+    board: RadiantAdultTechFabCircuitboard
+  - type: Lathe
+    idleState: icon
+    runningState: icon
+    staticPacks:
+    - RadiantAdultTechFab
+  - type: OreSiloClient

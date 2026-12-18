@@ -17,6 +17,10 @@
   - type: Sprite
     sprite: _radiant/Clothing/shibari.rsi
     state: icon
+  - type: Tag
+    tags:
+    - Handcuffs
+    - RestraintStandRope
 
 - type: entity
   name: наручники

@@ -1,0 +1,13 @@
+ent-RadiantShibariStand = стойка для шибари
+    .desc = Рама для фиксации стоя. Сначала установите верёвки шибари. Нажмите на стойку или значок фиксации, чтобы начать освобождаться.
+ent-RadiantXFrame = Х-образная стойка
+    .desc = Рама со встроенными фиксаторами. Нажмите на раму или значок фиксации, чтобы начать освобождаться.
+ent-RadiantShibariStandFlatpack = упакованная стойка для шибари
+    .desc = Набор для сборки стойки для шибари.
+ent-RadiantXFrameFlatpack = упакованная Х-образная стойка
+    .desc = Набор для сборки Х-образной стойки.
+restraint-stand-roleplay-disabled = У одного из участников в профиле персонажа отключено ERP.
+restraint-stand-needs-rope = Сначала установите на стойку верёвки шибари.
+restraint-stand-rope-slot = Верёвки шибари
+restraint-stand-insert-rope = Установить верёвки
+restraint-stand-eject-rope = Снять верёвки

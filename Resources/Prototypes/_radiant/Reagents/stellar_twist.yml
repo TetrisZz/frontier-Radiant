@@ -1,0 +1,13 @@
+- type: reagent
+  parent: BaseAlcohol
+  id: RadiantStellarTwist
+  name: radiant-stellar-twist-name
+  desc: radiant-stellar-twist-desc
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: fizzy
+  color: "#5953A0"
+  recognizable: true
+  fizziness: 0.8
+  metamorphicSprite:
+    sprite: _radiant/Objects/Consumable/Food/tropical_desserts.rsi
+    state: starsoda

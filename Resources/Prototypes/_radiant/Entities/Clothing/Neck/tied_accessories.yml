@@ -1,0 +1,313 @@
+- type: entity
+  abstract: true
+  parent: [ClothingNeckBase, BaseToggleClothing]
+  id: ClothingNeckRadiantTiedAccessory
+  components:
+  - type: ItemToggle
+    activated: true
+    onActivate: false
+    onAltUse: true
+  - type: ToggleClothingPrefix
+    prefixOn: tied
+  - type: Clothing
+    equippedPrefix: tied
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ToggleableVisuals.Enabled:
+        enum.ToggleableVisuals.Layer:
+          True: {state: icon}
+          False: {state: icon-untied}
+  - type: StaticPrice
+    price: 300
+    vendPrice: 300
+
+- type: entity
+  abstract: true
+  parent: ClothingNeckRadiantTiedAccessory
+  id: ClothingNeckRadiantBowTieBase
+  description: A detachable collar with a bow tie.
+  components:
+  - type: Tag
+    tags: [ClothMade, Recyclable, WhitelistChameleon, RadiantBowTie]
+  - type: ItemToggle
+    verbToggleOn: radiant-bow-tie-tie
+    verbToggleOff: radiant-bow-tie-untie
+  - type: ToggleClothing
+    action: ActionRadiantToggleBowTie
+
+- type: entity
+  abstract: true
+  parent: ClothingNeckRadiantTiedAccessory
+  id: ClothingNeckRadiantTieBase
+  description: A detachable collar with a necktie.
+  components:
+  - type: Tag
+    tags: [ClothMade, Recyclable, WhitelistChameleon, RadiantNecktie]
+  - type: ItemToggle
+    verbToggleOn: radiant-necktie-tie
+    verbToggleOff: radiant-necktie-untie
+  - type: ToggleClothing
+    action: ActionRadiantToggleNecktie
+
+- type: entity
+  parent: ClothingNeckRadiantBowTieBase
+  id: ClothingNeckRadiantBowTieClassic
+  name: classic bow tie collar
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Neck/bowtie_classic.rsi
+    layers:
+    - state: icon
+      map: ["enum.ToggleableVisuals.Layer"]
+  - type: Clothing
+    sprite: _radiant/Clothing/Neck/bowtie_classic.rsi
+
+- type: entity
+  parent: ClothingNeckRadiantBowTieBase
+  id: ClothingNeckRadiantBowTieCrimson
+  name: crimson bow tie collar
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Neck/bowtie_crimson.rsi
+    layers:
+    - state: icon
+      map: ["enum.ToggleableVisuals.Layer"]
+  - type: Clothing
+    sprite: _radiant/Clothing/Neck/bowtie_crimson.rsi
+
+- type: entity
+  parent: ClothingNeckRadiantBowTieBase
+  id: ClothingNeckRadiantBowTieGold
+  name: gold bow tie collar
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Neck/bowtie_gold.rsi
+    layers:
+    - state: icon
+      map: ["enum.ToggleableVisuals.Layer"]
+  - type: Clothing
+    sprite: _radiant/Clothing/Neck/bowtie_gold.rsi
+
+- type: entity
+  parent: ClothingNeckRadiantBowTieBase
+  id: ClothingNeckRadiantBowTieBlue
+  name: blue bow tie collar
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Neck/bowtie_blue.rsi
+    layers:
+    - state: icon
+      map: ["enum.ToggleableVisuals.Layer"]
+  - type: Clothing
+    sprite: _radiant/Clothing/Neck/bowtie_blue.rsi
+
+- type: entity
+  parent: ClothingNeckRadiantBowTieBase
+  id: ClothingNeckRadiantBowTieAmber
+  name: amber bow tie collar
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Neck/bowtie_amber.rsi
+    layers:
+    - state: icon
+      map: ["enum.ToggleableVisuals.Layer"]
+  - type: Clothing
+    sprite: _radiant/Clothing/Neck/bowtie_amber.rsi
+
+- type: entity
+  parent: ClothingNeckRadiantBowTieBase
+  id: ClothingNeckRadiantBowTieOchre
+  name: ochre bow tie collar
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Neck/bowtie_ochre.rsi
+    layers:
+    - state: icon
+      map: ["enum.ToggleableVisuals.Layer"]
+  - type: Clothing
+    sprite: _radiant/Clothing/Neck/bowtie_ochre.rsi
+
+- type: entity
+  parent: ClothingNeckRadiantBowTieBase
+  id: ClothingNeckRadiantBowTieBurgundy
+  name: burgundy bow tie collar
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Neck/bowtie_burgundy.rsi
+    layers:
+    - state: icon
+      map: ["enum.ToggleableVisuals.Layer"]
+  - type: Clothing
+    sprite: _radiant/Clothing/Neck/bowtie_burgundy.rsi
+
+- type: entity
+  parent: ClothingNeckRadiantBowTieBase
+  id: ClothingNeckRadiantBowTieMint
+  name: mint bow tie collar
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Neck/bowtie_mint.rsi
+    layers:
+    - state: icon
+      map: ["enum.ToggleableVisuals.Layer"]
+  - type: Clothing
+    sprite: _radiant/Clothing/Neck/bowtie_mint.rsi
+
+- type: entity
+  parent: ClothingNeckRadiantBowTieBase
+  id: ClothingNeckRadiantBowTieMonochrome
+  name: monochrome bow tie collar
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Neck/bowtie_monochrome.rsi
+    layers:
+    - state: icon
+      map: ["enum.ToggleableVisuals.Layer"]
+  - type: Clothing
+    sprite: _radiant/Clothing/Neck/bowtie_monochrome.rsi
+
+- type: entity
+  parent: ClothingNeckRadiantBowTieBase
+  id: ClothingNeckRadiantBowTieNavy
+  name: navy bow tie collar
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Neck/bowtie_navy.rsi
+    layers:
+    - state: icon
+      map: ["enum.ToggleableVisuals.Layer"]
+  - type: Clothing
+    sprite: _radiant/Clothing/Neck/bowtie_navy.rsi
+
+- type: entity
+  parent: ClothingNeckRadiantBowTieBase
+  id: ClothingNeckRadiantBowTieSlate
+  name: slate bow tie collar
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Neck/bowtie_slate.rsi
+    layers:
+    - state: icon
+      map: ["enum.ToggleableVisuals.Layer"]
+  - type: Clothing
+    sprite: _radiant/Clothing/Neck/bowtie_slate.rsi
+
+- type: entity
+  parent: ClothingNeckRadiantBowTieBase
+  id: ClothingNeckRadiantBowTieBlackRed
+  name: black-and-red bow tie collar
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Neck/bowtie_blackred.rsi
+    layers:
+    - state: icon
+      map: ["enum.ToggleableVisuals.Layer"]
+  - type: Clothing
+    sprite: _radiant/Clothing/Neck/bowtie_blackred.rsi
+
+- type: entity
+  parent: ClothingNeckRadiantBowTieBase
+  id: ClothingNeckRadiantBowTieViolet
+  name: violet bow tie collar
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Neck/bowtie_violet.rsi
+    layers:
+    - state: icon
+      map: ["enum.ToggleableVisuals.Layer"]
+  - type: Clothing
+    sprite: _radiant/Clothing/Neck/bowtie_violet.rsi
+
+- type: entity
+  parent: ClothingNeckRadiantBowTieBase
+  id: ClothingNeckRadiantBowTieDarkRed
+  name: dark burgundy bow tie collar
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Neck/bowtie_darkred.rsi
+    layers:
+    - state: icon
+      map: ["enum.ToggleableVisuals.Layer"]
+  - type: Clothing
+    sprite: _radiant/Clothing/Neck/bowtie_darkred.rsi
+
+- type: entity
+  parent: ClothingNeckRadiantTieBase
+  id: ClothingNeckRadiantTieCharcoal
+  name: charcoal necktie collar
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Neck/bowtie_charcoal.rsi
+    layers:
+    - state: icon
+      map: ["enum.ToggleableVisuals.Layer"]
+  - type: Clothing
+    sprite: _radiant/Clothing/Neck/bowtie_charcoal.rsi
+
+- type: entity
+  parent: ClothingNeckRadiantTieBase
+  id: ClothingNeckRadiantTieRed
+  name: red necktie collar
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Neck/bowtie_red.rsi
+    layers:
+    - state: icon
+      map: ["enum.ToggleableVisuals.Layer"]
+  - type: Clothing
+    sprite: _radiant/Clothing/Neck/bowtie_red.rsi
+
+- type: entity
+  parent: ClothingNeckRadiantTieBase
+  id: ClothingNeckRadiantTieRoyalBlue
+  name: blue necktie collar
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Neck/bowtie_royalblue.rsi
+    layers:
+    - state: icon
+      map: ["enum.ToggleableVisuals.Layer"]
+  - type: Clothing
+    sprite: _radiant/Clothing/Neck/bowtie_royalblue.rsi
+
+- type: entity
+  parent: ClothingNeckRadiantTieBase
+  id: ClothingNeckRadiantTieBlack
+  name: black necktie collar
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Neck/bowtie_black.rsi
+    layers:
+    - state: icon
+      map: ["enum.ToggleableVisuals.Layer"]
+  - type: Clothing
+    sprite: _radiant/Clothing/Neck/bowtie_black.rsi
+
+- type: entity
+  parent: BaseAction
+  id: ActionRadiantToggleBowTie
+  name: Tie or untie bow tie
+  description: Adjust the bow tie on your collar.
+  components:
+  - type: Action
+    itemIconStyle: BigItem
+  - type: InstantAction
+    event: !type:ToggleActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionRadiantToggleNecktie
+  name: Tie or untie necktie
+  description: Adjust the necktie on your collar.
+  components:
+  - type: Action
+    itemIconStyle: BigItem
+  - type: InstantAction
+    event: !type:ToggleActionEvent
+
+- type: Tag
+  id: RadiantBowTie
+
+- type: Tag
+  id: RadiantNecktie

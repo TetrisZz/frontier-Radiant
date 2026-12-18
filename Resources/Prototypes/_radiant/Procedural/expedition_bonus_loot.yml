@@ -1,0 +1,30 @@
+- type: entityTable
+  id: RadiantExpeditionBonusLoot
+  table: !type:AllSelector
+    children:
+    - !type:NestedSelector
+      tableId: RadiantAdultTechFabExpeditionLoot
+    - !type:NestedSelector
+      tableId: RadiantVendingExpeditionLoot
+
+- type: entityTable
+  id: RadiantAdultTechFabExpeditionLoot
+  table: !type:GroupSelector
+    prob: 0.05
+    children:
+    - !type:EntSelector
+      id: RadiantAdultTechFabCircuitboard
+    - !type:EntSelector
+      id: RadiantAdultTechFab
+
+- type: entityTable
+  id: RadiantVendingExpeditionLoot
+  table: !type:GroupSelector
+    prob: 0.05
+    children:
+    - !type:EntSelector
+      id: VendingMachineHomka
+    - !type:EntSelector
+      id: VendingMachineRadiant
+    - !type:EntSelector
+      id: SexVendingMachineRadiant

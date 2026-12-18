@@ -1,5 +1,5 @@
+using System;
 using System.Numerics;
-using System.Linq;
 using Content.Shared._radiant.Medical.IV;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
@@ -32,18 +32,19 @@ public sealed class IVDripSystem : SharedIVDripSystem
     {
         if (!TryComp<SpriteComponent>(ent, out var sprite))
             return;
-        var suffix = ent.Comp.Telescopic ? "_tele" : "";
-        var state = ent.Comp.Telescopic ? "iv_drip_tele" : "iv_drip";
-        if (ent.Comp.HasBag)
-            state = (ent.Comp.Injecting
-                ? ent.Comp.Flowing ? "injecting" : "injectidle"
-                : ent.Comp.Flowing ? "donating" : "donateidle") + suffix;
-        sprite.LayerSetState(IVDripVisuals.Stand, state);
-        sprite.LayerSetVisible(IVDripVisuals.Liquid, ent.Comp.HasBag);
-        if (!ent.Comp.HasBag)
+        var showFlow = ent.Comp.HasBag && ent.Comp.Flowing;
+        sprite.LayerSetVisible(IVDripVisuals.Flow, showFlow);
+        if (showFlow)
+            sprite.LayerSetState(IVDripVisuals.Flow, ent.Comp.Injecting ? "inject_flow" : "draw_flow");
+
+        sprite.LayerSetVisible(IVDripVisuals.Bag, ent.Comp.HasBag);
+        var hasLiquid = ent.Comp.HasBag && ent.Comp.FillPercentage > 0;
+        sprite.LayerSetVisible(IVDripVisuals.Liquid, hasLiquid);
+        if (!hasLiquid)
             return;
-        var level = new[] { 0, 10, 25, 50, 75, 80, 100 }.Last(value => value <= ent.Comp.FillPercentage);
-        sprite.LayerSetState(IVDripVisuals.Liquid, "reagent" + level);
+
+        var level = (Math.Clamp(ent.Comp.FillPercentage, 1, 100) + 19) / 20;
+        sprite.LayerSetState(IVDripVisuals.Liquid, $"liquid-{level}");
         sprite.LayerSetColor(IVDripVisuals.Liquid, ent.Comp.FillColor);
     }
 }
@@ -64,7 +65,7 @@ public sealed class IVDripOverlay(IEntityManager entities) : Overlay
             var to = transforms.GetMapCoordinates(patient);
             if (from.MapId != args.MapId || to.MapId != args.MapId || !from.InRange(to, iv.Range))
                 continue;
-            args.WorldHandle.DrawLine(from.Position + new Vector2(0.12f, 0.35f),
+            args.WorldHandle.DrawLine(from.Position + new Vector2(0.23f, 0.26f),
                 to.Position + new Vector2(0.1f, 0.1f), Color.FromHex("#B7DDE0"));
         }
     }

@@ -1,0 +1,111 @@
+- type: listing
+  id: UplinkHomRadiantSpringGown
+  name: ent-ClothingUniformRadiantSpringGown
+  description: uplink-hom-solaris-gown-desc
+  productEntity: ClothingUniformRadiantSpringGown
+  icon: { sprite: _radiant/Clothing/SolarisWardrobe/springgown.rsi, state: icon }
+  cost:
+    Cristalhom: 3
+  categories:
+  - UplinkHomUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - HomUplink
+
+- type: listing
+  id: UplinkHomRadiantSummerGown
+  name: ent-ClothingUniformRadiantSummerGown
+  description: uplink-hom-solaris-gown-desc
+  productEntity: ClothingUniformRadiantSummerGown
+  icon: { sprite: _radiant/Clothing/SolarisWardrobe/summergown.rsi, state: icon }
+  cost:
+    Cristalhom: 3
+  categories:
+  - UplinkHomUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - HomUplink
+
+- type: listing
+  id: UplinkHomRadiantAutumnGown
+  name: ent-ClothingUniformRadiantAutumnGown
+  description: uplink-hom-solaris-gown-desc
+  productEntity: ClothingUniformRadiantAutumnGown
+  icon: { sprite: _radiant/Clothing/SolarisWardrobe/fallgown.rsi, state: icon }
+  cost:
+    Cristalhom: 3
+  categories:
+  - UplinkHomUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - HomUplink
+
+- type: listing
+  id: UplinkHomRadiantWinterGown
+  name: ent-ClothingUniformRadiantWinterGown
+  description: uplink-hom-solaris-gown-desc
+  productEntity: ClothingUniformRadiantWinterGown
+  icon: { sprite: _radiant/Clothing/SolarisWardrobe/wintergown.rsi, state: icon }
+  cost:
+    Cristalhom: 3
+  categories:
+  - UplinkHomUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - HomUplink
+
+- type: listing
+  id: UplinkHomRadiantCourtGown
+  name: ent-ClothingUniformRadiantCourtGown
+  description: uplink-hom-solaris-gown-desc
+  productEntity: ClothingUniformRadiantCourtGown
+  icon: { sprite: _radiant/Clothing/SolarisWardrobe/royaldress.rsi, state: icon }
+  cost:
+    Cristalhom: 3
+  categories:
+  - UplinkHomUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - HomUplink
+
+- type: listing
+  id: UplinkHomRadiantCeremonialGown
+  name: ent-ClothingUniformRadiantCeremonialGown
+  description: uplink-hom-solaris-gown-desc
+  productEntity: ClothingUniformRadiantCeremonialGown
+  icon: { sprite: _radiant/Clothing/SolarisWardrobe/princess.rsi, state: icon }
+  cost:
+    Cristalhom: 3
+  categories:
+  - UplinkHomUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - HomUplink
+
+- type: listing
+  id: UplinkHomRadiantWinterCourtGown
+  name: ent-ClothingUniformRadiantWinterCourtGown
+  description: uplink-hom-solaris-gown-desc
+  productEntity: ClothingUniformRadiantWinterCourtGown
+  icon: { sprite: _radiant/Clothing/SolarisWardrobe/winterdress.rsi, state: icon }
+  cost:
+    Cristalhom: 3
+  categories:
+  - UplinkHomUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - HomUplink

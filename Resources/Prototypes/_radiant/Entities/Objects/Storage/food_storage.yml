@@ -1,0 +1,177 @@
+- type: entity
+  abstract: true
+  parent: BaseStorageItem
+  id: FoodLunchboxRadiantBase
+  description: A portable box for packed meals.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Storage/lunchboxes.rsi
+  - type: Item
+    size: Normal
+    shape:
+    - 0,0,1,0
+  - type: Storage
+    maxItemSize: Normal
+    grid:
+    - 0,0,3,1
+    whitelist:
+      components:
+      - PackableFood
+  - type: PhysicalComposition
+    materialComposition:
+      Plastic: 100
+
+- type: entity
+  abstract: true
+  parent: [BaseStorageItem, BaseBagOpenClose]
+  id: FoodPaperBagRadiantBase
+  description: A paper bag for takeaway food.
+  components:
+  - type: Item
+    size: Small
+  - type: Storage
+    maxItemSize: Normal
+    grid:
+    - 0,0,2,1
+    whitelist:
+      components:
+      - PackableFood
+  - type: PhysicalComposition
+    materialComposition:
+      Cardboard: 100
+
+- type: entity
+  parent: FoodLunchboxRadiantBase
+  id: FoodLunchboxRadiantWhite
+  name: white lunchbox
+  components:
+  - type: Sprite
+    state: blank
+
+- type: entity
+  parent: FoodLunchboxRadiantBase
+  id: FoodLunchboxRadiantDark
+  name: dark lunchbox
+  components:
+  - type: Sprite
+    state: dark
+
+- type: entity
+  parent: FoodLunchboxRadiantBase
+  id: FoodLunchboxRadiantSpace
+  name: space lunchbox
+  components:
+  - type: Sprite
+    state: space
+
+- type: entity
+  parent: FoodLunchboxRadiantBase
+  id: FoodLunchboxRadiantHearts
+  name: pink hearts lunchbox
+  components:
+  - type: Sprite
+    state: hearts
+
+- type: entity
+  parent: FoodLunchboxRadiantBase
+  id: FoodLunchboxRadiantMonster
+  name: white heart lunchbox
+  components:
+  - type: Sprite
+    state: heart_monster
+
+- type: entity
+  parent: FoodLunchboxRadiantBase
+  id: FoodLunchboxRadiantAlly
+  name: rainbow heart lunchbox
+  components:
+  - type: Sprite
+    state: ally
+
+- type: entity
+  parent: FoodLunchboxRadiantBase
+  id: FoodLunchboxRadiantShip
+  name: starship lunchbox
+  components:
+  - type: Sprite
+    state: ship
+
+- type: entity
+  parent: FoodLunchboxRadiantBase
+  id: FoodLunchboxRadiantLava
+  name: lava landscape lunchbox
+  components:
+  - type: Sprite
+    state: lavaland
+
+- type: entity
+  parent: FoodLunchboxRadiantBase
+  id: FoodLunchboxRadiantRain
+  name: rainy landscape lunchbox
+  components:
+  - type: Sprite
+    state: rainy
+
+- type: entity
+  parent: FoodLunchboxRadiantBase
+  id: FoodLunchboxRadiantHeart
+  name: red heart lunchbox
+  components:
+  - type: Sprite
+    state: heart
+
+- type: entity
+  parent: FoodPaperBagRadiantBase
+  id: FoodPaperBagRadiantGrey
+  name: grey takeaway bag
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Storage/food_bags.rsi
+    layers:
+    - state: grey_closed
+      map: [closeLayer]
+    - state: grey
+      map: [openLayer]
+      visible: false
+
+- type: entity
+  parent: FoodPaperBagRadiantBase
+  id: FoodPaperBagRadiantBlack
+  name: black takeaway bag
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Storage/food_bags.rsi
+    layers:
+    - state: black_closed
+      map: [closeLayer]
+    - state: black
+      map: [openLayer]
+      visible: false
+
+- type: entity
+  parent: FoodPaperBagRadiantBase
+  id: FoodPaperBagRadiantFox
+  name: fox takeaway bag
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Storage/food_bags.rsi
+    layers:
+    - state: fox_closed
+      map: [closeLayer]
+    - state: fox
+      map: [openLayer]
+      visible: false
+
+- type: entity
+  parent: FoodPaperBagRadiantBase
+  id: FoodPaperBagRadiantBunny
+  name: bunny takeaway bag
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Storage/food_bags.rsi
+    layers:
+    - state: bunny_closed
+      map: [closeLayer]
+    - state: bunny
+      map: [openLayer]
+      visible: false

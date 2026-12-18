@@ -1,6 +1,7 @@
 # Loot table for expedition
 - type: salvageLoot
   id: NFSalvageLootModerate
+  bonusLoot: RadiantExpeditionBonusLoot
   loots:
     - !type:RandomSpawnsLoot
       entries:
@@ -17,6 +18,7 @@
 
 - type: salvageLoot
   id: NFSalvageLootHazardous
+  bonusLoot: RadiantExpeditionBonusLoot
   loots:
     - !type:RandomSpawnsLoot
       entries:
@@ -33,6 +35,7 @@
 
 - type: salvageLoot
   id: NFSalvageLootExtreme
+  bonusLoot: RadiantExpeditionBonusLoot
   loots:
     - !type:RandomSpawnsLoot
       entries:

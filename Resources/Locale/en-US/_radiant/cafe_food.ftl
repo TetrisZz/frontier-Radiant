@@ -1,0 +1,10 @@
+radiant-stellar-twist-name = stellar twist
+radiant-stellar-twist-desc = A fizzy pineapple cocktail.
+radiant-cafe-recipe-starcake = star cake
+radiant-cafe-recipe-starcupcake = star cupcake
+radiant-cafe-recipe-starcompote = pineapple compote
+radiant-cafe-recipe-starpie = star fruit pie
+radiant-cafe-recipe-starmacaron = star macaron
+radiant-cafe-recipe-martianparmesan = Martian chicken parmesan sandwich
+radiant-cafe-recipe-tiramisu = tiramisu
+radiant-cafe-recipe-redbaymeatballs = spiced chicken meatball skewers

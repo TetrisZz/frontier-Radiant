@@ -1,0 +1,37 @@
+- type: loadout
+  id: ContractorClothingUniformRadiantGownBlack
+  price: 200
+  equipment:
+    jumpsuit: ClothingUniformRadiantGownBlack
+  groupBy: dresses
+
+- type: loadout
+  id: ContractorClothingUniformRadiantGownWhite
+  price: 200
+  equipment:
+    jumpsuit: ClothingUniformRadiantGownWhite
+  groupBy: dresses
+
+- type: loadout
+  id: ContractorClothingOuterRadiantShawlWhite
+  price: 150
+  equipment:
+    outerClothing: ClothingOuterRadiantShawlWhite
+
+- type: loadout
+  id: ContractorClothingOuterRadiantShawlBlack
+  price: 150
+  equipment:
+    outerClothing: ClothingOuterRadiantShawlBlack
+
+- type: loadout
+  id: ContractorClothingOuterRadiantBomberGrey
+  price: 150
+  equipment:
+    outerClothing: ClothingOuterRadiantBomberGrey
+
+- type: loadout
+  id: ContractorClothingOuterRadiantWinterCoat
+  price: 150
+  equipment:
+    outerClothing: ClothingOuterRadiantWinterCoat

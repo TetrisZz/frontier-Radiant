@@ -294,6 +294,9 @@ public sealed class ClientClothingSystem : ClothingSystem
             }
         }
 
+        if (HasComp<DisableDisplacementsComponent>(equipment))
+            displacementData = null;
+
         // add the new layers
         foreach (var (key, layerData) in ev.Layers)
         {

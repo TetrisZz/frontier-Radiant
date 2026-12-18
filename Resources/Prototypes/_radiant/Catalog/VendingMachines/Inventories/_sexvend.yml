@@ -12,6 +12,7 @@
     ClothingUniformJumpskirtJanimaidmini: 4294967295
     ClothingUniformSpecialBunny: 4294967295
     ClothingUniformSpecialMaidRadiant: 4294967295
+    BoxRadiantMaidSet: 4294967295
     ClothingOuterMaidDress: 4294967295
     ClothingHeadHatDemonic: 4294967295
     ClothingNeckChokerBlack: 4294967295
@@ -23,13 +24,11 @@
     SexRemoteSignaller: 10
     ClothingOuterShibari: 5
     PoleFlatpack: 10
+    RadiantShibariStandFlatpack: 10
+    RadiantXFrameFlatpack: 10
     LeashItem: 10
     ClothingButtPlugBaseVibratorBlack: 4294967295
     ClothingButtPlugBaseVibratorRed: 4294967295
-    ClothingButtPlugBaseSpanker: 4294967295
-    ClothingButtPlugBaseSpankerRed: 4294967295
-    ClothingButtPlugBaseFoxyTailRed: 4294967295
-    ClothingButtPlugBaseFoxyTail: 4294967295
     ClothingButtPlugBaseDildoRed: 3
     ClothingButtPlugBaseDildoPink: 3
     ClothingButtPlugBaseDildo: 3
@@ -80,6 +79,7 @@
     ClothingUniformRadiantSoftBodysuit: 4294967295
   categories:
     sexshop-category-outfits:
+    - BoxRadiantMaidSet
     - ClothingOuterMaidDress
     - ClothingUniformJumpskirtJanimaidmini
     - ClothingUniformRadiantOpenLatexBodysuit
@@ -120,10 +120,6 @@
     - ClothingButtPlugBaseDildo
     - ClothingButtPlugBaseDildoPink
     - ClothingButtPlugBaseDildoRed
-    - ClothingButtPlugBaseFoxyTail
-    - ClothingButtPlugBaseFoxyTailRed
-    - ClothingButtPlugBaseSpanker
-    - ClothingButtPlugBaseSpankerRed
     - ClothingButtPlugBaseVibratorBlack
     - ClothingButtPlugBaseVibratorRed
     - ClothingButtPlugErpToyFoxyTail
@@ -161,4 +157,6 @@
     - TentacleDildo
     sexshop-category-equipment:
     - PoleFlatpack
+    - RadiantShibariStandFlatpack
+    - RadiantXFrameFlatpack
     - SexRemoteSignaller

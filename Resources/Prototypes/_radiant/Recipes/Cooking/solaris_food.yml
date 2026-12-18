@@ -1,0 +1,79 @@
+- type: microwaveMealRecipe
+  id: RecipeRadiantKhachapuri
+  name: recipe-solaris-khachapuri
+  result: FoodBakedRadiantKhachapuri
+  time: 15
+  group: Savory
+  solids:
+    FoodDoughFlat: 1
+    FoodCheeseSlice: 2
+    FoodButterSlice: 1
+  reagents:
+    Egg: 6
+  recipeType: Oven
+
+- type: microwaveMealRecipe
+  id: RecipeRadiantKhinkali
+  name: recipe-solaris-khinkali
+  result: FoodMealRadiantKhinkali
+  time: 10
+  group: Savory
+  solids:
+    FoodDoughSlice: 2
+    FoodMeatCutlet: 1
+    FoodOnionSlice: 1
+  reagents:
+    Water: 5
+    Blackpepper: 1
+  recipeType: Microwave
+
+- type: microwaveMealRecipe
+  id: RecipeRadiantChocolateBunny
+  name: recipe-solaris-chocolatebunny
+  result: FoodBakedRadiantChocolateBunny
+  time: 5
+  group: Dessert
+  solids:
+    FoodSnackChocolateBar: 2
+  reagents:
+    Milk: 5
+  recipeType: Assembler
+
+- type: microwaveMealRecipe
+  id: RecipeRadiantScotchEgg
+  name: recipe-solaris-scotchegg
+  result: FoodMealRadiantScotchEgg
+  time: 10
+  group: Savory
+  solids:
+    FoodEggBoiled: 1
+    FoodMeatCutlet: 1
+    FoodBreadPlainSlice: 1
+  reagents:
+    Blackpepper: 1
+  recipeType: Oven
+
+- type: microwaveMealRecipe
+  id: RecipeRadiantCandiedApple
+  name: recipe-solaris-candiedapple
+  result: FoodBakedRadiantCandiedApple
+  time: 5
+  group: Dessert
+  solids:
+    FoodApple: 1
+    FoodKebabSkewer: 1
+  reagents:
+    Sugar: 5
+  recipeType: Oven
+
+- type: microwaveMealRecipe
+  id: RecipeRadiantEnergyCake
+  name: recipe-solaris-energycake
+  result: FoodCakeRadiantEnergy
+  time: 5
+  group: Cake
+  solids:
+    FoodCakePlain: 1
+  reagents:
+    EnergyDrink: 20
+  recipeType: Assembler

@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Text.RegularExpressions;
 using Content.Shared.Chat.Prototypes;
+using Content.Shared.ActionBlocker;
 using Content.Shared.Cuffs.Components;
 using Content.Shared._radiant;
 using Content.Shared.DetailExaminable;
@@ -10,6 +11,7 @@ using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory;
+using Content.Shared.Item.ItemToggle;
 using Content.Shared.Item.ItemToggle.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
@@ -38,6 +40,9 @@ namespace Content.Server.Interaction.Panel
         [Dependency] private SharedInteractionSystem _interaction = default!;
         [Dependency] private SharedHandsSystem _hands = default!;
         [Dependency] private ArousalSystem _arousal = default!;
+        [Dependency] private ActionBlockerSystem _actionBlocker = default!;
+        [Dependency] private ItemToggleSystem _itemToggle = default!;
+        [Dependency] private Content.Shared.Interaction.Panel.InteractionClothingSystem _clothing = default!;
 
         private readonly Dictionary<NetEntity, DateTime> _lastInteractionTimes = new();
 
@@ -47,8 +52,11 @@ namespace Content.Server.Interaction.Panel
             SubscribeNetworkEvent<InteractionPressedEvent>(OnInteractionPressed);
         }
 
-        private void OnInteractionPressed(InteractionPressedEvent ev)
+        private void OnInteractionPressed(InteractionPressedEvent ev, EntitySessionEventArgs args)
         {
+            if (args.SenderSession.AttachedEntity is not { } user || GetNetEntity(user) != ev.User)
+                return;
+
             HandleInteraction(ev.User, ev.Target, ev.InteractionId, ev.Prototype, ev.HideFromOthers, ev.ArousalHint);
         }
 
@@ -149,8 +157,7 @@ namespace Content.Server.Interaction.Panel
                 }
             }
 
-            if (_entManager.System<Content.Shared.Interaction.Panel.InteractionClothingSystem>()
-                .IsBlocked(userEntity, targetEntity, interactionPrototype, out var targetClothingBlocked))
+            if (_clothing.IsBlocked(userEntity, targetEntity, interactionPrototype, out var targetClothingBlocked))
             {
                 if (_entManager.TryGetComponent<ActorComponent>(userEntity, out var actor))
                 {
@@ -195,6 +202,14 @@ namespace Content.Server.Interaction.Panel
                     _popupSystem.PopupEntity(message, userEntity, userEntity, PopupType.Small);
                     return;
                 }
+            }
+
+            if (!useImportedPlaceholderPath && interactionPrototype.TargetNeckwearToUntie is { } tag)
+            {
+                if (!_actionBlocker.CanInteract(userEntity, targetEntity)
+                    || _clothing.GetTiedNeckwear(targetEntity, tag) is not { } accessory
+                    || !_itemToggle.TryDeactivate(accessory, userEntity, predicted: false))
+                    return;
             }
 
             _lastInteractionTimes[delayKey] = DateTime.UtcNow;

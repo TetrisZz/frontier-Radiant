@@ -1,0 +1,13 @@
+- type: entity
+  parent: DrinkGlass
+  id: DrinkRadiantStellarTwist
+  name: stellar twist
+  description: A fizzy pineapple cocktail with rum and cognac.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: RadiantStellarTwist
+          Quantity: 30

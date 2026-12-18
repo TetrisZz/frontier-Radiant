@@ -1,0 +1,142 @@
+- type: entity
+  abstract: true
+  parent: ClothingNeckBase
+  id: ClothingNeckRadiantAntiqueCloakBase
+  components:
+  - type: AntiqueCloakColor
+    colors: []
+    channels: []
+  - type: UserInterface
+    interfaces:
+      enum.AntiqueCloakColorUiKey.Key:
+        type: AntiqueCloakColorBoundUserInterface
+
+- type: entity
+  abstract: true
+  parent: ClothingNeckRadiantAntiqueCloakBase
+  id: ClothingNeckRadiantAntiqueCloakTwoColors
+  components:
+  - type: Sprite
+    layers:
+    - state: tint-1
+      map: [antique-cloak-item-1]
+    - state: tint-2
+      map: [antique-cloak-item-2]
+  - type: Clothing
+    clothingVisuals:
+      neck:
+      - state: equipped-NECK-1
+        map: [antique-cloak-neck-1]
+      - state: equipped-NECK-2
+        map: [antique-cloak-neck-2]
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-1
+        map: [antique-cloak-left-1]
+      - state: inhand-left-2
+        map: [antique-cloak-left-2]
+      right:
+      - state: inhand-right-1
+        map: [antique-cloak-right-1]
+      - state: inhand-right-2
+        map: [antique-cloak-right-2]
+
+- type: entity
+  abstract: true
+  parent: ClothingNeckRadiantAntiqueCloakBase
+  id: ClothingNeckRadiantAntiqueCloakThreeColors
+  components:
+  - type: Sprite
+    layers:
+    - state: tint-1
+      map: [antique-cloak-item-1]
+    - state: tint-2
+      map: [antique-cloak-item-2]
+    - state: tint-3
+      map: [antique-cloak-item-3]
+  - type: Clothing
+    clothingVisuals:
+      neck:
+      - state: equipped-NECK-1
+        map: [antique-cloak-neck-1]
+      - state: equipped-NECK-2
+        map: [antique-cloak-neck-2]
+      - state: equipped-NECK-3
+        map: [antique-cloak-neck-3]
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-1
+        map: [antique-cloak-left-1]
+      - state: inhand-left-2
+        map: [antique-cloak-left-2]
+      - state: inhand-left-3
+        map: [antique-cloak-left-3]
+      right:
+      - state: inhand-right-1
+        map: [antique-cloak-right-1]
+      - state: inhand-right-2
+        map: [antique-cloak-right-2]
+      - state: inhand-right-3
+        map: [antique-cloak-right-3]
+
+- type: entity
+  parent: ClothingNeckRadiantAntiqueCloakThreeColors
+  id: ClothingNeckRadiantAntiqueShortCloak
+  name: short fur cloak
+  description: A short cloak with a thick fur collar and a decorative chain.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Neck/AntiqueCloaks/short_cloak.rsi
+  - type: AntiqueCloakColor
+    colors: ["#777777", "#FFFFCC", "#66FFFF"]
+    channels: [antique-cloak-channel-fur, antique-cloak-channel-fabric, antique-cloak-channel-chain]
+
+- type: entity
+  parent: ClothingNeckRadiantAntiqueCloakTwoColors
+  id: ClothingNeckRadiantAntiqueSigilCloak
+  name: sigil cloak
+  description: An antique cloak with a patterned border and a faded sigil.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Neck/AntiqueCloaks/sigil_cloak.rsi
+  - type: AntiqueCloakColor
+    colors: ["#4D4D4D", "#FFFF99"]
+    channels: [antique-cloak-channel-fabric, antique-cloak-channel-trim]
+
+- type: entity
+  parent: ClothingNeckRadiantAntiqueCloakTwoColors
+  id: ClothingNeckRadiantAntiqueTrimmedCloak
+  name: embroidered cloak
+  description: An antique cloak with an embroidered border.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Neck/AntiqueCloaks/trimmed_cloak.rsi
+  - type: AntiqueCloakColor
+    colors: ["#4D4D4D", "#FFFF99"]
+    channels: [antique-cloak-channel-fabric, antique-cloak-channel-trim]
+
+- type: entity
+  parent: ClothingNeckRadiantAntiqueCloakThreeColors
+  id: ClothingNeckRadiantAntiqueJeweledCloak
+  name: jeweled cloak
+  description: A long cloak with a fur collar and a jewel clasp.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Neck/AntiqueCloaks/jeweled_cloak.rsi
+  - type: AntiqueCloakColor
+    colors: ["#777777", "#FFFFCC", "#66FFFF"]
+    channels: [antique-cloak-channel-fabric, antique-cloak-channel-fur, antique-cloak-channel-gem]
+
+- type: entity
+  parent: ClothingNeckRadiantAntiqueCloakThreeColors
+  id: ClothingNeckRadiantAntiquePonchoCloak
+  name: antique poncho
+  description: An antique poncho with patterned details and a narrow border.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Neck/AntiqueCloaks/antique_poncho.rsi
+  - type: AntiqueCloakColor
+    colors: ["#787878", "#ABE2DC", "#F5D54A"]
+    channels: [antique-cloak-channel-fabric, antique-cloak-channel-details, antique-cloak-channel-trim]

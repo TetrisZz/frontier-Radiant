@@ -1,5 +1,6 @@
 using Robust.Shared.Audio;
 using Content.Shared.Humanoid;
+using Content.Shared.Tag;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Array;
 
@@ -127,6 +128,10 @@ namespace Content.Shared.Chat.Prototypes
         /// <summary>Partner slots; overrides legacy RequiredClothingSlots and OneRequiredClothingSlots.</summary>
         [DataField]
         public List<string>? TargetBlockedClothingSlots;
+
+        /// <summary>Untie an active accessory with this tag in the target's neck slot.</summary>
+        [DataField]
+        public ProtoId<TagPrototype>? TargetNeckwearToUntie;
 
         [DataField]
         public List<HumanoidBodyFeature>? UserRequiredBodyFeatures;

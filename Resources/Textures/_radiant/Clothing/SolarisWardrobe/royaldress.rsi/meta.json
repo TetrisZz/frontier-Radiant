@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Original sprites by Solaris / Azure Peak contributors. DMI states converted to RSI for Radiant Sector: https://github.com/NovaSector/Solaris/tree/main/icons/roguetown/clothing/shirts_royalty.dmi, onmob and sleeve variants; states royaldress and matching detail layers. Independent color masks and folded hand sprites adapted for Radiant Sector. License: https://creativecommons.org/licenses/by-sa/3.0/",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon"
+    },
+    {
+      "name": "inhand-left-1",
+      "directions": 4
+    },
+    {
+      "name": "inhand-right-1",
+      "directions": 4
+    },
+    {
+      "name": "tint-1"
+    },
+    {
+      "name": "equipped-INNERCLOTHING-1",
+      "directions": 4
+    },
+    {
+      "name": "equipped-INNERCLOTHING-female-1",
+      "directions": 4
+    },
+    {
+      "name": "inhand-left-2",
+      "directions": 4
+    },
+    {
+      "name": "inhand-right-2",
+      "directions": 4
+    },
+    {
+      "name": "tint-2"
+    },
+    {
+      "name": "equipped-INNERCLOTHING-2",
+      "directions": 4
+    },
+    {
+      "name": "equipped-INNERCLOTHING-female-2",
+      "directions": 4
+    }
+  ]
+}

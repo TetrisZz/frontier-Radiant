@@ -1,5 +1,6 @@
 using Content.Shared.Interaction.Events;
 using Content.Shared.Popups;
+using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.Prototypes;
@@ -34,7 +35,7 @@ public sealed partial class SharedProfessionalSkillsSystem : EntitySystem
     public int Level(EntityUid user, ProfessionalSkill skill)
     {
         // NPCs, admin-spawned test mobs and non-profile roles retain their existing behavior.
-        if (!TryComp<ProfessionalSkillsComponent>(user, out var skills))
+        if (HasComp<BorgChassisComponent>(user) || !TryComp<ProfessionalSkillsComponent>(user, out var skills))
             return ProfessionalSkillRules.Maximum(skill);
         var i = (int) skill;
         return i < skills.Levels.Length ? Math.Clamp(skills.Levels[i], 0, ProfessionalSkillRules.Maximum(skill)) : 0;
@@ -42,7 +43,7 @@ public sealed partial class SharedProfessionalSkillsSystem : EntitySystem
 
     public bool Check(EntityUid user, ProfessionalSkill skill, int required, bool popup = true, bool serverPopup = false)
     {
-        if (Level(user, skill) >= required)
+        if (HasComp<BorgChassisComponent>(user) || Level(user, skill) >= required)
             return true;
         if (popup && serverPopup && _net.IsServer)
             _popup.PopupEntity(Message(skill, required), user, user);
@@ -179,10 +180,13 @@ public sealed partial class SharedProfessionalSkillsSystem : EntitySystem
     private bool HasGunSkillPenalty(EntityUid user, Entity<GunComponent> gun, out int level)
     {
         level = Level(user, ProfessionalSkill.Shooting);
+        if (!HasComp<ProfessionalSkillsComponent>(user) || HasComp<BorgChassisComponent>(user))
+            return false;
+
         var (skill, required) = GunRequirement(gun);
         // Tools gated by another profession have no shooting prerequisite, but still use Gun.
         var shootingTier = skill == ProfessionalSkill.Shooting ? required : 0;
-        return HasComp<ProfessionalSkillsComponent>(user) && Level(user, skill) >= required && level == shootingTier;
+        return Level(user, skill) >= required && level == shootingTier;
     }
 
     public bool CanControlShipWeapons(EntityUid user, EntityUid console, bool popup = false, bool serverPopup = false)

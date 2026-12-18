@@ -1,0 +1,33 @@
+- type: entity
+  parent: BaseStructure
+  id: RadiantArchedFireplace
+  name: arched fireplace
+  description: An arched hearth with a crackling fire.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Decoration/stone_hearth.rsi
+    state: burning
+  - type: AmbientSound
+    volume: -6
+    range: 5
+    sound:
+      path: /Audio/Ambience/Objects/fireplace.ogg
+  - type: PointLight
+    radius: 3
+    energy: 3
+    color: "#FF6F00"
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [Destruction]
+  - type: AlwaysHot
+  - type: Construction
+    graph: RadiantArchedFireplace
+    node: hearth

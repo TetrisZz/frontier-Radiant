@@ -1,0 +1,77 @@
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadRadiantBunnyEarsBar
+  name: bunny ears
+  description: A decorative pair of rabbit ears on a headband.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Head/bunny_ears_bar.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Head/bunny_ears_bar.rsi
+  - type: StaticPrice
+    vendPrice: 350
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadRadiantBunnyEarsChef
+  name: bunny ears
+  description: A decorative pair of rabbit ears on a headband.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Head/bunny_ears_chef.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Head/bunny_ears_chef.rsi
+  - type: StaticPrice
+    vendPrice: 350
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadRadiantBunnyEarsChem
+  name: bunny ears
+  description: A decorative pair of rabbit ears on a headband.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Head/bunny_ears_chem.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Head/bunny_ears_chem.rsi
+  - type: StaticPrice
+    vendPrice: 350
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadRadiantBunnyEarsMime
+  name: bunny ears
+  description: A decorative pair of rabbit ears on a headband.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Head/bunny_ears_mime.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Head/bunny_ears_mime.rsi
+  - type: StaticPrice
+    vendPrice: 350
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadRadiantBunnyEarsMail
+  name: bunny ears
+  description: A decorative pair of rabbit ears on a headband.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Head/bunny_ears_mail.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Head/bunny_ears_mail.rsi
+  - type: StaticPrice
+    vendPrice: 350
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadRadiantBunnyEarsSec
+  name: bunny ears
+  description: A decorative pair of rabbit ears on a headband.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Head/bunny_ears_sec.rsi
+  - type: Clothing
+    sprite: _radiant/Clothing/Head/bunny_ears_sec.rsi
+  - type: StaticPrice
+    vendPrice: 350

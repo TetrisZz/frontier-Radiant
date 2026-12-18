@@ -8,12 +8,17 @@
     guides: [RadiantIVDrip, RadiantMechanics, Medical]
   - type: Sprite
     sprite: _radiant/Structures/Medical/iv_drip.rsi
-    state: iv_drip
+    state: breath_machine
     noRot: true
     layers:
-    - state: iv_drip
-      map: ["enum.IVDripVisuals.Stand"]
-    - state: reagent0
+    - state: breath_machine
+    - state: inject_flow
+      map: ["enum.IVDripVisuals.Flow"]
+      visible: false
+    - state: bag
+      map: ["enum.IVDripVisuals.Bag"]
+      visible: false
+    - state: liquid-1
       map: ["enum.IVDripVisuals.Liquid"]
       visible: false
   - type: IVDrip
@@ -46,23 +51,3 @@
         - MachineMask
         layer:
         - LowImpassable
-
-- type: entity
-  id: RadiantIVDripTelescopic
-  parent: RadiantIVDrip
-  name: telescopic IV drip stand
-  description: A compact stand for intravenous infusions.
-  components:
-  - type: IVDrip
-    telescopic: true
-  - type: Sprite
-    state: iv_drip_tele
-    layers:
-    - state: iv_drip_tele
-      map: ["enum.IVDripVisuals.Stand"]
-    - state: reagent0
-      map: ["enum.IVDripVisuals.Liquid"]
-      visible: false
-  - type: Construction
-    graph: RadiantIVDripTelescopic
-    node: stand

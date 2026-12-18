@@ -61,3 +61,84 @@
   sprites:
   - sprite: _radiant/Mobs/Customization/additional_hair.rsi
     state: tri_bun
+
+- type: marking
+  id: HumanHairShrinePriestessRS
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Arachnid, DemonSpecies, Diona, Dwarf, Felinid, Feroxi, Gingerbread, Goblin, Harpy, Human, Moth, Oni, Shadowkin, Sheleg, Skeleton, SlimePerson, Tajaran, Vulpkanin]
+  sprites:
+  - sprite: _radiant/Mobs/Customization/additional_hair.rsi
+    state: shrine_priestess
+
+- type: marking
+  id: HumanHairUnkemptCurlsRS
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Arachnid, DemonSpecies, Diona, Dwarf, Felinid, Feroxi, Gingerbread, Goblin, Harpy, Human, Moth, Oni, Shadowkin, Sheleg, Skeleton, SlimePerson, Tajaran, Vulpkanin]
+  sprites:
+  - sprite: _radiant/Mobs/Customization/additional_hair.rsi
+    state: unkempt_curls
+
+- type: marking
+  id: HumanHairStrandRS
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Arachnid, DemonSpecies, Diona, Dwarf, Felinid, Feroxi, Gingerbread, Goblin, Harpy, Human, Moth, Oni, Shadowkin, Sheleg, Skeleton, SlimePerson, Tajaran, Vulpkanin]
+  sprites:
+  - sprite: _radiant/Mobs/Customization/additional_hair.rsi
+    state: strand
+
+- type: marking
+  id: HumanHairWolfcutRS
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Arachnid, DemonSpecies, Diona, Dwarf, Felinid, Feroxi, Gingerbread, Goblin, Harpy, Human, Moth, Oni, Shadowkin, Sheleg, Skeleton, SlimePerson, Tajaran, Vulpkanin]
+  sprites:
+  - sprite: _radiant/Mobs/Customization/additional_hair.rsi
+    state: wolfcut
+
+- type: marking
+  id: HumanHairAstolfoRS
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Arachnid, DemonSpecies, Diona, Dwarf, Felinid, Feroxi, Gingerbread, Goblin, Harpy, Human, Moth, Oni, Shadowkin, Sheleg, Skeleton, SlimePerson, Tajaran, Vulpkanin]
+  sprites:
+  - sprite: _radiant/Mobs/Customization/additional_hair.rsi
+    state: astolfo
+
+- type: marking
+  id: HumanHairHeiressRS
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Arachnid, DemonSpecies, Diona, Dwarf, Felinid, Feroxi, Gingerbread, Goblin, Harpy, Human, Moth, Oni, Shadowkin, Sheleg, Skeleton, SlimePerson, Tajaran, Vulpkanin]
+  sprites:
+  - sprite: _radiant/Mobs/Customization/additional_hair.rsi
+    state: heiress
+
+- type: marking
+  id: HumanHairDamselRS
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Arachnid, DemonSpecies, Diona, Dwarf, Felinid, Feroxi, Gingerbread, Goblin, Harpy, Human, Moth, Oni, Shadowkin, Sheleg, Skeleton, SlimePerson, Tajaran, Vulpkanin]
+  sprites:
+  - sprite: _radiant/Mobs/Customization/additional_hair.rsi
+    state: damsel
+
+- type: marking
+  id: HumanHairCottonRS
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Arachnid, DemonSpecies, Diona, Dwarf, Felinid, Feroxi, Gingerbread, Goblin, Harpy, Human, Moth, Oni, Shadowkin, Sheleg, Skeleton, SlimePerson, Tajaran, Vulpkanin]
+  sprites:
+  - sprite: _radiant/Mobs/Customization/additional_hair.rsi
+    state: cotton
+
+- type: marking
+  id: HumanHairTwintailFloorRS
+  bodyPart: Hair
+  markingCategory: Hair
+  speciesRestriction: [Arachnid, DemonSpecies, Diona, Dwarf, Felinid, Feroxi, Gingerbread, Goblin, Harpy, Human, Moth, Oni, Shadowkin, Sheleg, Skeleton, SlimePerson, Tajaran, Vulpkanin]
+  sprites:
+  - sprite: _radiant/Mobs/Customization/additional_hair.rsi
+    state: twintail_floor

@@ -1,0 +1,330 @@
+- type: entity
+  parent: ChairBase
+  id: RadiantArmchair
+  name: armchair
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Furniture/lounge_chairs.rsi
+    state: comfy
+    layers:
+    - state: comfy
+    - state: comfy_armrest
+  - type: Construction
+    graph: RadiantLoungeFurniture
+    node: RadiantArmchair
+
+- type: entity
+  parent: ChairBase
+  id: RadiantArmchairDark
+  name: dark armchair
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Furniture/lounge_chairs.rsi
+    state: comfy_dark
+    layers:
+    - state: comfy_dark
+    - state: comfy_dark_armrest
+  - type: Construction
+    graph: RadiantLoungeFurniture
+    node: RadiantArmchairDark
+
+- type: entity
+  parent: ChairBase
+  id: RadiantArmchairGreen
+  name: green armchair
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Furniture/lounge_chairs.rsi
+    state: comfy_green
+    layers:
+    - state: comfy_green
+    - state: comfy_green_armrest
+  - type: Construction
+    graph: RadiantLoungeFurniture
+    node: RadiantArmchairGreen
+
+- type: entity
+  parent: ChairBase
+  id: RadiantArmchairBlue
+  name: blue armchair
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Furniture/lounge_chairs.rsi
+    state: comfy_blue
+    layers:
+    - state: comfy_blue
+    - state: comfy_blue_armrest
+  - type: Construction
+    graph: RadiantLoungeFurniture
+    node: RadiantArmchairBlue
+
+- type: entity
+  parent: ChairBase
+  id: RadiantArmchairRed
+  name: red armchair
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Furniture/lounge_chairs.rsi
+    state: comfy_red
+    layers:
+    - state: comfy_red
+    - state: comfy_red_armrest
+  - type: Construction
+    graph: RadiantLoungeFurniture
+    node: RadiantArmchairRed
+
+- type: entity
+  parent: ChairBase
+  id: RadiantPaddedChair
+  name: padded chair
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Furniture/lounge_chairs.rsi
+    state: chair
+  - type: Construction
+    graph: RadiantLoungeFurniture
+    node: RadiantPaddedChair
+
+- type: entity
+  parent: ChairBase
+  id: RadiantPaddedChairBlue
+  name: blue padded chair
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Furniture/lounge_chairs.rsi
+    state: chair_blue
+  - type: Construction
+    graph: RadiantLoungeFurniture
+    node: RadiantPaddedChairBlue
+
+- type: entity
+  parent: ChairBase
+  id: RadiantPaddedChairGreen
+  name: green padded chair
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Furniture/lounge_chairs.rsi
+    state: chair_green
+  - type: Construction
+    graph: RadiantLoungeFurniture
+    node: RadiantPaddedChairGreen
+
+- type: entity
+  parent: ChairBase
+  id: RadiantPaddedChairRed
+  name: red padded chair
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Furniture/lounge_chairs.rsi
+    state: chair_red
+  - type: Construction
+    graph: RadiantLoungeFurniture
+    node: RadiantPaddedChairRed
+
+- type: entity
+  parent: RollingOfficeChairBase
+  id: RadiantOfficeChair
+  name: office chair
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Furniture/lounge_chairs.rsi
+    state: officechair
+  - type: Construction
+    graph: RadiantLoungeFurniture
+    node: RadiantOfficeChair
+
+- type: entity
+  parent: RollingOfficeChairBase
+  id: RadiantOfficeChairBlue
+  name: blue office chair
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Furniture/lounge_chairs.rsi
+    state: officechair_blue
+  - type: Construction
+    graph: RadiantLoungeFurniture
+    node: RadiantOfficeChairBlue
+
+- type: entity
+  parent: RollingOfficeChairBase
+  id: RadiantOfficeChairGreen
+  name: green office chair
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Furniture/lounge_chairs.rsi
+    state: officechair_green
+  - type: Construction
+    graph: RadiantLoungeFurniture
+    node: RadiantOfficeChairGreen
+
+- type: entity
+  parent: RollingOfficeChairBase
+  id: RadiantOfficeChairRed
+  name: red office chair
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Furniture/lounge_chairs.rsi
+    state: officechair_red
+  - type: Construction
+    graph: RadiantLoungeFurniture
+    node: RadiantOfficeChairRed
+
+- type: entity
+  parent: RollingOfficeChairBase
+  id: RadiantOfficeChairBlack
+  name: black office chair
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Furniture/lounge_chairs.rsi
+    state: officechair_black
+  - type: Construction
+    graph: RadiantLoungeFurniture
+    node: RadiantOfficeChairBlack
+
+- type: entity
+  parent: StoolBase
+  id: RadiantBarstool
+  name: bar stool
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Furniture/lounge_chairs.rsi
+    state: bar
+  - type: Construction
+    graph: RadiantLoungeFurniture
+    node: RadiantBarstool
+
+- type: entity
+  parent: StoolBase
+  id: RadiantBarstoolBlue
+  name: blue bar stool
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Furniture/lounge_chairs.rsi
+    state: bar_blue
+  - type: Construction
+    graph: RadiantLoungeFurniture
+    node: RadiantBarstoolBlue
+
+- type: entity
+  parent: StoolBase
+  id: RadiantBarstoolGreen
+  name: green bar stool
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Furniture/lounge_chairs.rsi
+    state: bar_green
+  - type: Construction
+    graph: RadiantLoungeFurniture
+    node: RadiantBarstoolGreen
+
+- type: entity
+  parent: StoolBase
+  id: RadiantBarstoolRed
+  name: red bar stool
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Furniture/lounge_chairs.rsi
+    state: bar_red
+  - type: Construction
+    graph: RadiantLoungeFurniture
+    node: RadiantBarstoolRed
+
+- type: entity
+  parent: StoolBase
+  id: RadiantBarstoolBlack
+  name: black bar stool
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Furniture/lounge_chairs.rsi
+    state: bar_black
+  - type: Construction
+    graph: RadiantLoungeFurniture
+    node: RadiantBarstoolBlack
+
+- type: entity
+  parent: ChairBase
+  id: RadiantWoodChair
+  name: wooden chair
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Furniture/lounge_chairs.rsi
+    state: wooden_chair
+  - type: Construction
+    graph: RadiantLoungeFurniture
+    node: RadiantWoodChair
+
+- type: entity
+  parent: ChairBase
+  id: RadiantWoodChairRed
+  name: red wooden chair
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Furniture/lounge_chairs.rsi
+    state: wooden_chair_red
+  - type: Construction
+    graph: RadiantLoungeFurniture
+    node: RadiantWoodChairRed
+
+- type: entity
+  parent: ChairBase
+  id: RadiantPlasticChair
+  name: plastic chair
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Furniture/lounge_chairs.rsi
+    state: plastic_chair
+  - type: Construction
+    graph: RadiantLoungeFurniture
+    node: RadiantPlasticChair
+
+- type: entity
+  parent: BenchBaseMiddle
+  id: RadiantDinerSofaLeft
+  name: diner sofa
+  suffix: left
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Furniture/diner_sofa.rsi
+    state: left
+  - type: Construction
+    graph: RadiantLoungeFurniture
+    node: RadiantDinerSofaLeft
+
+- type: entity
+  parent: BenchBaseMiddle
+  id: RadiantDinerSofaMiddle
+  name: diner sofa
+  suffix: middle
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Furniture/diner_sofa.rsi
+    state: middle
+  - type: Construction
+    graph: RadiantLoungeFurniture
+    node: RadiantDinerSofaMiddle
+
+- type: entity
+  parent: BenchBaseMiddle
+  id: RadiantDinerSofaRight
+  name: diner sofa
+  suffix: right
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Furniture/diner_sofa.rsi
+    state: right
+  - type: Construction
+    graph: RadiantLoungeFurniture
+    node: RadiantDinerSofaRight
+
+- type: entity
+  parent: ChairBase
+  id: RadiantDinerBooth
+  name: diner booth seat
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Furniture/diner_booth.rsi
+    state: booth
+    offset: 0,0.25
+  - type: Construction
+    graph: RadiantLoungeFurniture
+    node: RadiantDinerBooth

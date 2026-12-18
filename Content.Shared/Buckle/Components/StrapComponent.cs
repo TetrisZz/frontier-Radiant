@@ -87,6 +87,12 @@ public sealed partial class StrapComponent : Component
     public float BuckleDoafterTime = 2f;
 
     /// <summary>
+    /// How long an occupant takes to release themselves. A zero delay releases immediately.
+    /// </summary>
+    [DataField]
+    public TimeSpan SelfUnbuckleDelay;
+
+    /// <summary>
     /// Whether InteractHand will buckle the user to the strap.
     /// </summary>
     [DataField]
