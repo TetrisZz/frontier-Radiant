@@ -346,8 +346,10 @@ public sealed partial class ShipyardSystem
             else
                 _shipOwnership.RegisterShipOwnership(grid, session);
             EnsureComp<LinkedLifecycleGridParentComponent>(grid);
-            if (!_shuttle.TryFTLDock(grid, shuttle, dockGrid))
-                throw new InvalidOperationException("No available FTL docking destination.");
+            // TryFTLDock returns false on a successful arrival without docking.
+            _shuttle.TryFTLDock(grid, shuttle, dockGrid);
+            if (Transform(dockGrid).MapUid is not { } destinationMap || Transform(grid).MapUid != destinationMap)
+                throw new InvalidOperationException("Unable to arrive at the shipyard destination.");
 
             _records.UpdateRegisteredShuttleFromId(id);
             if (loadedStation is { } recordStation

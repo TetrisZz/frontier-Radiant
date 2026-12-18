@@ -17,6 +17,9 @@
   name: star cupcake
   description: A small cupcake topped with pineapple.
   components:
+  - type: Edible
+    trash:
+    - FoodPlateMuffinTin
   - type: Sprite
     sprite: _radiant/Objects/Consumable/Food/tropical_desserts.rsi
     state: cupcakestar

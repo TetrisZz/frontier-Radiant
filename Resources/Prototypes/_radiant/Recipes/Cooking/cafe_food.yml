@@ -2,34 +2,34 @@
   id: RecipeRadiantStarCake
   name: radiant-cafe-recipe-starcake
   result: FoodRadiantStarCake
-  time: 12
+  time: 5
   group: Cake
   solids:
-    FoodCakeBatter: 1
+    FoodCakePlain: 1
     FoodPineappleSlice: 2
   reagents:
     Cream: 10
-  recipeType: Oven
+  recipeType: Assembler
 
 - type: microwaveMealRecipe
   id: RecipeRadiantStarCupcake
   name: radiant-cafe-recipe-starcupcake
   result: FoodRadiantStarCupcake
-  time: 12
+  time: 15
   group: Dessert
   solids:
+    FoodPlateMuffinTin: 1
     FoodDoughSlice: 1
     FoodPineappleSlice: 1
   reagents:
-    Milk: 5
-    Sugar: 5
+    Sugar: 10
   recipeType: Oven
 
 - type: microwaveMealRecipe
   id: RecipeRadiantStarCompote
   name: radiant-cafe-recipe-starcompote
   result: FoodRadiantStarCompote
-  time: 12
+  time: 10
   group: Dessert
   solids:
     FoodPineappleSlice: 2
@@ -42,20 +42,19 @@
   id: RecipeRadiantStarPie
   name: radiant-cafe-recipe-starpie
   result: FoodRadiantStarPie
-  time: 12
-  group: Dessert
+  time: 15
+  group: Pie
   solids:
     FoodDoughPie: 1
-    FoodPineappleSlice: 2
-  reagents:
-    Sugar: 10
+    FoodPineappleSlice: 3
+    FoodPlateTin: 1
   recipeType: Oven
 
 - type: microwaveMealRecipe
   id: RecipeRadiantStarMacaron
   name: radiant-cafe-recipe-starmacaron
   result: FoodRadiantStarMacaron
-  time: 12
+  time: 10
   group: Dessert
   solids:
     FoodPineappleSlice: 1
@@ -96,7 +95,7 @@
   id: RecipeRadiantRedBayMeatballs
   name: radiant-cafe-recipe-redbaymeatballs
   result: FoodRadiantRedBayMeatballs
-  time: 12
+  time: 15
   group: Savory
   solids:
     FoodMeatChickenCutlet: 2
