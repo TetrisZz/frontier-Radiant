@@ -724,9 +724,8 @@ namespace Content.Server.Kitchen.EntitySystems
         {
             var portions = 0;
 
-            if (component.CurrentCookTimerTime % recipe.CookTime != 0)
+            if (component.CurrentCookTimerTime < recipe.CookTime)
             {
-                //can't be a multiple of this recipe
                 return (recipe, 0);
             }
 

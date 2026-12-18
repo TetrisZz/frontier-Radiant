@@ -1,15 +1,45 @@
+using System.Linq;
 using Content.Server.Kitchen.Components;
 using Content.Server.Kitchen.EntitySystems;
 using Content.Server.Power.Components;
 using Content.Shared._radiant.Skills;
 using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Kitchen;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests.Preferences;
 
 public sealed class MicrowaveCookingSkillTest
 {
+    [Test]
+    public async Task CookingTimeIsAMinimumAndLimitsPortions()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Fresh = true, Destructive = true });
+        var prototypes = pair.Server.ResolveDependency<IPrototypeManager>();
+        await pair.Server.WaitAssertion(() =>
+        {
+            foreach (var id in new[] { "RecipeRadiantStarPie", "RecipeRadiantKhachapuri" })
+            {
+                var recipe = prototypes.Index<FoodRecipePrototype>(id);
+                var solids = recipe.IngredientsSolids.ToDictionary(x => x.Key, x => x.Value.Int() * 2);
+                var reagents = recipe.IngredientsReagents.ToDictionary(x => x.Key, x => x.Value * 2);
+                var cooker = new MicrowaveComponent { ValidRecipeTypes = (int) MicrowaveRecipeType.Oven };
+
+                Assert.That(recipe.CookTime, Is.EqualTo(15));
+                foreach (var (time, portions) in new[] { (10u, 0), (15u, 1), (20u, 1), (25u, 1), (30u, 2) })
+                {
+                    cooker.CurrentCookTimerTime = time;
+                    Assert.That(MicrowaveSystem.CanSatisfyRecipe(cooker, recipe, solids, reagents).Item2,
+                        Is.EqualTo(portions), $"{id}, {time} seconds");
+                }
+            }
+        });
+        Assert.That(pair.ServerLogHandler.FailingLogs, Is.Empty);
+        await pair.CleanReturnAsync();
+    }
+
     [Test]
     public async Task ComplexMicrowaveRecipeUnlocksAtOneAndDonkpocketsStaySkillFree()
     {
