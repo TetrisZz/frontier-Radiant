@@ -11,6 +11,7 @@ using Content.Server.Popups;
 using Content.Server.Preferences.Managers;
 using Content.Server._NF.Bank;
 using Content.Shared._NF.Bank.Components;
+using Content.Shared._Triad.Shipyard.Save;
 using Content.Shared._WF.SafetyDepositBox.BUI;
 using Content.Shared._WF.SafetyDepositBox.Components;
 using Content.Shared._WF.SafetyDepositBox.Events;
@@ -345,6 +346,12 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
             ConsolePopup(player, Loc.GetString("safety-deposit-remove-identity-documents"));
             return;
         }
+        if (FindBlockedCargo(boxEntity.Value) is { } blocked)
+        {
+            ConsolePopup(player, Loc.GetString("safety-deposit-blocked-cargo", ("item", Name(blocked))));
+            PlayDenySound(uid, component);
+            return;
+        }
         var boxId = boxComp.BoxId.Value;
         if (!_boxOperations.Add(boxId))
             return;
@@ -367,6 +374,17 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
             if (Exists(uid) && Exists(player))
                 UpdateUI(uid, component, player);
         }
+    }
+
+    internal EntityUid? FindBlockedCargo(EntityUid box)
+    {
+        var query = AllEntityQuery<ShipSavingBlacklistComponent, TransformComponent>();
+        while (query.MoveNext(out var item, out _, out var transform))
+        {
+            if (!TerminatingOrDeleted(item) && _transform.ContainsEntity(box, (item, transform)))
+                return item;
+        }
+        return null;
     }
 
     private void OnInsertDuringDeposit(EntityUid uid, SafetyDepositBoxComponent component, ContainerIsInsertingAttemptEvent args)

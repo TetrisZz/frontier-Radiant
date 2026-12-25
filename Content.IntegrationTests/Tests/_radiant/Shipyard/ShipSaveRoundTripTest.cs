@@ -5,6 +5,7 @@ using System.Linq;
 using System.Numerics;
 using Content.Server._Triad.Shipyard;
 using Content.Server._NF.Shipyard.Systems;
+using Content.Server._WF.SafetyDepositBox;
 using Content.Server.Shuttles.Systems;
 using Content.Shared._HL.Shipyard;
 using Content.Shared._radiant.Shipyard;
@@ -42,6 +43,36 @@ namespace Content.IntegrationTests.Tests._radiant.Shipyard;
 [TestFixture]
 public sealed class ShipSaveRoundTripTest
 {
+    [Test]
+    public async Task GadgetHatBlocksSavingInsideNestedStorage()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Fresh = true, Destructive = true });
+        var map = await pair.CreateTestMap();
+        await pair.Server.WaitAssertion(() =>
+        {
+            var em = pair.Server.EntMan;
+            var containers = em.System<SharedContainerSystem>();
+            var saves = em.System<ShipyardGridSaveSystem>();
+            var deposits = em.System<SafetyDepositBoxSystem>();
+            var hat = em.SpawnEntity("ClothingHeadHatDetGadget", map.GridCoords);
+            Assert.That(em.GetComponent<MetaDataComponent>(hat).EntityPrototype!.MapSavable, Is.False);
+            Assert.That(saves.TryBuildShipSaveYaml(map.Grid, out _, out _), Is.False);
+
+            var toy = em.SpawnEntity("PlushieEzuar", map.GridCoords);
+            Assert.That(containers.Insert(hat, containers.EnsureContainer<Container>(toy, "test-pocket")), Is.True);
+            var safe = em.SpawnEntity("PasswordWallSafe", map.GridCoords);
+            Assert.That(containers.Insert(toy, em.GetComponent<StorageComponent>(safe).Container), Is.True);
+            Assert.That(saves.TryBuildShipSaveYaml(map.Grid, out _, out _), Is.False);
+
+            var box = em.SpawnEntity("SafetyDepositBoxSmall", map.GridCoords);
+            Assert.That(deposits.FindBlockedCargo(box), Is.Null);
+            Assert.That(containers.Insert(toy, em.GetComponent<StorageComponent>(box).Container), Is.True);
+            Assert.That(deposits.FindBlockedCargo(box), Is.EqualTo(hat));
+            Assert.That(em.EntityExists(hat), Is.True);
+        });
+        await pair.CleanReturnAsync();
+    }
+
     [Test]
     public async Task OneMaterialSiloPerShipIncludesNestedContainersButNotOtherShips()
     {
