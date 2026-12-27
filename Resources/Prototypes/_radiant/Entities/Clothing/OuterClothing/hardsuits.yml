@@ -497,6 +497,24 @@
     sprite: _radiant/Clothing/Hardsuits/navy_spacesuit2.rsi
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitDvbCombat
+  - type: WarnOnCryoSleep # metaprogress
+  - type: ShipyardSellCondition
+    preserveOnSale: true
+  - type: CargoSellBlacklist
+  - type: ExplosionResistance
+    damageCoefficient: 0.5
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.5
+        Slash: 0.6
+        Piercing: 0.5
+        Heat: 0.6
+        Radiation: 0.6
+        Caustic: 0.7
+  - type: ClothingSpeedModifier
+    walkModifier: 0.85
+    sprintModifier: 0.75
 
 - type: entity
   parent: ClothingOuterHardsuitNfsdCommand
@@ -510,6 +528,26 @@
     sprite: _radiant/Clothing/Hardsuits/navy_spacesuit1.rsi
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitDvbCommand
+  - type: WarnOnCryoSleep # metaprogress
+  - type: ShipyardSellCondition
+    preserveOnSale: true
+  - type: CargoSellBlacklist
+  - type: ExplosionResistance
+    damageCoefficient: 0.3
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.5
+        Piercing: 0.55
+        Heat: 0.25
+        Radiation: 0.3
+        Caustic: 0.6
+  - type: ClothingSpeedModifier
+    walkModifier: 0.90
+    sprintModifier: 0.80
+  - type: StaminaResistance
+    damageCoefficient: 0.6
 
 # Medical
 

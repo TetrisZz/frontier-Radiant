@@ -9,6 +9,9 @@
     sprite: Objects/Weapons/Guns/Snipers/heavy_sniper.rsi
   - type: Clothing
     sprite: Objects/Weapons/Guns/Snipers/heavy_sniper.rsi
+  - type: NFWeaponDetails # Radiant Sector
+    class: weapon-details-class-sniper # Radiant Sector
+    manufacturer: weapon-details-manufacturer-gorlex-steel-works # Radiant sector
 
 # region Frontier
 - type: entity

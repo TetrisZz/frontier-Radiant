@@ -45,6 +45,9 @@
     sprite: _NF/Objects/Weapons/Guns/Pistols/cobra.rsi
   - type: Clothing
     sprite: _NF/Objects/Weapons/Guns/Pistols/cobra.rsi
+  - type: NFWeaponDetails # Radiant sector
+    class: weapon-details-class-pistol # Radiant sector
+    manufacturer: weapon-details-manufacturer-gorlex-steel-works # Radiant sector
   - type: ItemSlots # Radiant_sector start
     slots:
       gun_magazine:

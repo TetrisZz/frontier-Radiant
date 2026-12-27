@@ -2,7 +2,7 @@
 - type: vessel
   id: Asteria
   parent: BaseVessel
-  canSave: false
+  canSave: true
   name: ACORP Астерия
   description: Медицинский корабль ACORP для оказания помощи и проведения медицинских исследований.
   price: 40000

@@ -255,6 +255,10 @@
     sprintModifier: 0.65
   - type: FactionClothing
     faction: NanoTrasen
+  - type: WarnOnCryoSleep # Radiant Sector ↓
+  - type: ShipyardSellCondition
+    preserveOnSale: true
+  - type: CargoSellBlacklist # Radiant Sector ↑
 
 #Security Combat Hardsuit
 - type: entity

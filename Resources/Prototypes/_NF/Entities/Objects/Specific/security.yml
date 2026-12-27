@@ -21,6 +21,7 @@
       params:
         volume: -4
   - type: WarnOnCryoSleep
+  - type: ShipSavingBlacklist # Radiant Sector
   - type: Sprite
     sprite: _NF/Objects/Specific/Security/frontieruplinkcoin.rsi
     state: frontieruplinkcoin
@@ -82,6 +83,7 @@
     interfaces:
       enum.StoreUiKey.Key:
         type: StoreBoundUserInterface
+  - type: ShipSavingBlacklist # Radiant Sector
   - type: ActivatableUI
     key: enum.StoreUiKey.Key
   - type: Tag

@@ -15,6 +15,9 @@
     selectedMode: SemiAuto # Radiant_sector
     availableModes: # Radiant_sector
       - SemiAuto # Radiant_sector
+  - type: NFWeaponDetails # Radiant sector
+    class: weapon-details-class-assault-rifle # Radiant sector
+    manufacturer: weapon-details-manufacturer-frontier-gunsmith-consortium # Radiant sector
   - type: MagazineVisuals
     magState: mag
     steps: 4
@@ -31,6 +34,9 @@
     sprite: Objects/Weapons/Guns/Rifles/carbine.rsi
   - type: Sprite
     sprite: Objects/Weapons/Guns/Rifles/carbine.rsi
+  - type: NFWeaponDetails # Radiant Sector
+    class: weapon-details-class-assault-rifle # Radiant Sector
+    manufacturer: weapon-details-manufacturer-gorlex-steel-works # Radiant Sector
 
 - type: entity
   id: NFWeaponRifleAssaultLecter
@@ -84,6 +90,9 @@
   - type: SpeedModifiedOnWield
     walkModifier: 0.75
     sprintModifier: 0.75
+  - type: NFWeaponDetails # Radiant Sector
+    class: weapon-details-class-assault-rifle # Radiant Sector
+    manufacturer: weapon-details-manufacturer-cybersun-industries # Radiant Sector
   - type: CursorOffsetRequiresWield
   - type: EyeCursorOffset
     maxOffset: 2
@@ -155,6 +164,9 @@
     sprite: _DV/Objects/Weapons/Guns/Rifles/jackdaw.rsi
   - type: Clothing
     sprite: _DV/Objects/Weapons/Guns/Rifles/jackdaw.rsi
+  - type: NFWeaponDetails # Radiant Sector
+    class: weapon-details-class-assault-rifle # Radiant Sector
+    manufacturer: weapon-details-manufacturer-gorlex-steel-works # Radiant Sector
   - type: Gun
     examineCaliber: gun-examine-caliber-25
     soundGunshot:

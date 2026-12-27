@@ -16,9 +16,16 @@
     sprite: _radiant/Objects/Weapons/Laser/energygun_carbine.rsi
   - type: Gun
     fireRate: 3
+    minAngle: 1
+    maxAngle: 2
+    angleIncrease: 0.5
+    angleDecay: 4
     selectedMode: SemiAuto
     availableModes:
     - SemiAuto
+  - type: NFWeaponDetails
+    class: weapon-details-class-rifle
+    manufacturer: weapon-details-manufacturer-acorp
   - type: Battery
     maxCharge: 2015
     startingCharge: 0
@@ -30,6 +37,31 @@
   - type: BatterySelfRecharger
     autoRecharge: true
     autoRechargeRate: 4
+
+- type: entity
+  id: NFWeaponEnergyRifleAssaultPulseCarbineAcorp
+  parent: [ BaseC2ContrabandUnredeemable, NFBaseWeaponEnergyRifleAssaultHitScanPulse, NFBaseWeaponFrameEnergyRifleAssaultNanotrasen ]
+  name: импульсная винтовка
+  description: Высокотехнологичный энергетический карабин, любимый оперативниками развитых организаций.
+  suffix: Acorp
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Battery/pulse_carbine.rsi
+  - type: Clothing
+    sprite: Objects/Weapons/Guns/Battery/pulse_carbine.rsi
+  - type: NFWeaponDetails
+    class: weapon-details-class-assault-rifle
+    manufacturer: weapon-details-manufacturer-acorp
+  - type: Gun
+    selectedMode: SemiAuto
+    availableModes:
+    - FullAuto
+    - SemiAuto
+  - type: Battery # 40 shots
+#    maxCharge: 3200 # Radiant_sector
+#    startingCharge: 3200 # Radiant_sector
+    maxCharge: 5000 # Radiant_sector
+    startingCharge: 5000 # Radiant_sector
 
 - type: entity
   name: энергетический пистолет
@@ -54,6 +86,9 @@
     - Back # Frontier
     - suitStorage # Frontier
     sprite: _radiant/Objects/Weapons/Laser/mini_energygun.rsi
+  - type: NFWeaponDetails
+    class: weapon-details-class-pistol
+    manufacturer: weapon-details-manufacturer-nanotrasen-technologies
   - type: Gun
     fireRate: 2
     minAngle: 1
@@ -99,6 +134,75 @@
   - type: BatterySelfRecharger
     autoRecharge: true
     autoRechargeRate: 3
+
+- type: entity
+  id: NFWeaponEnergySubMachineGunR7L
+  parent: NFBaseWeaponFramePowerCellPistolNanotrasen
+  name: R-7L
+  description: Компактный и удобный энергетический пистолет-пулемёт со съемными батареями, специально созданный для извлечения максимальной эффективности даже у неопытного стрелка.
+  components:
+  - type: Wieldable
+    unwieldOnUse: false
+  - type: GunWieldBonus
+    minAngle: -2
+    maxAngle: -4
+  - type: Sprite
+    sprite: _radiant/Objects/Weapons/Laser/laser_smg/big.rsi
+    scale: 0.8, 0.8
+    layers:
+      - state: base
+        map: ["enum.GunVisualLayers.Base"]
+      - state: mag-unshaded-4
+        map: ["enum.GunVisualLayers.MagUnshaded"]
+        shader: unshaded
+  - type: Clothing
+    sprite: _radiant/Objects/Weapons/Laser/laser_smg/tiny.rsi
+  - type: MagazineVisuals
+    magState: mag
+    steps: 4
+    zeroVisible: true
+  - type: Gun
+    projectileSpeed: 22.5
+    minAngle: 3
+    maxAngle: 6
+    angleIncrease: 0.5
+    angleDecay: 4
+    fireRate: 6
+    selectedMode: FullAuto
+    availableModes:
+    - FullAuto
+    soundGunshot:
+      path: /Audio/_radiant/Weapons/Gunshots/charger-Rifle-Shoot.ogg
+      params:
+        volume: -3
+        pitch: 2
+    soundEmpty:
+      path: /Audio/_radiant/Weapons/Empty/laser_empty.ogg
+  - type: MagazineAmmoProvider
+  - type: Item
+    sprite: _radiant/Objects/Weapons/Laser/laser_smg/tiny.rsi
+    size: Normal
+    shape:
+    - 0,0,2,2
+  - type: SpeedModifiedOnWield
+    walkModifier: 0.95
+    sprintModifier: 0.95
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: PowerCellAmmoRedEmpty
+        insertSound:
+          path: /Audio/_radiant/Weapons/MagIn/MagIn_laser.ogg
+          params:
+            volume: -2
+        ejectSound:
+          path: /Audio/_radiant/Weapons/MagOut/MagOut_laser.ogg
+          params:
+            volume: -2.5
+        whitelist:
+          tags:
+            - AmmoPowerCell
 
 - type: entity
   id: WeaponDominator
@@ -180,6 +284,9 @@
   - type: ProjectileBatteryAmmoProvider
     proto: NFBulletDisabler
     fireCost: 100
+  - type: NFWeaponDetails
+    class: weapon-details-class-pistol
+    manufacturer: weapon-details-manufacturer-nanotrasen-technologies
   - type: EnergyGun
     fireModes:
     - proto: NFBulletDisabler
@@ -358,11 +465,18 @@
       shader: unshaded
   - type: Clothing
     sprite: _radiant/Objects/Weapons/Laser/energygun_carbine.rsi
+  - type: NFWeaponDetails
+    class: weapon-details-class-rifle
+    manufacturer: weapon-details-manufacturer-acorp
   - type: Gun
     fireRate: 2.5
     selectedMode: SemiAuto
     availableModes:
     - SemiAuto
+    minAngle: 1
+    maxAngle: 2
+    angleIncrease: 0.5
+    angleDecay: 4
   - type: Battery
     maxCharge: 2015
     startingCharge: 0
@@ -402,6 +516,9 @@
     fireRate: 1.4
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/laser_cannon.ogg
+  - type: NFWeaponDetails
+    class: weapon-details-class-rifle
+    manufacturer: weapon-details-manufacturer-acorp
   - type: ProjectileBatteryAmmoProvider
     proto: BulletLaserSpreadRS
     fireCost: 150

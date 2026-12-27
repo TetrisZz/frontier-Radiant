@@ -877,6 +877,7 @@
     layers:
       - state: grenade
   - type: FlashOnTrigger
+    needStunFlashImmunity: true # Radiant Sector
     range: 7
   - type: SpawnOnTrigger
     proto: GrenadeFlashEffect

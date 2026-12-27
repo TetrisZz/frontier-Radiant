@@ -3,6 +3,8 @@ using System.Numerics;
 using Content.Server._Mono.FireControl;
 using Content.Server.Cargo.Systems;
 using Content.Server.Weapons.Ranged.Components;
+using Content.Server.Atmos.EntitySystems;
+using Content.Shared.Atmos.Components;
 using Content.Shared.Cargo;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
@@ -40,6 +42,7 @@ public sealed partial class GunSystem : SharedGunSystem
     [Dependency] private SharedStaminaSystem _stamina = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private FlammableSystem _flammable = default!; // Radiant Sector
 
     private const float DamagePitchVariation = 0.05f;
 
@@ -232,6 +235,12 @@ public sealed partial class GunSystem : SharedGunSystem
                     if (lastHit != null)
                     {
                         var hitEntity = lastHit.Value;
+                        if (hitscan.FireStacks > 0f &&  // Radiant start
+                            TryComp<FlammableComponent>(hitEntity, out var flammable))
+                        {
+                            _flammable.AdjustFireStacks(hitEntity, hitscan.FireStacks, flammable);
+                            _flammable.Ignite(hitEntity, gunUid, flammable, user);
+                        } // Radiant end
                         if (hitscan.StaminaDamage > 0f)
                             _stamina.TakeStaminaDamage(hitEntity, hitscan.StaminaDamage, source: user);
 

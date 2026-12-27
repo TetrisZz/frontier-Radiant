@@ -5,6 +5,7 @@
   - type: BorgDamageVisuals
   - type: Sprite
     sprite: _radiant/Mobs/Silicon/chassis.rsi #Radiant Sector
+    offset: 0, 0.25
     layers:
     - state: robot
       map: ["enum.BorgVisualLayers.Body", "movement"]

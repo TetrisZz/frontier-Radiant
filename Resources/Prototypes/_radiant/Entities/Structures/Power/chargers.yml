@@ -6,6 +6,8 @@
   components:
   - type: Sprite
     sprite: _radiant/Structures/Power/borg_charger.rsi
+    offset: 0,0.3
+    noRot: true
   - type: Charger
     chargeRate: 30
   - type: BorgRepairPod

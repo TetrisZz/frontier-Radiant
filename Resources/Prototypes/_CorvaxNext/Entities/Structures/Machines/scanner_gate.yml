@@ -91,9 +91,11 @@
           - ItemMask
           layer:
           - MachineLayer
-    - type: ScannerGate
+    - type: ScannerGate # whitelist first
       fixtureId: scangate
       blacklist:
+        tags:
+          - ScannerGateReaction
         components:
           - Gun
           - ExplodeOnTrigger

@@ -40,8 +40,10 @@
   components:
   - type: StorageFill
     contents:
-      - id: NFWeaponShotgunEnforcerExpedition
-        amount: 2
+#      - id: NFWeaponShotgunEnforcerExpedition # Radiant Sector
+#        amount: 2 # Radiant Sector
+      - id: NFWeaponShotgunDoubleBarreled # Radiant Sector
+        amount: 2 # Radiant Sector
       - id: NFAmmunitionBoxShellShotgunBuckshot
         amount: 3
 

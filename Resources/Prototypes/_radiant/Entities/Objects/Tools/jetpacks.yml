@@ -59,6 +59,10 @@
   # End Frontier: emaggable jetpacks
 #  - type: StaticPrice # Frontier
 #    price: 1000 # Frontier
+  - type: WarnOnCryoSleep # Radiant Sector ↓
+  - type: ShipyardSellCondition
+    preserveOnSale: true
+  - type: CargoSellBlacklist # Radiant Sector ↑
 
 # Filled black
 - type: entity

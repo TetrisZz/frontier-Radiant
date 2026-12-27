@@ -421,6 +421,21 @@
 #Utility
 
 - type: listing
+  id: UplinkSeparatistHandHeldMassScanner
+  name: uplink-separatist-massscanner-name
+  description: uplink-separatist-massscanner-desc
+  productEntity: HandHeldMassScannerSeparatist
+  cost:
+    BlackMoney: 1
+  categories:
+    - UplinkSeparatistUtility
+  conditions:
+    - !type:StoreWhitelistCondition
+      whitelist:
+        tags:
+          - SeparatistUplink
+
+- type: listing
   id: UplinkSeparatistMagSeparatist
   name:  uplink-separatist-magseparatist-name
   description: uplink-separatist-magseparatist-desc

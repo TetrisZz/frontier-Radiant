@@ -104,6 +104,19 @@
   - HyposprayAcorp
 
 - type: technologyBlueprints
+  id: AcorpWeaponrySMGLaser
+  name: nf-research-technology-rped-fab
+  entityIcon: ProtolatheAcorp
+  discipline: Acorp
+  rare: 100
+  rareLoc: research-technology-blueprint-uncommon
+  tier: 2
+  lathe: ProtolatheAcorp
+  recipeForce:
+  - NFWeaponEnergySubMachineGunR7L
+  - PowerCellAmmoRedEmpty
+
+- type: technologyBlueprints
   id: AcorpWeaponryLaser2
   name: nf-research-technology-rped-fab
   entityIcon: ProtolatheAcorp
@@ -114,6 +127,7 @@
   lathe: ProtolatheAcorp
   recipe:
   - WeaponEnergyShotgunRS
+  - PowerCellAmmoOrangeEmpty
 
 - type: technologyBlueprints
   id: AcorpWeaponryGuns

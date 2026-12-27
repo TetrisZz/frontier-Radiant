@@ -22,6 +22,7 @@ using Robust.Shared.Timing;
 using System.Linq;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Random.Helpers;
+using System;
 
 namespace Content.Shared.Flash;
 
@@ -153,9 +154,14 @@ public abstract class SharedFlashSystem : EntitySystem
         float slowTo,
         bool displayPopup = true,
         bool melee = false,
-        TimeSpan? stunDuration = null)
+        TimeSpan? stunDuration = null,
+        bool ignoreFlashImmunity = false)
     {
-        var attempt = new FlashAttemptEvent(target, user, used);
+        var attempt = new FlashAttemptEvent(
+            target,
+            user,
+            used,
+            IgnoreFlashImmunity: ignoreFlashImmunity);
         RaiseLocalEvent(target, ref attempt, true);
 
         if (attempt.Cancelled)
@@ -195,7 +201,17 @@ public abstract class SharedFlashSystem : EntitySystem
     /// <param name="displayPopup">Whether or not to show a popup to the target player.</param>
     /// <param name="probability">Chance to be flashed. Rolled separately for each target in range.</param>
     /// <param name="sound">Additional sound to play at the source.</param>
-    public void FlashArea(EntityUid source, EntityUid? user, float range, TimeSpan flashDuration, float slowTo = 0.8f, bool displayPopup = false, float probability = 1f, SoundSpecifier? sound = null)
+    public void FlashArea(
+        EntityUid source,
+        EntityUid? user,
+        float range,
+        TimeSpan flashDuration,
+        float slowTo = 0.8f,
+        bool displayPopup = false,
+        float probability = 1f,
+        SoundSpecifier? sound = null,
+        bool ignoreFlashImmunity = false,
+        Func<EntityUid, bool>? targetFilter = null)
     {
         var transform = Transform(source);
         var mapPosition = _transform.GetMapCoordinates(transform);
@@ -219,7 +235,17 @@ public abstract class SharedFlashSystem : EntitySystem
             if (!_examine.InRangeUnOccluded(entity, mapPosition, range, predicate: (e) => _damagedByFlashingQuery.HasComponent(e)))
                 continue;
 
-            Flash(entity, user, source, flashDuration, slowTo, displayPopup);
+            if (targetFilter != null && !targetFilter(entity))
+                continue;
+
+            Flash(
+                entity,
+                user,
+                source,
+                flashDuration,
+                slowTo,
+                displayPopup,
+                ignoreFlashImmunity: ignoreFlashImmunity);
         }
 
         _audio.PlayPredicted(sound, source, user, AudioParams.Default.WithVolume(1f).WithMaxDistance(3f));
@@ -258,7 +284,7 @@ public abstract class SharedFlashSystem : EntitySystem
 
     private void OnFlashImmunityFlashAttempt(Entity<FlashImmunityComponent> ent, ref FlashAttemptEvent args)
     {
-        if (ent.Comp.Enabled)
+        if (ent.Comp.Enabled && !args.IgnoreFlashImmunity)
             args.Cancelled = true;
     }
 

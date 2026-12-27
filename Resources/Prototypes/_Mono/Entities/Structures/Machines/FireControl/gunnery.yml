@@ -60,7 +60,8 @@
         enum.WiresUiKey.Key:
           type: WiresBoundUserInterface
   - type: RadarConsole
-    maxRange: 624
+    maxRange: 768
+    maxIffRange: 1100
   - type: WorldLoader
     radius: 624
 

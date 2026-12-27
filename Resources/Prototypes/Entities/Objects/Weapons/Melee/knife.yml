@@ -57,6 +57,7 @@
     tags:
     - Knife
     - KitchenKnife
+    - ScannerGateReaction # Radiant Sector
   - type: Sprite
     sprite: Objects/Weapons/Melee/kitchen_knife.rsi
     state: icon
@@ -79,6 +80,7 @@
     tags:
     - Knife
     - Cleaver
+    - ScannerGateReaction # Radiant Sector
   - type: Sprite
     sprite: Objects/Weapons/Melee/cleaver.rsi
     state: butch
@@ -106,6 +108,7 @@
     tags:
     - CombatKnife
     - Knife
+    - ScannerGateReaction # Radiant Sector
   - type: Sprite
     sprite: Objects/Weapons/Melee/combat_knife.rsi
     state: icon
@@ -318,6 +321,7 @@
     tags:
     - CombatKnife
     - Knife
+    - ScannerGateReaction # Radiant Sector
   - type: Sprite
     sprite: Objects/Weapons/Melee/throwing_knife.rsi
     state: icon

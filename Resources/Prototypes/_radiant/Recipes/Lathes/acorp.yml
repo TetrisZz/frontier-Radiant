@@ -140,6 +140,29 @@
 #ammunition
 
 - type: latheRecipe
+  id: PowerCellAmmoRedEmpty
+  parent: BaseAmmoRecipe
+  result: PowerCellAmmoRedEmpty
+  materials:
+    Steel: 1000
+    Glass: 400
+    Plastic: 1000
+    Gold: 100
+    Silver: 400
+
+- type: latheRecipe
+  id: PowerCellAmmoOrangeEmpty
+  parent: BaseAmmoRecipe
+  result: PowerCellAmmoOrangeEmpty
+  materials:
+    Steel: 10000
+    Glass: 1000
+    Plastic: 500
+    Gold: 500
+    Brass: 1000
+    Diamond: 100
+
+- type: latheRecipe
   id: MagazineBoxHigh2Rifle
   parent: BaseAmmoRecipe
   result: MagazineBoxHigh2Rifle
@@ -383,6 +406,17 @@
     Plastic: 250
     Gold: 2000
     Silver: 800
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NFWeaponEnergySubMachineGunR7L
+  result: NFWeaponEnergySubMachineGunR7L
+  materials:
+    Steel: 1000
+    Glass: 500
+    Plastic: 500
+    Gold: 1000
+    Silver: 500
 
 - type: latheRecipe
   parent: BaseWeaponRecipeLong

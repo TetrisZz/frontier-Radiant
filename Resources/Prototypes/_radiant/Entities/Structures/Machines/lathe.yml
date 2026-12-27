@@ -147,6 +147,14 @@
     solution: lube
   - type: Appearance
   - type: WiresVisuals
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container
+      machine_parts: !type:Container
+      blueprint: !type:Container
+  - type: EmptyOnMachineDeconstruct
+    containers:
+    - blueprint
   - type: Fixtures
     fixtures:
       fix1:

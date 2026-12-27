@@ -4,8 +4,8 @@ meta:
   engineVersion: 283.1.5
   forkId: ""
   forkVersion: ""
-  time: 10/29/2026 17:01:43
-  entityCount: 4499
+  time: 12/01/2026 08:06:57
+  entityCount: 4505
 maps: []
 grids:
 - 1
@@ -4580,6 +4580,21 @@ entities:
         - temperature: 293.15
           volume: 2500
           moles:
+          - 21.6852
+          - 81.57766
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+        - temperature: 293.15
+          volume: 2500
+          moles:
           - 0
           - 0
           - 0
@@ -4817,7 +4832,8 @@ entities:
           3,-10:
             0: 29443
           3,-13:
-            0: 30515
+            0: 14131
+            4: 16384
           4,-12:
             2: 8751
           4,-11:
@@ -4985,11 +5001,11 @@ entities:
             2: 12
           -2,-15:
             0: 13107
-            4: 8
-            5: 2048
+            5: 8
+            6: 2048
           -2,-14:
             0: 65299
-            6: 8
+            7: 8
           -2,-17:
             2: 4352
           -1,-14:
@@ -7507,22 +7523,11 @@ entities:
       anchored: True
     - type: Physics
       bodyType: Static
-  - uid: 408
+  - uid: 1579
     components:
     - type: Transform
       parent: 1
-      pos: 1.5,-34.5
-      anchored: True
-    - type: Physics
-      bodyType: Static
-  - uid: 409
-    components:
-    - type: Transform
-      parent: 1
-      pos: 5.5,-34.5
-      anchored: True
-    - type: Physics
-      bodyType: Static
+      pos: 3.5,-34.5
 - proto: BarSign
   entities:
   - uid: 410
@@ -7921,6 +7926,64 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 11.5,-36.5
+  - uid: 3837
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -7.5,-29.5
+  - uid: 3838
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -7.5,-28.5
+  - uid: 3839
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -5.5,-30.5
+  - uid: 3840
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: 12.5,-30.5
+  - uid: 3841
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 11.5,-32.5
+  - uid: 3842
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 11.5,-31.5
+  - uid: 4500
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -4.5,-32.5
+  - uid: 4501
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -4.5,-31.5
+  - uid: 4502
+    components:
+    - type: Transform
+      parent: 1
+      pos: 14.5,-29.5
+  - uid: 4503
+    components:
+    - type: Transform
+      parent: 1
+      pos: 14.5,-28.5
 - proto: BlueprintLithographAcorpPersistent
   entities:
   - uid: 484
@@ -14197,11 +14260,11 @@ entities:
           - ArtifactAnalyzerReceiver
 - proto: ComputerBankATM
   entities:
-  - uid: 1579
+  - uid: 408
     components:
     - type: Transform
       parent: 1
-      pos: 3.5,-34.5
+      pos: 1.5,-34.5
 - proto: ComputerId
   entities:
   - uid: 1580
@@ -14330,7 +14393,7 @@ entities:
     - type: Transform
       parent: 1
       pos: 12.5,-26.5
-- proto: ComputerTabletopResearchAndDevelopment
+- proto: ComputerTabletopResearchAndDevelopmentAcorp
   entities:
   - uid: 1598
     components:
@@ -23799,6 +23862,17 @@ entities:
     - type: Transform
       parent: 1
       pos: -1.5,13.5
+  - uid: 3132
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 9.5,12.5
+  - uid: 4504
+    components:
+    - type: Transform
+      parent: 1
+      pos: 0.5,14.5
 - proto: GrilleSpawner
   entities:
   - uid: 2744
@@ -24168,8 +24242,8 @@ entities:
         temperature: 293.14923
         volume: 200
         moles:
-        - 1.7459903
-        - 6.568249
+        - 1.8856695
+        - 7.0937095
         - 0
         - 0
         - 0
@@ -24185,12 +24259,12 @@ entities:
       containers:
         entity_storage: !type:Container
           ents:
-          - 2802
           - 2801
-          - 2800
-          - 2799
-          - 2803
           - 2804
+          - 2803
+          - 2799
+          - 2800
+          - 2802
           showEnts: False
           occludes: True
         paper_label: !type:ContainerSlot
@@ -27200,12 +27274,6 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 14.5,-0.5
-  - uid: 3132
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 10.5,11.5
   - uid: 3133
     components:
     - type: Transform
@@ -27341,6 +27409,12 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 10.5,-52.5
+  - uid: 4505
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 10.5,11.5
 - proto: RadiantWallShuttleInterior
   entities:
   - uid: 132
@@ -28260,18 +28334,6 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 6.5,-24.5
-  - uid: 3321
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -3.5,-38.5
-  - uid: 3322
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -7.5,-38.5
   - uid: 3323
     components:
     - type: Transform
@@ -28620,6 +28682,16 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -6.5,-22.5
+  - uid: 3321
+    components:
+    - type: Transform
+      parent: 1
+      pos: -3.5,-38.5
+  - uid: 3322
+    components:
+    - type: Transform
+      parent: 1
+      pos: -7.5,-38.5
   - uid: 3381
     components:
     - type: Transform
@@ -31058,6 +31130,13 @@ entities:
       anchoring: True
     missingComponents:
     - ApcPowerReceiver
+- proto: SafetyDepositConsole
+  entities:
+  - uid: 409
+    components:
+    - type: Transform
+      parent: 1
+      pos: 5.5,-34.5
 - proto: Saw
   entities:
   - uid: 3815
@@ -31198,38 +31277,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 11.5,-41.5
-- proto: ShuttersWindowOpen
-  entities:
-  - uid: 3837
-    components:
-    - type: Transform
-      parent: 1
-      pos: -7.5,-29.5
-  - uid: 3838
-    components:
-    - type: Transform
-      parent: 1
-      pos: -5.5,-30.5
-  - uid: 3839
-    components:
-    - type: Transform
-      parent: 1
-      pos: -7.5,-28.5
-  - uid: 3840
-    components:
-    - type: Transform
-      parent: 1
-      pos: 12.5,-30.5
-  - uid: 3841
-    components:
-    - type: Transform
-      parent: 1
-      pos: 14.5,-29.5
-  - uid: 3842
-    components:
-    - type: Transform
-      parent: 1
-      pos: 14.5,-28.5
 - proto: ShuttleWindowDiagonalRadiant
   entities:
   - uid: 3843
@@ -31816,10 +31863,10 @@ entities:
       linkedPorts:
         61:
         - - Pressed
-          - DoorBolt
+          - Toggle
         62:
         - - Pressed
-          - DoorBolt
+          - Toggle
     - type: Fixtures
       fixtures: {}
   - uid: 3941
@@ -31845,6 +31892,18 @@ entities:
         3088:
         - - Pressed
           - Toggle
+        4501:
+        - - Pressed
+          - Toggle
+        4500:
+        - - Pressed
+          - Toggle
+        478:
+        - - Pressed
+          - Close
+        481:
+        - - Pressed
+          - Close
     - type: Fixtures
       fixtures: {}
   - uid: 3942
@@ -31871,12 +31930,12 @@ entities:
       pos: 11.499522,-29.316496
     - type: DeviceLinkSource
       linkedPorts:
-        60:
-        - - Pressed
-          - DoorBolt
         56:
         - - Pressed
-          - DoorBolt
+          - Toggle
+        60:
+        - - Pressed
+          - Toggle
     - type: Fixtures
       fixtures: {}
   - uid: 3944
@@ -31887,13 +31946,13 @@ entities:
       pos: 11.5,-29.5
     - type: DeviceLinkSource
       linkedPorts:
+        4503:
+        - - Pressed
+          - Toggle
+        4502:
+        - - Pressed
+          - Toggle
         3840:
-        - - Pressed
-          - Toggle
-        3841:
-        - - Pressed
-          - Toggle
-        3842:
         - - Pressed
           - Toggle
         3089:
@@ -31902,6 +31961,18 @@ entities:
         3087:
         - - Pressed
           - Toggle
+        3842:
+        - - Pressed
+          - Toggle
+        3841:
+        - - Pressed
+          - Toggle
+        482:
+        - - Pressed
+          - Close
+        483:
+        - - Pressed
+          - Close
     - type: Fixtures
       fixtures: {}
   - uid: 3945
@@ -32492,6 +32563,11 @@ entities:
     - type: Transform
       parent: 1
       pos: -7.5,-22.5
+  - uid: 3384
+    components:
+    - type: Transform
+      parent: 1
+      pos: -9.5,-23.5
 - proto: SMESBasic
   entities:
   - uid: 4000
@@ -34203,13 +34279,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 6.5,-10.5
-- proto: VendingMachineChemicals
-  entities:
-  - uid: 3384
-    components:
-    - type: Transform
-      parent: 1
-      pos: -9.5,-23.5
 - proto: VendingMachineCigs
   entities:
   - uid: 4264

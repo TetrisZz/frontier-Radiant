@@ -11,6 +11,16 @@
     sprite: Objects/Weapons/Guns/Battery/pulse_carbine.rsi
   - type: Clothing
     sprite: Objects/Weapons/Guns/Battery/pulse_carbine.rsi
+  - type: ShipSavingBlacklist # Radiant Sector
+  - type: Gun # Radiant Sector
+    selectedMode: SemiAuto # Radiant Sector
+    availableModes: # Radiant Sector
+    - FullAuto # Radiant Sector
+    - SemiAuto # Radiant Sector
+    minAngle: 1 # Radiant Sector
+    maxAngle: 2 # Radiant Sector
+    angleIncrease: 0.5 # Radiant Sector
+    angleDecay: 4 # Radiant Sector
   - type: Battery # 40 shots
 #    maxCharge: 3200 # Radiant_sector
 #    startingCharge: 3200 # Radiant_sector
@@ -85,6 +95,7 @@
     - FullAuto # Radiant Sector
   - type: NFWeaponDetails # Radiant Sector
     class: weapon-details-class-light-machine-gun # Radiant Sector
+    manufacturer: weapon-details-manufacturer-frontier-gunsmith-consortium # Radiant sector
   - type: HeldSpeedModifier
   - type: Item
     size: Ginormous

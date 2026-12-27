@@ -8,6 +8,10 @@
     colorOptions:
       - "#574DA1"
     blockHacking: true
+  - type: WarnOnCryoSleep # Radiant Sector ↓
+  - type: ShipyardSellCondition
+    preserveOnSale: true
+  - type: CargoSellBlacklist # Radiant Sector ↑
 
 - type: entity
   id: NFEnergyPickaxe

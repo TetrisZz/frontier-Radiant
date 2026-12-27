@@ -15609,14 +15609,14 @@ entities:
     - type: Transform
       pos: 3.584591,7.528165
       parent: 1
-- proto: SpawnDungeonLootArmoryGuns
+- proto: SpawnDungeonLootGunT1
   entities:
   - uid: 2210
     components:
     - type: Transform
       pos: 2.4044304,-18.54237
       parent: 1
-- proto: SpawnDungeonLootArmoryRare
+- proto: SpawnDungeonLootGunT3
   entities:
   - uid: 2211
     components:
@@ -15861,7 +15861,7 @@ entities:
     - type: Transform
       pos: 3.4087715,-27.510414
       parent: 1
-- proto: SpawnDungeonLootVaultGuns
+- proto: SpawnDungeonLootGunT2
   entities:
   - uid: 2253
     components:

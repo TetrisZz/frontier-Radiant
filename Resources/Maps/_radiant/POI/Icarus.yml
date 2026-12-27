@@ -4,7 +4,7 @@ meta:
   engineVersion: 283.1.5
   forkId: ""
   forkVersion: ""
-  time: 10/29/2026 17:03:03
+  time: 12/01/2026 08:10:56
   entityCount: 5663
 maps: []
 grids:
@@ -6574,6 +6574,21 @@ entities:
           volume: 2500
           moles:
           - 0
+          - 0
+          - 0
+          - 6666.982
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+        - temperature: 293.15
+          volume: 2500
+          moles:
+          - 0
           - 6666.982
           - 0
           - 0
@@ -6592,21 +6607,6 @@ entities:
           - 0
           - 0
           - 0
-          - 0
-          - 0
-          - 0
-          - 0
-          - 0
-          - 0
-          - 0
-          - 0
-        - temperature: 293.15
-          volume: 2500
-          moles:
-          - 0
-          - 0
-          - 0
-          - 6666.982
           - 0
           - 0
           - 0
@@ -7112,7 +7112,7 @@ entities:
             0: 61627
           2,-9:
             0: 35020
-            5: 512
+            3: 512
           0,-11:
             1: 8704
           0,-12:
@@ -7125,8 +7125,8 @@ entities:
             0: 65534
           1,-9:
             0: 17
-            3: 512
-            4: 2048
+            4: 512
+            5: 2048
           1,-13:
             0: 65535
           1,-11:
@@ -18378,9 +18378,7 @@ entities:
     - type: UseDelay
       delays:
         default:
-          startTime: 642107.9245581
           length: 1
-          endTime: 642108.9245581
         quickInsert:
           length: 0.5
         storage: {}
@@ -19174,7 +19172,7 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 11.5,-44.5
-- proto: ComputerTabletopResearchAndDevelopment
+- proto: ComputerTabletopResearchAndDevelopmentAcorp
   entities:
   - uid: 2196
     components:
@@ -30908,9 +30906,7 @@ entities:
     - type: UseDelay
       delays:
         default:
-          startTime: 0
           length: 1
-          endTime: 0
     - type: ContainerContainer
       containers:
         cell_slot: !type:ContainerSlot
@@ -33254,9 +33250,7 @@ entities:
     - type: UseDelay
       delays:
         default:
-          startTime: 74512.0921545
           length: 1
-          endTime: 63147.6704251
     - type: SolutionContainerManager
       solutions:
         food:
@@ -40502,11 +40496,6 @@ entities:
       pos: -0.5,24.5
 - proto: RandomVendingSnacks
   entities:
-  - uid: 5121
-    components:
-    - type: Transform
-      parent: 1
-      pos: 10.5,4.5
   - uid: 5122
     components:
     - type: Transform
@@ -40543,6 +40532,14 @@ entities:
       anchoring: True
     missingComponents:
     - ApcPowerReceiver
+- proto: SafetyDepositConsole
+  entities:
+  - uid: 4117
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 10.5,4.5
 - proto: SalvageTechFabCircuitboardNF
   entities:
   - uid: 2113
@@ -42391,6 +42388,11 @@ entities:
       pos: -8.5,39.5
 - proto: SmartFridgeRadiant
   entities:
+  - uid: 130
+    components:
+    - type: Transform
+      parent: 1
+      pos: 11.5,-0.5
   - uid: 2212
     components:
     - type: Transform
@@ -44472,13 +44474,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -5.5,24.5
-- proto: VendingMachineChemicals
-  entities:
-  - uid: 130
-    components:
-    - type: Transform
-      parent: 1
-      pos: 11.5,-0.5
 - proto: VendingMachineCigs
   entities:
   - uid: 5654

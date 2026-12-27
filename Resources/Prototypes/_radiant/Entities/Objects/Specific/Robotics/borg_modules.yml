@@ -39,6 +39,68 @@
   - type: BorgModuleIcon
     icon: { sprite: _radiant/Interface/Actions/actions_borg.rsi, state: radio }
 
+# r&d modules
+- type: entity
+  id: BorgModuleCreateBorg
+  parent: [ BaseBorgModuleScience, BaseProviderBorgModule ]
+  name: модуль сборки боргов
+  description: Модуль, который горшочек не вари.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Specific/Robotics/borgmodule.rsi
+    layers:
+    - state: science
+    - state: icon-create_borg
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: base-icon-inhand-left
+        color: "#FFAEB6"
+      - state: base-module-inhand-left
+        color: "#9C0DE1"
+      - state: base-part-inhand-left
+      - state: base-stripes-inhand-left
+        color: "#C3C3C3"
+      right:
+      - state: base-icon-inhand-right
+        color: "#FFAEB6"
+      - state: base-module-inhand-right
+        color: "#9C0DE1"
+      - state: base-part-inhand-right
+      - state: base-stripes-inhand-right
+        color: "#C3C3C3"
+  - type: ItemBorgModule
+    moduleId: CreateBorg
+    hands:
+    - item: Screwdriver
+    - hand:
+        emptyRepresentative: TorsoBorg
+        emptyLabel: Детали
+        whitelist:
+          components:
+          - Flash
+          tags:
+          - BorgHead
+          - BorgTorso
+          - BorgArm
+          - BorgLeg
+    - hand:
+        emptyRepresentative: BorgModuleMutation
+        emptyLabel: Модули
+        whitelist:
+          components:
+          - BorgModule
+    - hand:
+        emptyRepresentative: MMIFilled
+        emptyLabel: Мозг, батарея, чип
+        whitelist:
+          components:
+          - BorgBrain
+          - NFIDChip
+          - PowerCell
+  - type: BorgModuleIcon
+    icon: { sprite: _radiant/Interface/Actions/actions_borg.rsi, state: create-borg }
+
 # medical modules
 - type: entity
   id: BorgModuleSurgery
@@ -224,9 +286,6 @@
   name: отслеживающий модуль киборга
   description: Модуль, с помощью которого можно отслеживать ваши цели, убивать или защищать, вот в чем вопрос. Техническая деталь, дающая киборгам новые способности.
   components:
-  - type: Tag
-    tags:
-    - BorgModuleGeneric
   - type: Sprite
     layers:
     - state: mercenary

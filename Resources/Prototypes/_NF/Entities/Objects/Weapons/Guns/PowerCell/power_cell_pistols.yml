@@ -10,3 +10,13 @@
     sprite: Objects/Weapons/Guns/Battery/svalinn.rsi
   - type: Item
     sprite: Objects/Weapons/Guns/Battery/svalinn.rsi
+  - type: Gun # Radiant Sector start
+    minAngle: 1
+    maxAngle: 2
+    angleIncrease: 0.5
+    angleDecay: 4
+  - type: PowerCellSlot
+    cellSlotId: cell_slot
+  - type: HitscanBatteryAmmoProvider
+    proto: NFRedLightLaser # Frontier: RedLightLaser<NFRedLightLaser
+    fireCost: 60 # Frontier: 50<60  # Radiant Sector end

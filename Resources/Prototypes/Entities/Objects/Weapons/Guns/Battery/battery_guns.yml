@@ -61,9 +61,9 @@
     - SemiAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/laser.ogg
-  - type: HitscanBatteryAmmoProvider
-    proto: NFRedLightLaser # Frontier: RedLightLaser<NFRedLightLaser
-    fireCost: 60 # Frontier: 50<60
+#  - type: HitscanBatteryAmmoProvider
+#    proto: NFRedLightLaser # Frontier: RedLightLaser<NFRedLightLaser
+#    fireCost: 60 # Frontier: 50<60
   - type: ItemSlots
     slots:
       cell_slot:
@@ -75,8 +75,8 @@
           tags:
             - PowerCell
             - PowerCellSmall
-  - type: PowerCellSlot
-    cellSlotId: cell_slot
+#  - type: PowerCellSlot # Radiant Sector
+#    cellSlotId: cell_slot # Radiant Sector
   - type: Appearance
   - type: StaticPrice
     price: 500

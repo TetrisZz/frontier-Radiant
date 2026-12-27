@@ -73,6 +73,7 @@
   description: A combat medical cyborg. Has limited offensive potential, but makes more than up for it with its support capabilities.
   components:
     - type: Sprite
+      offset: 0, 0.25
       layers:
         - state: ascientist
         - state: ascientist_e
@@ -118,6 +119,7 @@
   description: A lean, mean killing machine with access to a variety of deadly modules.
   components:
     - type: Sprite
+      offset: 0, 0.25
       layers:
         - state: asec
         - state: asec_e
@@ -170,6 +172,7 @@
   description: A streamlined engineering cyborg, equipped with covert modules. Its chameleon projector lets it disguise itself as a Nanotrasen cyborg.
   components:
     - type: Sprite
+      offset: 0, 0.25
       layers:
         - state: ascrap
         - state: ascrap_e
@@ -261,6 +264,7 @@
   description: Он не назовет вам свои законы.
   components:
     - type: Sprite
+      offset: 0, 0.25
       layers:
         - state: acorp
         - state: acorp_e
@@ -494,6 +498,7 @@
       bodyState: mer
     - type: Sprite
       sprite: _radiant/Mobs/Silicon/chassis.rsi
+      offset: 0, 0.25
       layers:
         - state: mer
         - state: mer_e

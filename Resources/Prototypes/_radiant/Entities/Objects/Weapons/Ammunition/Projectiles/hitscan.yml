@@ -1,0 +1,15 @@
+- type: hitscan
+  id: RSOrangeLaser
+  damage:
+    types:
+      Heat: 18
+  muzzleFlash:
+    sprite: _radiant/Objects/Weapons/Guns/Projectiles/hitscan_orange.rsi
+    state: muzzle_laser
+  travelFlash:
+    sprite: _radiant/Objects/Weapons/Guns/Projectiles/hitscan_orange.rsi
+    state: beam
+  impactFlash:
+    sprite: _radiant/Objects/Weapons/Guns/Projectiles/hitscan_orange.rsi
+    state: impact_laser
+  fireStacks: 0.25

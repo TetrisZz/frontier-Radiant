@@ -11,6 +11,9 @@
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-0
       map: ["enum.GunVisualLayers.Mag"]
+  - type: NFWeaponDetails
+    class: weapon-details-class-pistol
+    manufacturer: weapon-details-manufacturer-frontier-gunsmith-consortium
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -51,7 +54,7 @@
   name: Ph-X
   id: PhX
   parent: [ NFBaseGunMeleeAttackLow, BaseItem ]
-  description: Инновационный прототип компактного оружия, выпускающий кинетические заряды которые генерируются спустя время. Неизвестно что сейчас он делает в ваших руках.
+  description: Инновационный прототип компактного оружия, выпускающий кинетические заряды которые генерируются спустя время, в обиходе получивший имя Псих. Неизвестно что сейчас он делает в ваших руках.
   components:
   - type: Sprite
     sprite: _radiant/Objects/Weapons/Guns/Pistols/self-loading.rsi

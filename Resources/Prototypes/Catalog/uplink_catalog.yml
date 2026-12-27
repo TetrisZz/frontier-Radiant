@@ -1656,7 +1656,8 @@
   discountDownTo:
     Telecrystal: 1
   cost:
-    Telecrystal: 3
+#    Telecrystal: 3
+    Telecrystal: 5 # Radiant Sector
   categories:
   - UplinkWearables
 
@@ -1771,7 +1772,7 @@
   productEntity: CrateCybersunJuggernautBundle
   cost:
 #    Telecrystal: 12 # Radiant Sector
-    Telecrystal: 15 # Radiant Sector
+    Telecrystal: 20 # Radiant Sector
   categories:
   - UplinkWearables
 #  conditions:

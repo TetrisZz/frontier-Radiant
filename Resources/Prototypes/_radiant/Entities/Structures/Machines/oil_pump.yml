@@ -32,7 +32,7 @@
         rotationsEnabled: false
         volume: 1
   - type: Sprite
-    noRot: true
+    noRot: false
     drawdepth: Mobs
     sprite: _radiant/Structures/Machines/oil_pump/32x32.rsi
     offset: 0,0.5

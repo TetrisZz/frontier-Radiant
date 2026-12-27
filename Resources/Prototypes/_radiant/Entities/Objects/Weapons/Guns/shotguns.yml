@@ -10,6 +10,9 @@
     sprite: _radiant/Objects/Weapons/Guns/Shotguns/Adjutant.rsi
   - type: Item
     sprite: _radiant/Objects/Weapons/Guns/Shotguns/Adjutant.rsi
+  - type: NFWeaponDetails
+    class: weapon-details-class-shotgun
+    manufacturer: weapon-details-manufacturer-acorp
   - type: Gun
     fireRate: 1.4
   - type: BallisticAmmoProvider
@@ -44,7 +47,7 @@
       tags:
       - ShellShotgun
     capacity: 5
-    proto: NFShellShotgunBuckshot
+    proto: null
     soundInsert:
       path: /Audio/_radiant/Weapons/MagIn/Load-1.ogg
       params:

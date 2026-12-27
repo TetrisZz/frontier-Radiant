@@ -82,7 +82,9 @@
       amount: 2
     - id: ClothingHeadHelmetRiot
       amount: 2
-    - id: NFWeaponShotgunEnforcerLessLethal # Frontier: WeaponEnforcerRubber<NFWeaponShotgunEnforcerLessLethal
+#    - id: NFWeaponShotgunEnforcerLessLethal # Frontier: WeaponEnforcerRubber<NFWeaponShotgunEnforcerLessLethal
+#      amount: 2
+    - id: WeaponShotgunPatron # Radiant Sector
       amount: 2
     - id: NFAmmunitionBoxShellShotgunBeanbag # Frontier: BoxBeanbag<NFAmmunitionBoxShellShotgunBeanbag
       amount: 2

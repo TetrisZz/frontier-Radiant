@@ -74,6 +74,9 @@
     sprite: Clothing/Shoes/Boots/magboots-science.rsi
   - type: Clothing
     sprite: Clothing/Shoes/Boots/magboots-science.rsi
+  - type: ClothingSpeedModifier # Radiant Sector
+    walkModifier: 0.9 # Radiant Sector
+    sprintModifier: 0.9 # Radiant Sector
 
 - type: entity
   parent: ClothingShoesBootsMagBase

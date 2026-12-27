@@ -114,6 +114,7 @@
   - type: Tag
     tags:
     - Truncheon
+    - ScannerGateReaction # Radiant Sector
   - type: Clothing
     sprite: Objects/Weapons/Melee/truncheon.rsi
     quickEquip: false
@@ -166,7 +167,8 @@
       size: Small
       sprite: Objects/Weapons/Melee/flash.rsi
     - type: UseDelay
-      delay: 4 # has to be the same as the FlashingTime datafield in FlashComponent
+#      delay: 4 # has to be the same as the FlashingTime datafield in FlashComponent
+      delay: 2 # Radiant Sector
     - type: UseDelayOnMeleeHit
     - type: StaticPrice
       price: 40

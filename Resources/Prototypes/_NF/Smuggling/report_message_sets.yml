@@ -29,8 +29,8 @@
   - prob: 0.666 # Radiant sector
 #    minDelay: 14 # Radiant sector
 #    maxDelay: 16 # Radiant sector
-    minDelay: 12 # Radiant sector
-    maxDelay: 14 # Radiant sector
+    minDelay: 6 # Radiant sector
+    maxDelay: 12 # Radiant sector
     messages:
     - type: PodLocation
       message: smuggling-report-pirate

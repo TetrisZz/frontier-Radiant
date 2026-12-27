@@ -182,10 +182,12 @@ public sealed partial class LibraryConsoleMenu : FancyWindow
         _selectedBookIndex = -1;
 
         var query = SearchEdit.Text.Trim();
+        var hasIdQuery = int.TryParse(query, out var searchedId);
 
         var filtered = string.IsNullOrEmpty(query)
             ? _allBooks
             : _allBooks.FindAll(b =>
+                (hasIdQuery && b.Id == searchedId) ||
                 b.Title.Contains(
                     query, StringComparison.OrdinalIgnoreCase) ||
                 b.Author.Contains(
@@ -202,7 +204,7 @@ public sealed partial class LibraryConsoleMenu : FancyWindow
 
         foreach (var book in filtered)
         {
-            BookList.AddItem($"{book.Title} — {book.Author}");
+            BookList.AddItem($"#{book.Id} — {book.Title} — {book.Author}");
             _bookIds.Add(book.Id);
         }
 

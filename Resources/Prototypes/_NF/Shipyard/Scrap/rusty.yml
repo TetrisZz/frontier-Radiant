@@ -26,7 +26,7 @@
   minPlayers: 0
   stations:
     Rusty:
-      stationProto: StandardFrontierVessel
+      stationProto: StandardFrontierExpeditionVessel # Radiant Sector
       components:
         - type: StationNameSetup
           mapNameTemplate: 'Rusty {1}'

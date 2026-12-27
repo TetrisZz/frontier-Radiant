@@ -17,20 +17,28 @@
   - BorgModuleInflatable
   - BorgModuleArtifact
   - BorgModuleAnomaly
-  - BorgModuleBureaucracy #Frontier
+#  - BorgModuleBureaucracy #Frontier # Radiant Sector
   - BorgModuleJetpack # Frontier
 
   radioChannels:
   - Science
 
   # Visual
-  inventoryTemplateId: borgShort
+  inventoryTemplateId: borgTall # Radiant Sector borgShort - borgTall
   spriteBodyState: dullahansci
   spriteHasMindState: dullahansci_e
   spriteNoMindState: dullahansci_e_r
   spriteToggleLightState: dullahansci_l
 
-  addComponents: #Radiant Sector
+  addComponents: # Radiant Sector
+  - type: ContainerFill
+    containers:
+      borg_module:
+      - BorgModuleCreateBorg
+  - type: LockingWhitelist
+    blacklist:
+      components:
+      - RoboticsConsole
   - type: Strap
     buckleOnInteractHand: False
     position: Stand
@@ -66,7 +74,7 @@
   - BorgModuleConstruction
 #  - BorgModuleRCDShipyard # Frontier: RCD<RCDShipyard #Radiant Sector
 #  - BorgModuleCable #Radiant Sector
-  - BorgModuleBureaucracy #Frontier
+#  - BorgModuleBureaucracy #Frontier # Radiant Sector
   - BorgModuleJetpack # Frontier
 
   radioChannels:
@@ -91,7 +99,7 @@
       - BorgModuleCable
 
   # Visual
-  inventoryTemplateId: borgShort
+  inventoryTemplateId: borgTall # Radiant Sector borgShort - borgTall
   spriteBodyState: engineer
   spriteHasMindState: engineer_e
   spriteNoMindState: engineer_e_r
@@ -127,7 +135,7 @@
   - BorgModuleMining
   - BorgModuleTraversal
   - BorgModuleAppraisal
-  - BorgModuleBureaucracy #Frontier
+#  - BorgModuleBureaucracy #Frontier # Radiant Sector
   - BorgModuleJetpack # Frontier
 
   radioChannels:
@@ -180,7 +188,7 @@
   - BorgModuleTool
   - BorgModuleCleaning
   - BorgModuleCustodial
-  - BorgModuleBureaucracy #Frontier
+#  - BorgModuleBureaucracy #Frontier # Radiant Sector
   - BorgModuleJetpack # Frontier
 
   radioChannels:
@@ -196,7 +204,7 @@
     voice: Amina
 
   # Visual
-  inventoryTemplateId: borgShort
+  inventoryTemplateId: borgTall # Radiant Sector borgShort - borgTall
   spriteBodyState: janitor
   spriteBodyMovementState: janitor_moving
   spriteHasMindState: janitor_e
@@ -236,7 +244,7 @@
   - BorgModuleSurgery
   # - BorgModuleAdvancedTreatment # Frontier
   # - BorgModuleDefibrillator # Frontier
-  - BorgModuleBureaucracy #Frontier
+#  - BorgModuleBureaucracy #Frontier # Radiant Sector
   - BorgModuleJetpack # Frontier
 
   radioChannels:
@@ -261,7 +269,7 @@
       - BorgModuleChemical
 
   # Visual
-  inventoryTemplateId: borgDutch
+  inventoryTemplateId: borgTall # Radiant Sector borgDutch - borgTall
   spriteBodyState: medical
   spriteBodyMovementState: medical_moving
   spriteHasMindState: medical_e
@@ -303,7 +311,7 @@
   - BorgModuleHarvesting
   - BorgModuleNFService # Frontier
   - BorgModuleChef # Frontier
-  - BorgModuleBureaucracy # Frontier: FIXME - stacked as hell, moved in for consistency with other borgs installed order
+#  - BorgModuleBureaucracy # Frontier: FIXME - stacked as hell, moved in for consistency with other borgs installed order
   - BorgModuleJetpack # Frontier
 
   radioChannels:

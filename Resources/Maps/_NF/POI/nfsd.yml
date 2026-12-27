@@ -4,8 +4,8 @@ meta:
   engineVersion: 283.1.5
   forkId: ""
   forkVersion: ""
-  time: 10/28/2026 22:03:10
-  entityCount: 5321
+  time: 12/01/2026 07:11:09
+  entityCount: 5322
 maps: []
 grids:
 - 1
@@ -4151,15 +4151,15 @@ entities:
       pos: -24.5,10.5
 - proto: ActionToggleLight
   entities:
-  - uid: 5
+  - uid: 1586
     mapInit: true
     paused: true
     components:
     - type: Transform
-      parent: 4
+      parent: 3638
     - type: Action
       originalIconColor: '#FFFFFFFF'
-      container: 4
+      container: 3638
 - proto: AirAlarm
   entities:
   - uid: 6
@@ -6269,6 +6269,24 @@ entities:
     - type: Transform
       parent: 1
       pos: 6.5,5.5
+- proto: BaseComputerLibrary
+  entities:
+  - uid: 4
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 0.5,8.5
+  - uid: 5094
+    components:
+    - type: Transform
+      parent: 1
+      pos: 6.5,22.5
+  - uid: 5140
+    components:
+    - type: Transform
+      parent: 1
+      pos: -1.5,22.5
 - proto: Bed
   entities:
   - uid: 272
@@ -6614,12 +6632,12 @@ entities:
     components:
     - type: Transform
       parent: 1
-      pos: -1.8022125,22.60555
+      pos: -0.3457222,21.97487
   - uid: 5034
     components:
     - type: Transform
       parent: 1
-      pos: 6.880533,22.523745
+      pos: 5.4673724,21.960981
 - proto: BoxFolderNavyForms
   entities:
   - uid: 324
@@ -14822,6 +14840,11 @@ entities:
       pos: -36.5,17.5
 - proto: filingCabinetRandom
   entities:
+  - uid: 5
+    components:
+    - type: Transform
+      parent: 1
+      pos: -2.30616,8.5
   - uid: 1584
     components:
     - type: Transform
@@ -14832,11 +14855,11 @@ entities:
     - type: Transform
       parent: 1
       pos: -13.75,15.5
-  - uid: 1586
+  - uid: 5291
     components:
     - type: Transform
       parent: 1
-      pos: 0.75,8.5
+      pos: -2.30616,8.5
 - proto: FireAlarm
   entities:
   - uid: 1587
@@ -27730,28 +27753,32 @@ entities:
       pos: -37.5,20.5
 - proto: HandheldSecurityMonitor
   entities:
+  - uid: 3962
+    components:
+    - type: Transform
+      parent: 1583
+    - type: Physics
+      canCollide: False
   - uid: 5290
     components:
     - type: Transform
-      parent: 1
-      pos: 5.5808954,22.154924
-  - uid: 5291
-    components:
-    - type: Transform
-      parent: 1
-      pos: -0.6314187,22.154924
+      parent: 1573
+    - type: Physics
+      canCollide: False
 - proto: HandheldStationMap
   entities:
-  - uid: 5285
+  - uid: 4553
     components:
     - type: Transform
-      parent: 1
-      pos: -0.72870016,22.452662
+      parent: 1583
+    - type: Physics
+      canCollide: False
   - uid: 5286
     components:
     - type: Transform
-      parent: 1
-      pos: 5.7670746,22.393196
+      parent: 1573
+    - type: Physics
+      canCollide: False
 - proto: HighSecArmoryLocked
   entities:
   - uid: 3146
@@ -27961,13 +27988,13 @@ entities:
       pos: 19.5,27.5
 - proto: LampGold
   entities:
-  - uid: 4
+  - uid: 3638
     components:
     - type: Transform
       parent: 1
-      pos: 1.559165,8.607252
+      pos: -3.361349,3.5238326
     - type: HandheldLight
-      toggleActionEntity: 5
+      toggleActionEntity: 1586
     - type: ContainerContainer
       containers:
         cell_slot: !type:ContainerSlot
@@ -27976,18 +28003,12 @@ entities:
           occludes: True
         actions: !type:Container
           ents:
-          - 5
+          - 1586
           showEnts: False
           occludes: True
     - type: Physics
       canCollide: True
     - type: ActionsContainer
-  - uid: 3638
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: -2.9149132,4.1948037
 - proto: LampInterrogator
   entities:
   - uid: 3172
@@ -28357,11 +28378,11 @@ entities:
       pos: 7.5,21.5
 - proto: LockerNfsdSilver
   entities:
-  - uid: 3206
+  - uid: 2928
     components:
     - type: Transform
       parent: 1
-      pos: -2.25,8.5
+      pos: -2.750604,8.5
 - proto: LockerNfsdSilverDetectiveFilled
   entities:
   - uid: 3207
@@ -28763,6 +28784,20 @@ entities:
     - type: Transform
       parent: 1
       pos: -9.72629,7.4475923
+- proto: NFPoweredSmallLightShielded
+  entities:
+  - uid: 3128
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -12.5,9.5
+  - uid: 3206
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: -23.5,9.5
 - proto: NFPrisonerClosetWallOrangeFilled
   entities:
   - uid: 3259
@@ -29022,6 +29057,14 @@ entities:
       releaseValve: True
     - type: Lock
       locked: False
+- proto: PaperBin10
+  entities:
+  - uid: 2933
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 3.5,3.5
 - proto: PaperBin20
   entities:
   - uid: 1621
@@ -29057,12 +29100,12 @@ entities:
     - type: Transform
       parent: 1
       pos: -38.5,12.5
-  - uid: 5140
+  - uid: 5322
     components:
     - type: Transform
       parent: 1
-      rot: 3.141592653589793 rad
-      pos: 3.5,3.5
+      rot: -1.5707963267948966 rad
+      pos: 1.5,8.5
 - proto: PaperWrittenNavyDutyLog
   entities:
   - uid: 4793
@@ -31129,12 +31172,6 @@ entities:
       pos: 21.5,29.5
 - proto: PoweredSmallLight
   entities:
-  - uid: 2928
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: -23.5,9.5
   - uid: 3547
     components:
     - type: Transform
@@ -31229,12 +31266,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 4.5,30.5
-  - uid: 5094
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -12.5,9.5
   - uid: 5139
     components:
     - type: Transform
@@ -31301,11 +31332,43 @@ entities:
     - type: Transform
       parent: 1
       pos: 7.5,17.5
+    - type: Storage
+      storedItems:
+        5286:
+          position: 0,0
+          _rotation: South
+        5290:
+          position: 1,0
+          _rotation: South
+    - type: ContainerContainer
+      containers:
+        storagebase: !type:Container
+          ents:
+          - 5286
+          - 5290
+          showEnts: False
+          occludes: True
   - uid: 1583
     components:
     - type: Transform
       parent: 1
       pos: -1.5,17.5
+    - type: Storage
+      storedItems:
+        3962:
+          position: 0,0
+          _rotation: South
+        4553:
+          position: 1,0
+          _rotation: South
+    - type: ContainerContainer
+      containers:
+        storagebase: !type:Container
+          ents:
+          - 3962
+          - 4553
+          showEnts: False
+          occludes: True
 - proto: RadiantIVDrip
   entities:
   - uid: 5317
@@ -32739,6 +32802,13 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -12.5,22.5
+- proto: SmartFridgeRadiant
+  entities:
+  - uid: 3998
+    components:
+    - type: Transform
+      parent: 1
+      pos: 22.5,27.5
 - proto: SMESBasic
   entities:
   - uid: 3799
@@ -34325,24 +34395,12 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 7.5,22.5
-  - uid: 2933
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 6.5,22.5
   - uid: 3027
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 5.5,22.5
-  - uid: 3128
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: -1.5,22.5
   - uid: 3197
     components:
     - type: Transform
@@ -34388,11 +34446,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 2.5,8.5
-  - uid: 3962
-    components:
-    - type: Transform
-      parent: 1
-      pos: 1.5,8.5
   - uid: 3963
     components:
     - type: Transform
@@ -34410,6 +34463,12 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: -9.5,14.5
+  - uid: 5285
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 1.5,8.5
 - proto: TargetClown
   entities:
   - uid: 3966
@@ -34763,13 +34822,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -1.5,-1.5
-- proto: VendingMachineChemicals
-  entities:
-  - uid: 3998
-    components:
-    - type: Transform
-      parent: 1
-      pos: 22.5,27.5
 - proto: VendingMachineCiviMedPlus
   entities:
   - uid: 3999
@@ -38490,13 +38542,6 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 12.5,34.5
-- proto: WardrobeFormal
-  entities:
-  - uid: 4553
-    components:
-    - type: Transform
-      parent: 1
-      pos: -2.75,8.5
 - proto: WarningN2
   entities:
   - uid: 4554

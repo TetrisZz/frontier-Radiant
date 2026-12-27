@@ -11,7 +11,7 @@
 - type: vessel
   id: Scorobey
   parent: BaseVessel
-  canSave: false
+  canSave: true
   name: ACORP Скарабей
   description: Мелкий экспедиционный шаттл.
   price: 50000

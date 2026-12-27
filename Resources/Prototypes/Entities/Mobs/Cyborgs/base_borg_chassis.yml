@@ -355,6 +355,7 @@
   components:
   - type: Sprite
     sprite: _radiant/Mobs/Silicon/chassis.rsi #Radiant Sector
+    offset: 0, 0.25
   - type: NpcFactionMember
     factions:
     - Syndicate
@@ -402,6 +403,7 @@
   components:
   - type: Sprite
     sprite: _radiant/Mobs/Silicon/chassis.rsi #Radiant Sector
+    offset: 0, 0.25
   - type: NpcFactionMember
     factions:
     - NanoTrasen #The seemingly best fit. It was a regular NT cyborg once, after all.
