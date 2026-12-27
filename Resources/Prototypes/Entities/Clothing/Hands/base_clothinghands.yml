@@ -71,7 +71,9 @@
   id: RingBase
   components:
   - type: Clothing
-    slots: [ gloves, neck ]
+    slots: [ gloves, neck, accessory ]
+    sprite: _radiant/Clothing/Multiple/accessories.rsi
+    equippedState: ring-equipped
   - type: Sprite
     sprite: Clothing/Hands/Rings/basic.rsi
   - type: Appearance
@@ -86,6 +88,9 @@
   abstract: true
   id: GoldRingBase
   components:
+  - type: Clothing
+    slots: [ gloves, neck, accessory ]
+    equippedState: gold-equipped
   - type: StaticPrice
     price: 300
   - type: Engraveable # Frontier - base rings may not be metallic
@@ -96,6 +101,9 @@
   name: silver ring
   description: Looks slightly less valuable than a gold one.
   components:
+  - type: Clothing
+    slots: [ gloves, neck, accessory ]
+    equippedState: silver-equipped
   - type: StaticPrice
     price: 275
   - type: Engraveable # Frontier - base rings may not be metallic

@@ -184,3 +184,13 @@
   - type: Rehydratable
     possibleSpawns:
     - MobFox
+
+- type: entity
+  parent: MonkeyCube
+  id: TurkeyCube
+  name: turkey cube
+  components:
+  - type: Rehydratable
+    possibleSpawns:
+    - MobTurkey
+    - MobTurkeyHen

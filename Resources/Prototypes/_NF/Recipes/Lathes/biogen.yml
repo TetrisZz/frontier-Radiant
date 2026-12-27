@@ -116,6 +116,11 @@
 #region Cubes
 
 - type: latheRecipe
+  id: NFBioGenTurkeyCube
+  result: TurkeyCube
+  parent: BaseCubeRecipe
+
+- type: latheRecipe
   id: NFBioGenChickenCube
   result: ChickenCube
   parent: BaseCubeRecipe

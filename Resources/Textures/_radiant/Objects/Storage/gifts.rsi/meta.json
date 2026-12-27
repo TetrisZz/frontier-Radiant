@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from BlueMoon-Station, adapted for SS14.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "giftdeliverybox"
+    },
+    {
+      "name": "giftdeliverycrate"
+    },
+    {
+      "name": "giftdeliverycloset"
+    },
+    {
+      "name": "giftdeliverypackage5"
+    },
+    {
+      "name": "giftdeliverypackage4"
+    },
+    {
+      "name": "giftdeliverypackage3"
+    },
+    {
+      "name": "giftdeliverypackage2"
+    },
+    {
+      "name": "giftdeliverypackage1"
+    }
+  ]
+}

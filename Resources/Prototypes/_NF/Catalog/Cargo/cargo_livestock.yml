@@ -19,3 +19,253 @@
   cost: 2000
   category: cargoproduct-category-name-livestock
   group: market
+
+- type: cargoProduct
+  id: LivestockEmotionalSupportCat
+  icon:
+    sprite: Mobs/Pets/cat.rsi
+    state: cat
+  product: CrateEmotionalSupportCat
+  cost: 1000
+  category: cargoproduct-category-name-livestock
+  group: market
+
+- type: cargoProduct
+  id: LivestockEmotionalSupportKitten
+  icon:
+    sprite: Mobs/Pets/cat.rsi
+    state: kitten
+  product: CrateEmotionalSupportKitten
+  cost: 1000
+  category: cargoproduct-category-name-livestock
+  group: market
+
+- type: cargoProduct
+  id: LivestockEmotionalSupportCalicoCat
+  icon:
+    sprite: Mobs/Pets/cat.rsi
+    state: cat
+  product: CrateEmotionalSupportCalicoCat
+  cost: 1000
+  category: cargoproduct-category-name-livestock
+  group: market
+
+- type: cargoProduct
+  id: LivestockEmotionalSupportCaracalCat
+  icon:
+    sprite: Mobs/Pets/caracal.rsi
+    state: caracal
+  product: CrateEmotionalSupportCaracalCat
+  cost: 1000
+  category: cargoproduct-category-name-livestock
+  group: market
+
+- type: cargoProduct
+  id: LivestockEmotionalSupportBingusCat
+  icon:
+    sprite: Mobs/Pets/bingus.rsi
+    state: bingus
+  product: CrateEmotionalSupportBingusCat
+  cost: 1000
+  category: cargoproduct-category-name-livestock
+  group: market
+
+- type: cargoProduct
+  id: LivestockEmotionalSupportSpaceCat
+  icon:
+    sprite: Mobs/Pets/cat.rsi
+    state: spacecat
+  product: CrateEmotionalSupportSpaceCat
+  cost: 1000
+  category: cargoproduct-category-name-livestock
+  group: market
+
+- type: cargoProduct
+  id: LivestockEmotionalSupportCorgi
+  icon:
+    sprite: Mobs/Pets/corgi.rsi
+    state: corgi
+  product: CrateEmotionalSupportCorgi
+  cost: 1000
+  category: cargoproduct-category-name-livestock
+  group: market
+
+- type: cargoProduct
+  id: LivestockEmotionalSupportCorgiPuppy
+  icon:
+    sprite: Mobs/Pets/corgi.rsi
+    state: puppy
+  product: CrateEmotionalSupportCorgiPuppy
+  cost: 1000
+  category: cargoproduct-category-name-livestock
+  group: market
+
+- type: cargoProduct
+  id: LivestockEmotionalSupportPug
+  icon:
+    sprite: Mobs/Pets/mcgriff.rsi
+    state: mcgriff
+  product: CrateEmotionalSupportPug
+  cost: 1000
+  category: cargoproduct-category-name-livestock
+  group: market
+
+- type: cargoProduct
+  id: LivestockEmotionalSupportChicken
+  icon:
+    sprite: Mobs/Animals/chicken.rsi
+    state: chicken-0
+  product: CrateEmotionalSupportChicken
+  cost: 1000
+  category: cargoproduct-category-name-livestock
+  group: market
+
+- type: cargoProduct
+  id: LivestockEmotionalSupportFox
+  icon:
+    sprite: Mobs/Animals/fox.rsi
+    state: fox
+  product: CrateEmotionalSupportFox
+  cost: 1000
+  category: cargoproduct-category-name-livestock
+  group: market
+
+- type: cargoProduct
+  id: LivestockEmotionalSupportOpossum
+  icon:
+    sprite: Mobs/Animals/possum.rsi
+    state: possum
+  product: CrateEmotionalSupportOpossum
+  cost: 1000
+  category: cargoproduct-category-name-livestock
+  group: market
+
+- type: cargoProduct
+  id: LivestockEmotionalSupportRaccoon
+  icon:
+    sprite: Mobs/Animals/raccoon.rsi
+    state: raccoon
+  product: CrateEmotionalSupportRaccoon
+  cost: 1000
+  category: cargoproduct-category-name-livestock
+  group: market
+
+- type: cargoProduct
+  id: LivestockEmotionalSupportHamster
+  icon:
+    sprite: Mobs/Animals/hamster.rsi
+    state: hamster-0
+  product: CrateEmotionalSupportHamster
+  cost: 1000
+  category: cargoproduct-category-name-livestock
+  group: market
+
+- type: cargoProduct
+  id: LivestockEmotionalSupportParrot
+  icon:
+    sprite: Mobs/Animals/parrot/parrot.rsi
+    state: parrot
+  product: CrateEmotionalSupportParrot
+  cost: 1000
+  category: cargoproduct-category-name-livestock
+  group: market
+
+- type: cargoProduct
+  id: LivestockEmotionalSupportMouse
+  icon:
+    sprite: _NF/Mobs/Pets/mouse.rsi
+    state: mouse-3
+  product: CrateEmotionalSupportMouse
+  cost: 1000
+  category: cargoproduct-category-name-livestock
+  group: market
+
+- type: cargoProduct
+  id: LivestockEmotionalSupportJuda
+  icon:
+    sprite: _radiant/Mobs/Pets/juda.rsi
+    state: juda
+  product: CrateEmotionalSupportJuda
+  cost: 1000
+  category: cargoproduct-category-name-livestock
+  group: market
+
+- type: cargoProduct
+  id: LivestockPetPibbleBlack
+  icon:
+    sprite: _NF/Mobs/Pets/dogs.rsi
+    state: pibbleblack
+  product: CratePetPibbleBlack
+  cost: 1000
+  category: cargoproduct-category-name-livestock
+  group: market
+
+- type: cargoProduct
+  id: LivestockPetPibbleBrown
+  icon:
+    sprite: _NF/Mobs/Pets/dogs.rsi
+    state: pibblebrown
+  product: CratePetPibbleBrown
+  cost: 1000
+  category: cargoproduct-category-name-livestock
+  group: market
+
+- type: cargoProduct
+  id: LivestockPetPibbleCoffee
+  icon:
+    sprite: _NF/Mobs/Pets/dogs.rsi
+    state: pibblecoffee
+  product: CratePetPibbleCoffee
+  cost: 1000
+  category: cargoproduct-category-name-livestock
+  group: market
+
+- type: cargoProduct
+  id: LivestockPetPibbleDarkBrown
+  icon:
+    sprite: _NF/Mobs/Pets/dogs.rsi
+    state: pibbledarkbrown
+  product: CratePetPibbleDarkBrown
+  cost: 1000
+  category: cargoproduct-category-name-livestock
+  group: market
+
+- type: cargoProduct
+  id: LivestockPetPibbleFawn
+  icon:
+    sprite: _NF/Mobs/Pets/dogs.rsi
+    state: pibblefawn
+  product: CratePetPibbleFawn
+  cost: 1000
+  category: cargoproduct-category-name-livestock
+  group: market
+
+- type: cargoProduct
+  id: LivestockPetPibbleGrey
+  icon:
+    sprite: _NF/Mobs/Pets/dogs.rsi
+    state: pibblegrey
+  product: CratePetPibbleGrey
+  cost: 1000
+  category: cargoproduct-category-name-livestock
+  group: market
+
+- type: cargoProduct
+  id: LivestockPetPibbleSusieQ
+  icon:
+    sprite: _NF/Mobs/Pets/dogs.rsi
+    state: pibblesusieq
+  product: CratePetPibbleSusieQ
+  cost: 1000
+  category: cargoproduct-category-name-livestock
+  group: market
+
+- type: cargoProduct
+  id: LivestockPetPibbleWhite
+  icon:
+    sprite: _NF/Mobs/Pets/dogs.rsi
+    state: pibblewhite
+  product: CratePetPibbleWhite
+  cost: 1000
+  category: cargoproduct-category-name-livestock
+  group: market

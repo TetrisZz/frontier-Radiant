@@ -184,6 +184,7 @@ public abstract class ClothingSystem : EntitySystem
 
         clothing.ClothingVisuals = otherClothing.ClothingVisuals;
         clothing.EquippedPrefix = otherClothing.EquippedPrefix;
+        clothing.EquippedState = otherClothing.EquippedState;
         clothing.RsiPath = otherClothing.RsiPath;
 
         _itemSys.VisualsChanged(uid);

@@ -1085,3 +1085,12 @@
         - TabletopMachineLayer
   - type: VendingMachine
     pack: DEBUGVendingMachineInventoryAmmoBoxes
+
+- type: entity
+  parent: VendingMachineCuddlyCritterVend
+  id: VendingMachineTradeMallPets
+  name: Pet adoption kiosk
+  description: Choose a pet and take it home in a carrier.
+  components:
+  - type: VendingMachine
+    pack: TradeMallPetsInventory

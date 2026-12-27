@@ -5,3 +5,19 @@
   targetNode: NFPresentBoxNode
   category: construction-category-storage
   objectType: Item
+
+- type: construction
+  id: GiftBox
+  graph: GiftBox
+  startNode: start
+  targetNode: box
+  category: construction-category-storage
+  objectType: Item
+
+- type: construction
+  id: GiftCrate
+  graph: GiftBox
+  startNode: start
+  targetNode: crate
+  category: construction-category-storage
+  objectType: Item

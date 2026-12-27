@@ -56,3 +56,29 @@
     useSound: *YuchiSound
   - type: Item
     size: Small
+
+- type: entity
+  id: PlushieSnowLeopard
+  parent: BasePlushie
+  name: snow leopard plushie
+  description: A soft snow leopard with a fluffy tail.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Fun/Plushies/wildlife.rsi
+    state: snow_leopard
+  - type: StaticPrice
+    price: 5
+    vendPrice: 350
+
+- type: entity
+  id: PlushieBlackFoxRadiant
+  parent: BasePlushie
+  name: black fox plushie
+  description: A soft black fox with a fluffy tail.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Fun/Plushies/wildlife.rsi
+    state: black_fox
+  - type: StaticPrice
+    price: 5
+    vendPrice: 350

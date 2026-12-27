@@ -121,7 +121,7 @@ public abstract class ItemSlotUIContainer<T> : GridContainer, IItemslotUIContain
     public virtual void RemoveButton(T button)
     {
         RemoveButtonFromDict(button);
-        Children.Remove(button);
+        button.Orphan();
         button.Dispose();
     }
 

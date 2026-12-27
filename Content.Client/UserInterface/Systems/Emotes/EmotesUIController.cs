@@ -2,6 +2,7 @@ using Content.Client.Gameplay;
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Chat;
 using Content.Shared.Chat.Prototypes;
+using Content.Shared.Emoting;
 using Content.Shared.Input;
 using Content.Shared.Speech;
 using Content.Shared.Whitelist;
@@ -136,6 +137,7 @@ public sealed class EmotesUIController : UIController, IOnStateChanged<GameplayS
     private IEnumerable<RadialMenuOptionBase> ConvertToButtons(IEnumerable<EmotePrototype> emotePrototypes)
     {
         var whitelistSystem = EntitySystemManager.GetEntitySystem<EntityWhitelistSystem>();
+        var emoteSystem = EntitySystemManager.GetEntitySystem<EmoteSystem>();
         var player = _playerManager.LocalSession?.AttachedEntity;
 
         Dictionary<EmoteCategory, List<RadialMenuOptionBase>> emotesByCategory = new();
@@ -148,6 +150,7 @@ public sealed class EmotesUIController : UIController, IOnStateChanged<GameplayS
             if (emote.Category == EmoteCategory.Invalid
                 || emote.ChatTriggers.Count == 0
                 || !(player.HasValue && whitelistSystem.IsWhitelistPassOrNull(emote.Whitelist, player.Value))
+                || !emoteSystem.AllowedByPreferences(player.Value, emote.ID)
                 || whitelistSystem.IsBlacklistPass(emote.Blacklist, player.Value))
                 continue;
 

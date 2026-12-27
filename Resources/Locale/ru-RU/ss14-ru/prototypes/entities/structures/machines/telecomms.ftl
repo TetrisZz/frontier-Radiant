@@ -27,3 +27,15 @@ ent-TelecomServerFilledService = { ent-TelecomServer }
 ent-TelecomServerFilledCommand = { ent-TelecomServer }
     .suffix = Командование
     .desc = { ent-TelecomServer.desc }
+
+ent-NFTelecomServerFilled = { ent-TelecomServer }
+    .desc = { ent-TelecomServer.desc }
+    .suffix = Все каналы
+
+ent-TelecomServerFilledNfsd = { ent-TelecomServer }
+    .desc = { ent-TelecomServer.desc }
+    .suffix = Шаттл, ДШФ
+
+ent-TelecomServerFilledSeparatist = { ent-TelecomServer }
+    .desc = { ent-TelecomServer.desc }
+    .suffix = Сепаратисты

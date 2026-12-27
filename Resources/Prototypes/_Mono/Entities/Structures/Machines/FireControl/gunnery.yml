@@ -36,6 +36,8 @@
   name: gunnery control console
   description: Interfaces with the gunnery control server to operate ship weapons.
   components:
+  - type: Computer
+    board: GunneryComputerCircuitboard
   - type: Sprite
     sprite: _radiant/Structures/Machines/computers.rsi
     layers:
@@ -68,6 +70,9 @@
   parent: [BaseStructureComputerTabletop, ComputerGunneryConsole]
   id: ComputerTabletopComputerGunneryConsole
   components:
+  - type: Construction
+    graph: ComputerTabletop
+    node: tabletop computer
   - type: Sprite
     drawdepth: SmallObjects
     layers:

@@ -91,6 +91,8 @@
       - map: ["enum.HumanoidVisualLayers.LHand"]
       - map: ["enum.HumanoidVisualLayers.RHand"]
       - map: [ "gloves" ]
+      - map: [ "accessory1" ]
+      - map: [ "accessory2" ]
       - map: [ "shoes" ]
       - map: [ "outerClothing" ]  #radiant_sector
       - map: [ "belt" ]

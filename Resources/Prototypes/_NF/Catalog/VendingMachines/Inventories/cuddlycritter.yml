@@ -10,6 +10,8 @@
     PlushieVox: 3
     PlushieRouny: 3
     PlushieMoth: 3
+    PlushieSnowLeopard: 3
+    PlushieBlackFoxRadiant: 3
     PlushieMoffsician: 3
     PlushieMoffbar: 3
     PlushieHarpy: 3
@@ -81,3 +83,32 @@
     NFPlushieBotanist: 3
     NFPlushieCmo: 3
     NFPlushieEngineer: 3
+
+- type: vendingMachineInventory
+  id: TradeMallPetsInventory
+  startingInventory:
+    CrateEmotionalSupportCat: 1
+    CrateEmotionalSupportKitten: 1
+    CrateEmotionalSupportCalicoCat: 1
+    CrateEmotionalSupportCaracalCat: 1
+    CrateEmotionalSupportBingusCat: 1
+    CrateEmotionalSupportSpaceCat: 1
+    CrateEmotionalSupportCorgi: 1
+    CrateEmotionalSupportCorgiPuppy: 1
+    CrateEmotionalSupportPug: 1
+    CrateEmotionalSupportChicken: 1
+    CrateEmotionalSupportFox: 1
+    CrateEmotionalSupportOpossum: 1
+    CrateEmotionalSupportRaccoon: 1
+    CrateEmotionalSupportHamster: 1
+    CrateEmotionalSupportParrot: 1
+    CrateEmotionalSupportMouse: 1
+    CrateEmotionalSupportJuda: 1
+    CratePetPibbleBlack: 1
+    CratePetPibbleBrown: 1
+    CratePetPibbleCoffee: 1
+    CratePetPibbleDarkBrown: 1
+    CratePetPibbleFawn: 1
+    CratePetPibbleGrey: 1
+    CratePetPibbleSusieQ: 1
+    CratePetPibbleWhite: 1

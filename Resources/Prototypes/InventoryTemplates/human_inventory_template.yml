@@ -80,9 +80,21 @@
       slotTexture: ears
       slotFlags: EARS
       stripTime: 3
-      uiWindowPos: 2,2
+      uiWindowPos: 2,3
       strippingWindowPos: 2,0
       displayName: Ears
+    - name: accessory1
+      slotTexture: pocket
+      slotFlags: ACCESSORY
+      uiWindowPos: 2,2
+      strippingWindowPos: 0,7
+      displayName: Accessory 1
+    - name: accessory2
+      slotTexture: pocket
+      slotFlags: ACCESSORY
+      uiWindowPos: 2,2
+      strippingWindowPos: 1,7
+      displayName: Accessory 2
     - name: head
       slotTexture: head
       slotFlags: HEAD

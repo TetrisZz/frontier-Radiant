@@ -5,7 +5,17 @@
   description: Нейтральное тело ксенокоролевы-горничной. Без игрока оно не проявляет агрессии.
   categories: [ HideSpawnMenu ]
   components:
-  - type: AlienQueenMaid
+  - type: HTN
+    rootTask:
+      task: IdleCompound
+  - type: NpcFactionMember
+    factions: [SimpleNeutral]
+  - type: GhostRole
+    prob: 1
+    name: ghost-role-information-queen-maid-name
+    description: ghost-role-information-queen-maid-description
+    rules: ghost-role-information-nonantagonist-rules
+    mindRoles: [MindRoleGhostRoleFreeAgentHarmless]
   - type: Sprite
     drawdepth: Mobs
     sprite: _radiant/Mobs/Aliens/Xenos/queen_maid.rsi

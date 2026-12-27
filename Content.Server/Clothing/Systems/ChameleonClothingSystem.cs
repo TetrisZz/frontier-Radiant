@@ -29,6 +29,14 @@ public sealed class ChameleonClothingSystem : SharedChameleonClothingSystem
 
     private void OnMapInit(EntityUid uid, ChameleonClothingComponent component, MapInitEvent args)
     {
+        if (component.Default is not { } target ||
+            !_proto.TryIndex(target, out var selected) ||
+            !IsValidTarget(selected, component.Slot, component.RequireTag))
+        {
+            if (MetaData(uid).EntityPrototype?.TryGetComponent("ChameleonClothing", out ChameleonClothingComponent? original) == true)
+                component.Default = original.Default;
+        }
+
         SetSelectedPrototype(uid, component.Default, true, component);
     }
 

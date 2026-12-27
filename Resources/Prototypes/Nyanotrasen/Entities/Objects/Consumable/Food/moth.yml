@@ -152,7 +152,8 @@
       - creamy
   - type: Sprite
     layers:
-      - state: condimentbowl
+      - sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+        state: bechamel_sauce
       - state: bechamel-3
         map: ["enum.SolutionContainerLayers.Fill"]
         visible: true

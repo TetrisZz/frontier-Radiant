@@ -401,3 +401,46 @@
     tags:
     - Cooked
     - Meat
+
+- type: entity
+  id: FoodMeatTurkey
+  parent: FoodMeatRawBase
+  name: raw turkey
+  description: A plucked turkey ready for roasting.
+  components:
+  - type: Sprite
+    sprite: _radiant/Mobs/Pets/turkey.rsi
+    state: turkey_butchered
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 36
+        reagents:
+        - ReagentId: UncookedAnimalProteins
+          Quantity: 18
+        - ReagentId: Fat
+          Quantity: 18
+  - type: Tag
+    tags: [Raw, Meat]
+
+- type: entity
+  id: FoodMeatTurkeyRoasted
+  parent: FoodMeatWholeChickenCooked
+  name: roast turkey
+  description: A whole turkey roasted until golden.
+  components:
+  - type: Sprite
+    sprite: _radiant/Mobs/Pets/turkey.rsi
+    state: turkey_roasted
+  - type: SliceableFood
+    count: 2
+    slice: FoodMeatTurkeySlice
+
+- type: entity
+  id: FoodMeatTurkeySlice
+  parent: FoodMeatChickenCooked
+  name: roast turkey slice
+  description: A slice of roast turkey.
+  components:
+  - type: Sprite
+    color: "#ddb285"

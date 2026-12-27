@@ -2,6 +2,10 @@
 
 public sealed class EmoteSystem : EntitySystem
 {
+    public bool AllowedByPreferences(EntityUid uid, string emoteId)
+        => emoteId != "Ston" || !TryComp<Content.Shared.DetailExaminable.DetailExaminableComponent>(uid, out var detail)
+            || detail.ERPStatus != Content.Shared._radiant.EnumERPStatus.NO;
+
     public override void Initialize()
     {
         base.Initialize();

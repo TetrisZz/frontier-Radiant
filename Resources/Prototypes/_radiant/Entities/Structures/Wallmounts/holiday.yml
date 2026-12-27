@@ -1,0 +1,593 @@
+- type: entity
+  id: HolidayTinsel1
+  parent: PaintingDirectionalBase
+  name: festive tinsel
+  description: A festive wall decoration.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Decoration/tinsel.rsi
+    drawdepth: Overdoors
+    layers:
+    - state: 1
+  - type: Construction
+    graph: HolidayTinsel1
+    node: HolidayTinsel1Node
+
+- type: entity
+  id: HolidayTinsel2
+  parent: PaintingDirectionalBase
+  name: festive tinsel
+  description: A festive wall decoration.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Decoration/tinsel.rsi
+    drawdepth: Overdoors
+    layers:
+    - state: 2
+  - type: Construction
+    graph: HolidayTinsel2
+    node: HolidayTinsel2Node
+
+- type: entity
+  id: HolidayTinsel3
+  parent: PaintingDirectionalBase
+  name: festive tinsel
+  description: A festive wall decoration.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Decoration/tinsel.rsi
+    drawdepth: Overdoors
+    layers:
+    - state: 3
+  - type: Construction
+    graph: HolidayTinsel3
+    node: HolidayTinsel3Node
+
+- type: entity
+  id: HolidayTinsel4
+  parent: PaintingDirectionalBase
+  name: festive tinsel
+  description: A festive wall decoration.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Decoration/tinsel.rsi
+    drawdepth: Overdoors
+    layers:
+    - state: 4
+  - type: Construction
+    graph: HolidayTinsel4
+    node: HolidayTinsel4Node
+
+- type: entity
+  id: HolidayTinsel5
+  parent: PaintingDirectionalBase
+  name: festive tinsel
+  description: A festive wall decoration.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Decoration/tinsel.rsi
+    drawdepth: Overdoors
+    layers:
+    - state: 5
+  - type: Construction
+    graph: HolidayTinsel5
+    node: HolidayTinsel5Node
+
+- type: entity
+  id: HolidayTinsel6
+  parent: PaintingDirectionalBase
+  name: festive tinsel
+  description: A festive wall decoration.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Decoration/tinsel.rsi
+    drawdepth: Overdoors
+    layers:
+    - state: 6
+  - type: Construction
+    graph: HolidayTinsel6
+    node: HolidayTinsel6Node
+
+- type: entity
+  id: HolidayTinsel7
+  parent: PaintingDirectionalBase
+  name: festive tinsel
+  description: A festive wall decoration.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Decoration/tinsel.rsi
+    drawdepth: Overdoors
+    layers:
+    - state: 7
+  - type: Construction
+    graph: HolidayTinsel7
+    node: HolidayTinsel7Node
+
+- type: entity
+  id: HolidayTinsel8
+  parent: PaintingDirectionalBase
+  name: festive tinsel
+  description: A festive wall decoration.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Decoration/tinsel.rsi
+    drawdepth: Overdoors
+    layers:
+    - state: 8
+  - type: Construction
+    graph: HolidayTinsel8
+    node: HolidayTinsel8Node
+
+- type: entity
+  id: HolidayTinsel9
+  parent: PaintingDirectionalBase
+  name: festive tinsel
+  description: A festive wall decoration.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Decoration/tinsel.rsi
+    drawdepth: Overdoors
+    layers:
+    - state: 9
+  - type: Construction
+    graph: HolidayTinsel9
+    node: HolidayTinsel9Node
+
+- type: entity
+  id: HolidayTinsel10
+  parent: PaintingDirectionalBase
+  name: festive tinsel
+  description: A festive wall decoration.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Decoration/tinsel.rsi
+    drawdepth: Overdoors
+    layers:
+    - state: 10
+  - type: Construction
+    graph: HolidayTinsel10
+    node: HolidayTinsel10Node
+
+- type: entity
+  id: HolidayTinsel11
+  parent: PaintingDirectionalBase
+  name: festive tinsel
+  description: A festive wall decoration.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Decoration/tinsel.rsi
+    drawdepth: Overdoors
+    layers:
+    - state: 11
+  - type: Construction
+    graph: HolidayTinsel11
+    node: HolidayTinsel11Node
+
+- type: entity
+  id: HolidayTinsel12
+  parent: PaintingDirectionalBase
+  name: festive tinsel
+  description: A festive wall decoration.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Decoration/tinsel.rsi
+    drawdepth: Overdoors
+    layers:
+    - state: 12
+  - type: Construction
+    graph: HolidayTinsel12
+    node: HolidayTinsel12Node
+
+- type: entity
+  id: HolidayTinsel13
+  parent: PaintingDirectionalBase
+  name: festive tinsel
+  description: A festive wall decoration.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Decoration/tinsel.rsi
+    drawdepth: Overdoors
+    layers:
+    - state: 13
+  - type: Construction
+    graph: HolidayTinsel13
+    node: HolidayTinsel13Node
+
+- type: entity
+  id: HolidayTinsel14
+  parent: PaintingDirectionalBase
+  name: festive tinsel
+  description: A festive wall decoration.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Decoration/tinsel.rsi
+    drawdepth: Overdoors
+    layers:
+    - state: 14
+  - type: Construction
+    graph: HolidayTinsel14
+    node: HolidayTinsel14Node
+
+- type: entity
+  id: HolidayTinsel15
+  parent: PaintingDirectionalBase
+  name: festive tinsel
+  description: A festive wall decoration.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Decoration/tinsel.rsi
+    drawdepth: Overdoors
+    layers:
+    - state: 15
+  - type: Construction
+    graph: HolidayTinsel15
+    node: HolidayTinsel15Node
+
+- type: entity
+  id: HolidayTinsel16
+  parent: PaintingDirectionalBase
+  name: festive tinsel
+  description: A festive wall decoration.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Decoration/tinsel.rsi
+    drawdepth: Overdoors
+    layers:
+    - state: 16
+  - type: Construction
+    graph: HolidayTinsel16
+    node: HolidayTinsel16Node
+
+- type: entity
+  id: HolidayTinsel17
+  parent: PaintingDirectionalBase
+  name: festive tinsel
+  description: A festive wall decoration.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Decoration/tinsel.rsi
+    drawdepth: Overdoors
+    layers:
+    - state: 17
+  - type: Construction
+    graph: HolidayTinsel17
+    node: HolidayTinsel17Node
+
+- type: entity
+  id: HolidayTinsel18
+  parent: PaintingDirectionalBase
+  name: festive tinsel
+  description: A festive wall decoration.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Decoration/tinsel.rsi
+    drawdepth: Overdoors
+    layers:
+    - state: 18
+  - type: Construction
+    graph: HolidayTinsel18
+    node: HolidayTinsel18Node
+
+- type: entity
+  id: HolidayTinsel19
+  parent: PaintingDirectionalBase
+  name: festive tinsel
+  description: A festive wall decoration.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Decoration/tinsel.rsi
+    drawdepth: Overdoors
+    layers:
+    - state: 19
+  - type: Construction
+    graph: HolidayTinsel19
+    node: HolidayTinsel19Node
+
+- type: entity
+  id: HolidayTinsel20
+  parent: PaintingDirectionalBase
+  name: festive tinsel
+  description: A festive wall decoration.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Decoration/tinsel.rsi
+    drawdepth: Overdoors
+    layers:
+    - state: 20
+  - type: Construction
+    graph: HolidayTinsel20
+    node: HolidayTinsel20Node
+
+- type: entity
+  id: HolidayGarland1
+  parent: PaintingDirectionalBase
+  name: holiday garland
+  description: A string of festive lights.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Decoration/holiday.rsi
+    drawdepth: Overdoors
+    layers:
+    - state: garland_1
+    - state: garland_1_on
+      visible: false
+      map: ["lights"]
+      shader: unshaded
+  - type: Appearance
+  - type: ItemToggle
+    onActivate: true
+  - type: ToggleableVisuals
+    spriteLayer: lights
+  - type: ItemTogglePointLight
+  - type: PointLight
+    enabled: false
+    radius: 2
+    energy: 1
+    color: "#FCBB76"
+  - type: Construction
+    graph: HolidayGarland1
+    node: HolidayGarland1Node
+
+- type: entity
+  id: HolidayGarland2
+  parent: PaintingDirectionalBase
+  name: holiday garland
+  description: A string of festive lights.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Decoration/holiday.rsi
+    drawdepth: Overdoors
+    layers:
+    - state: garland_2
+    - state: garland_2_on
+      visible: false
+      map: ["lights"]
+      shader: unshaded
+  - type: Appearance
+  - type: ItemToggle
+    onActivate: true
+  - type: ToggleableVisuals
+    spriteLayer: lights
+  - type: ItemTogglePointLight
+  - type: PointLight
+    enabled: false
+    radius: 2
+    energy: 1
+    color: "#FCBB76"
+  - type: Construction
+    graph: HolidayGarland2
+    node: HolidayGarland2Node
+
+- type: entity
+  id: HolidayGarland3
+  parent: PaintingDirectionalBase
+  name: holiday garland
+  description: A string of festive lights.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Decoration/holiday.rsi
+    drawdepth: Overdoors
+    layers:
+    - state: garland_3
+    - state: garland_3_on
+      visible: false
+      map: ["lights"]
+      shader: unshaded
+  - type: Appearance
+  - type: ItemToggle
+    onActivate: true
+  - type: ToggleableVisuals
+    spriteLayer: lights
+  - type: ItemTogglePointLight
+  - type: PointLight
+    enabled: false
+    radius: 2
+    energy: 1
+    color: "#FCBB76"
+  - type: Construction
+    graph: HolidayGarland3
+    node: HolidayGarland3Node
+
+- type: entity
+  id: HolidayWreath
+  parent: PaintingDirectionalBase
+  name: holiday wreath
+  description: A wreath with a red ribbon.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Decoration/holiday.rsi
+    drawdepth: Overdoors
+    layers:
+    - state: wreath
+  - type: Construction
+    graph: HolidayWreath
+    node: HolidayWreathNode
+
+- type: entity
+  id: SmallHolidayTree
+  parent: BaseStructure
+  name: small Christmas tree
+  description: A small tree with blinking lights.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Decoration/holiday.rsi
+    drawdepth: Objects
+    layers:
+    - state: small_christmas_tree
+    - state: small_christmas_tree-on
+      visible: false
+      map: ["lights"]
+      shader: unshaded
+  - type: Appearance
+  - type: ItemToggle
+    onActivate: true
+  - type: ToggleableVisuals
+    spriteLayer: lights
+  - type: ItemTogglePointLight
+  - type: PointLight
+    enabled: false
+    radius: 2
+    energy: 1
+    color: "#FAED9B"
+  - type: Construction
+    graph: SmallHolidayTree
+    node: SmallHolidayTreeNode
+
+- type: entity
+  id: WallTorch
+  parent: PaintingDirectionalBase
+  name: wall torch
+  description: A torch with a flickering flame.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Lighting/torch.rsi
+    drawdepth: Overdoors
+    layers:
+    - state: torch
+    - state: torch_lit
+      visible: false
+      map: ["lights"]
+      shader: unshaded
+  - type: Appearance
+  - type: ItemToggle
+    onActivate: true
+  - type: ToggleableVisuals
+    spriteLayer: lights
+  - type: ItemTogglePointLight
+  - type: PointLight
+    enabled: false
+    radius: 4
+    energy: 1
+    color: "#FFA552"
+  - type: Construction
+    graph: WallTorch
+    node: WallTorchNode
+
+- type: entity
+  id: RadiantShelf1
+  parent: ShelfBase
+  name: wooden display shelf
+  description: A polished wooden shelf with sturdy brackets and room for a collection of curios.
+  components:
+  - type: Storage
+    grid:
+    - 0,0,5,1
+    - 0,3,5,4
+  - type: Appearance
+  - type: StorageFillVisualizer
+    maxFillLevels: 5
+    fillBaseName: shelf1
+  - type: Sprite
+    sprite: _radiant/Structures/Furniture/shelves.rsi
+    layers:
+    - state: shelf1-0
+      map: ["enum.StorageFillLayers.Fill"]
+  - type: Construction
+    graph: RadiantShelf1
+    node: RadiantShelf1Node
+
+- type: entity
+  id: RadiantShelf2
+  parent: ShelfBase
+  name: wooden display shelf
+  description: A polished wooden shelf with sturdy brackets and room for a collection of curios.
+  components:
+  - type: Storage
+    grid:
+    - 0,0,5,1
+    - 0,3,5,4
+  - type: Appearance
+  - type: StorageFillVisualizer
+    maxFillLevels: 5
+    fillBaseName: shelf2
+  - type: Sprite
+    sprite: _radiant/Structures/Furniture/shelves.rsi
+    layers:
+    - state: shelf2-0
+      map: ["enum.StorageFillLayers.Fill"]
+  - type: Construction
+    graph: RadiantShelf2
+    node: RadiantShelf2Node
+
+- type: entity
+  id: RadiantShelf3
+  parent: ShelfBase
+  name: wooden display shelf
+  description: A polished wooden shelf with sturdy brackets and room for a collection of curios.
+  components:
+  - type: Storage
+    grid:
+    - 0,0,5,1
+    - 0,3,5,4
+  - type: Appearance
+  - type: StorageFillVisualizer
+    maxFillLevels: 4
+    fillBaseName: shelf3
+  - type: Sprite
+    sprite: _radiant/Structures/Furniture/shelves.rsi
+    layers:
+    - state: shelf3-0
+      map: ["enum.StorageFillLayers.Fill"]
+  - type: Construction
+    graph: RadiantShelf3
+    node: RadiantShelf3Node
+
+- type: entity
+  id: HolidayGarland1Lit
+  parent: PaintingDirectionalBase
+  name: holiday garland
+  suffix: Always lit, mapping
+  description: A string of festive lights.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Decoration/holiday.rsi
+    drawdepth: Overdoors
+    layers:
+    - state: garland_1
+    - state: garland_1_on
+      shader: unshaded
+  - type: PointLight
+    enabled: true
+    radius: 2
+    energy: 1
+    color: "#FCBB76"
+
+- type: entity
+  id: HolidayGarland2Lit
+  parent: PaintingDirectionalBase
+  name: holiday garland
+  suffix: Always lit, mapping
+  description: A string of festive lights.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Decoration/holiday.rsi
+    drawdepth: Overdoors
+    layers:
+    - state: garland_2
+    - state: garland_2_on
+      shader: unshaded
+  - type: PointLight
+    enabled: true
+    radius: 2
+    energy: 1
+    color: "#FCBB76"
+
+- type: entity
+  id: HolidayGarland3Lit
+  parent: PaintingDirectionalBase
+  name: holiday garland
+  suffix: Always lit, mapping
+  description: A string of festive lights.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Decoration/holiday.rsi
+    drawdepth: Overdoors
+    layers:
+    - state: garland_3
+    - state: garland_3_on
+      shader: unshaded
+  - type: PointLight
+    enabled: true
+    radius: 2
+    energy: 1
+    color: "#FCBB76"

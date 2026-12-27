@@ -158,3 +158,851 @@
   - type: Sprite
     sprite: _radiant/Objects/Consumable/Food/tropical_desserts.rsi
     state: starfruitpie_slice
+
+- type: entity
+  id: FoodRadiantGreekSalad
+  parent: FoodInjectableBase
+  name: Greek salad
+  description: A serving of Greek salad.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: greek_salad
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantSpringSalad
+  parent: FoodInjectableBase
+  name: spring salad
+  description: A serving of spring salad.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: spring_salad
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantPotatoSalad
+  parent: FoodInjectableBase
+  name: potato salad
+  description: A serving of potato salad.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: potato_salad
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantAntipastoSalad
+  parent: FoodInjectableBase
+  name: antipasto salad
+  description: A serving of antipasto salad.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: antipasto_salad
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantPierogi
+  parent: FoodInjectableBase
+  name: potato pierogi
+  description: A serving of potato pierogi.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: pierogi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantCheesePierogi
+  parent: FoodInjectableBase
+  name: cheese pierogi
+  description: A serving of cheese pierogi.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: cheese_pierogi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantMeatPierogi
+  parent: FoodInjectableBase
+  name: meat pierogi
+  description: A serving of meat pierogi.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: meat_pierogi
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantSauteedEggplant
+  parent: FoodInjectableBase
+  name: sauteed eggplant
+  description: A serving of sauteed eggplant.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: sauteed_eggplant
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantStuffedEggplant
+  parent: FoodInjectableBase
+  name: stuffed eggplant
+  description: A serving of stuffed eggplant.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: stuffed_eggplant
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantBabaGhanoush
+  parent: FoodInjectableBase
+  name: baba ghanoush
+  description: A serving of baba ghanoush.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: baba_ghanoush
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantMoussaka
+  parent: FoodInjectableBase
+  name: moussaka
+  description: A serving of moussaka.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: moussaka
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 32
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 16
+        - ReagentId: Protein
+          Quantity: 8
+  - type: SliceableFood
+    count: 4
+    slice: FoodRadiantMoussakaSlice
+
+- type: entity
+  id: FoodRadiantMoussakaSlice
+  parent: FoodInjectableBase
+  name: slice of moussaka
+  description: A slice of moussaka.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: moussaka_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 8
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 2
+
+- type: entity
+  id: FoodRadiantFalafel
+  parent: FoodInjectableBase
+  name: falafel
+  description: A serving of falafel.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: falafel
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantTzatzikiSauce
+  parent: FoodInjectableBase
+  name: tzatziki
+  description: A serving of tzatziki.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: tzatziki_sauce
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantTzatzikiAndPitaBread
+  parent: FoodInjectableBase
+  name: pita with tzatziki
+  description: A serving of pita with tzatziki.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: tzatziki_and_pita_bread
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantFutomakiSushiRoll
+  parent: FoodInjectableBase
+  name: futomaki roll
+  description: A serving of futomaki roll.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: futomaki_sushi_roll
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 48
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 24
+        - ReagentId: Protein
+          Quantity: 12
+  - type: SliceableFood
+    count: 6
+    slice: FoodRadiantFutomakiSushiRollSlice
+
+- type: entity
+  id: FoodRadiantFutomakiSushiRollSlice
+  parent: FoodInjectableBase
+  name: slice of futomaki roll
+  description: A slice of futomaki roll.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: futomaki_sushi_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 8
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 2
+
+- type: entity
+  id: FoodRadiantPhiladelphiaSushiRoll
+  parent: FoodInjectableBase
+  name: Philadelphia roll
+  description: A serving of Philadelphia roll.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: philadelphia_sushi_roll
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 48
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 24
+        - ReagentId: Protein
+          Quantity: 12
+  - type: SliceableFood
+    count: 6
+    slice: FoodRadiantPhiladelphiaSushiRollSlice
+
+- type: entity
+  id: FoodRadiantPhiladelphiaSushiRollSlice
+  parent: FoodInjectableBase
+  name: slice of Philadelphia roll
+  description: A slice of Philadelphia roll.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: philadelphia_sushi_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 8
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 2
+
+- type: entity
+  id: FoodRadiantPitaBread
+  parent: FoodInjectableBase
+  name: pita bread
+  description: A serving of pita bread.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: pita_bread
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantMacNCheese
+  parent: FoodInjectableBase
+  name: mac and cheese
+  description: A serving of mac and cheese.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: mac_n_cheese
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantCarbonara
+  parent: FoodInjectableBase
+  name: carbonara
+  description: A serving of carbonara.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: carbonara
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantFriedChicken1
+  parent: FoodInjectableBase
+  name: crispy fried chicken
+  description: A serving of crispy fried chicken.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: fried_chicken1
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantBeefstroganoff
+  parent: FoodInjectableBase
+  name: beef stroganoff
+  description: A serving of beef stroganoff.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: beefstroganoff
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantBeefWellington
+  parent: FoodInjectableBase
+  name: beef Wellington
+  description: A serving of beef Wellington.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: beef_wellington
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 32
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 16
+        - ReagentId: Protein
+          Quantity: 8
+  - type: SliceableFood
+    count: 4
+    slice: FoodRadiantBeefWellingtonSlice
+
+- type: entity
+  id: FoodRadiantBeefWellingtonSlice
+  parent: FoodInjectableBase
+  name: slice of beef Wellington
+  description: A slice of beef Wellington.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: beef_wellington_slice
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 8
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Protein
+          Quantity: 2
+
+- type: entity
+  id: FoodRadiantScaleburnGumbo
+  parent: FoodInjectableBase
+  name: scaleburn gumbo
+  description: A serving of scaleburn gumbo.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: scaleburn_gumbo
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantDionaeaGarden
+  parent: FoodInjectableBase
+  name: diona garden
+  description: A serving of diona garden.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: dionaea_garden
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantMothwingCrunch
+  parent: FoodInjectableBase
+  name: mothwing crunch
+  description: A serving of mothwing crunch.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: mothwing_crunch
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantEtherealSparkBowl
+  parent: FoodInjectableBase
+  name: ethereal spark bowl
+  description: A serving of ethereal spark bowl.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: ethereal_spark_bowl
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantTeshariMeat
+  parent: FoodInjectableBase
+  name: spiced poultry
+  description: A serving of spiced poultry.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: teshari_meat
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantTeshariMoonPilaf
+  parent: FoodInjectableBase
+  name: moon pilaf
+  description: A serving of moon pilaf.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: teshari_moon_pilaf
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantCrewHearthStew
+  parent: FoodInjectableBase
+  name: crew hearth stew
+  description: A serving of crew hearth stew.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: crew_hearth_stew
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantMammalHerbRoast
+  parent: FoodInjectableBase
+  name: herb roast
+  description: A serving of herb roast.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: mammal_herb_roast
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantShadekinMeat
+  parent: FoodInjectableBase
+  name: shadow steak
+  description: A serving of shadow steak.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: shadekin_meat
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantShadekinNightRoast
+  parent: FoodInjectableBase
+  name: night roast
+  description: A serving of night roast.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: shadekin_night_roast
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantShadekinShadowSkewer
+  parent: FoodInjectableBase
+  name: shadow skewer
+  description: A serving of shadow skewer.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: shadekin_shadow_skewer
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantAbductorMeat
+  parent: FoodInjectableBase
+  name: alien steak
+  description: A serving of alien steak.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: abductor_meat
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantVoxAuroraRamen
+  parent: FoodInjectableBase
+  name: aurora ramen
+  description: A serving of aurora ramen.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: vox_aurora_ramen
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantDionaeaSunrootTerrine
+  parent: FoodInjectableBase
+  name: sunroot terrine
+  description: A serving of sunroot terrine.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: dionaea_sunroot_terrine
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantAbductorPlasmaFritter
+  parent: FoodInjectableBase
+  name: plasma fritter
+  description: A serving of plasma fritter.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: abductor_plasma_fritter
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantTeshariThanksgivingTurkey
+  parent: FoodInjectableBase
+  name: holiday turkey
+  description: A serving of holiday turkey.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: teshari_thanksgiving_turkey
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantRawStuffedPepper
+  parent: FoodInjectableBase
+  name: raw stuffed pepper
+  description: A serving of raw stuffed pepper.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: raw_stuffed_pepper
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: UncookedAnimalProteins
+          Quantity: 3
+
+- type: entity
+  id: FoodRadiantStuffedPepper
+  parent: FoodInjectableBase
+  name: stuffed pepper
+  description: A serving of stuffed pepper.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Consumable/Food/cuisine.rsi
+    state: stuffed_pepper
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 12
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Protein
+          Quantity: 3

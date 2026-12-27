@@ -130,3 +130,21 @@
   equipment:
     jumpsuit: ClothingUniformRadiantClassicMaidDress
   groupBy: "GorichnayaJumpsuits"
+
+- type: loadout
+  id: ContractorClothingAccessorySilverBracelet
+  price: 100
+  equipment:
+    accessory1: ClothingAccessorySilverBracelet
+
+- type: loadout
+  id: ContractorClothingAccessoryMoonEarring
+  price: 100
+  equipment:
+    accessory1: ClothingAccessoryMoonEarring
+
+- type: loadout
+  id: ContractorClothingAccessoryMoonWatch
+  price: 100
+  equipment:
+    accessory1: ClothingAccessoryMoonWatch

@@ -80,8 +80,9 @@
 
 - type: entity
   id: SpawnPointAcorpСommandant
+  suffix: Спавнер роли
   parent: SpawnPointJobBase
-  name: AcorpСommandant
+  name: комендант АКОРП
   components:
   - type: SpawnPoint
     job_id: AcorpСommandant

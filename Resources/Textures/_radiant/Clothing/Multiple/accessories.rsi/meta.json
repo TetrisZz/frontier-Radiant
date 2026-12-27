@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from BlueMoon-Station, adapted for SS14.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "silver_cuffs_alt"
+    },
+    {
+      "name": "melatonin_earring"
+    },
+    {
+      "name": "melatonin_clocks"
+    },
+    {
+      "name": "earring-equipped",
+      "directions": 4
+    },
+    {
+      "name": "watch-equipped",
+      "directions": 4
+    },
+    {
+      "name": "bracelet-equipped",
+      "directions": 4
+    },
+    {
+      "name": "ring-equipped",
+      "directions": 4
+    },
+    {
+      "name": "gold-equipped",
+      "directions": 4
+    },
+    {
+      "name": "silver-equipped",
+      "directions": 4
+    }
+  ]
+}

@@ -25,9 +25,10 @@ public sealed partial class DeepFryerSystem
 
             UpdateNextFryTime(uid, component);
 
-            if (!_solutionContainerSystem.TryGetSolution(uid, component.Solution.Name, out var solution))
+            if (!_solutionContainerSystem.TryGetSolution(uid, component.SolutionName, out var solution))
                 continue;
 
+            component.Solution = solution.Value.Comp.Solution;
             // Heat the vat solution and contained entities.
             _solutionContainerSystem.SetTemperature(solution.Value, component.PoweredTemperature);
 

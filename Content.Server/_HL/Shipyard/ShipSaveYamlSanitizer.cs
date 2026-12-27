@@ -573,6 +573,17 @@ public static class ShipSaveYamlSanitizer
                         }
                     }
 
+                    if (typeName == "AmeController")
+                    {
+                        // The next round has its own clock and rebuilds the AME node group on startup.
+                        compMap.Remove("lastUpdate");
+                        compMap.Remove("nextUpdate");
+                        compMap.Remove("injecting");
+                    }
+
+                    if (typeName == "ChameleonClothing")
+                        compMap.Remove("nextEmpChange");
+
                     if (typeName == "ReagentDispenser")
                     {
                         compMap.Remove("storageSlots");

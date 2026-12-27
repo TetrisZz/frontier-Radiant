@@ -7,3 +7,10 @@
   parent: BaseServiceItemsRecipeCandle
   id: CandlePinkRS
   result: CandlePinkRS
+
+- type: latheRecipe
+  id: GiftPaper
+  result: GiftPaper
+  completetime: 1
+  materials:
+    Paper: 100

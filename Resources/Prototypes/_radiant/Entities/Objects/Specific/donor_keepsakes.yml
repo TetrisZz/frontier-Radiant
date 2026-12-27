@@ -57,6 +57,10 @@
   parent: BaseDonorKeepsake
   name: engraved pocket watch
   components:
+  - type: Clothing
+    slots: [accessory]
+    sprite: _radiant/Clothing/Multiple/accessories.rsi
+    equippedState: watch-equipped
   - type: Sprite
     sprite: _radiant/Objects/Donor/engraved_watch.rsi
     layers:
@@ -104,7 +108,9 @@
     styles: [donor-bracelet-green, donor-bracelet-gold]
   - type: DonorPairedBracelet
   - type: Clothing
-    slots: [gloves]
+    slots: [gloves, accessory]
+    sprite: _radiant/Clothing/Multiple/accessories.rsi
+    equippedState: bracelet-equipped
   - type: Item
     size: Tiny
 

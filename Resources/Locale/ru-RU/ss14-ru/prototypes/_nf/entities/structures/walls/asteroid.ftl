@@ -404,3 +404,4 @@ ent-WallRockSnowBluespace = { ent-WallRockSnow }
     .desc = Рудная жила, содержащая в себе блюспейс руду.
 
 ent-NFWallRockScrapPile = куча металлолома
+    .desc = Груда обломков, среди которых можно найти полезные материалы.

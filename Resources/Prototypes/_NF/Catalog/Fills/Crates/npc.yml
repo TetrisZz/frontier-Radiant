@@ -58,6 +58,9 @@
   name: emotional support cat pet carrier
   description: A pet carrier containing a single emotional support cat.
   components:
+  - type: StaticPrice
+    price: 20
+    vendPrice: 1000
   - type: ContainerFill
     containers:
       entity_storage:
@@ -69,6 +72,9 @@
   name: emotional support kitten pet carrier
   description: A pet carrier containing a single emotional support kitten.
   components:
+  - type: StaticPrice
+    price: 20
+    vendPrice: 1000
   - type: ContainerFill
     containers:
       entity_storage:
@@ -80,6 +86,9 @@
   name: emotional support calico cat pet carrier
   description: A pet carrier containing a single emotional support calico cat.
   components:
+  - type: StaticPrice
+    price: 20
+    vendPrice: 1000
   - type: ContainerFill
     containers:
       entity_storage:
@@ -91,6 +100,9 @@
   name: emotional support caracal cat pet carrier
   description: A pet carrier containing a single emotional support caracal cat.
   components:
+  - type: StaticPrice
+    price: 20
+    vendPrice: 1000
   - type: ContainerFill
     containers:
       entity_storage:
@@ -102,6 +114,9 @@
   name: emotional support sphynx cat pet carrier
   description: A pet carrier containing a single emotional support sphynx cat.
   components:
+  - type: StaticPrice
+    price: 20
+    vendPrice: 1000
   - type: ContainerFill
     containers:
       entity_storage:
@@ -113,6 +128,9 @@
   name: emotional support space cat pet carrier
   description: A pet carrier containing a single emotional support space faring cat.
   components:
+  - type: StaticPrice
+    price: 20
+    vendPrice: 1000
   - type: ContainerFill
     containers:
       entity_storage:
@@ -124,6 +142,9 @@
   name: emotional support corgi pet carrier
   description: A pet carrier containing a single emotional support corgi.
   components:
+  - type: StaticPrice
+    price: 20
+    vendPrice: 1000
   - type: ContainerFill
     containers:
       entity_storage:
@@ -135,6 +156,9 @@
   name: emotional support corgi puppy pet carrier
   description: A pet carrier containing a single emotional support corgi puppy.
   components:
+  - type: StaticPrice
+    price: 20
+    vendPrice: 1000
   - type: ContainerFill
     containers:
       entity_storage:
@@ -146,6 +170,9 @@
   name: emotional support pug pet carrier
   description: A pet carrier containing a single emotional support pug.
   components:
+  - type: StaticPrice
+    price: 20
+    vendPrice: 1000
   - type: ContainerFill
     containers:
       entity_storage:
@@ -157,6 +184,9 @@
   name: emotional support chicken pet carrier
   description: A pet carrier containing a single emotional support chicken.
   components:
+  - type: StaticPrice
+    price: 20
+    vendPrice: 1000
   - type: ContainerFill
     containers:
       entity_storage:
@@ -168,6 +198,9 @@
   name: emotional support fox pet carrier
   description: A pet carrier containing a single emotional support fox.
   components:
+  - type: StaticPrice
+    price: 20
+    vendPrice: 1000
   - type: ContainerFill
     containers:
       entity_storage:
@@ -179,6 +212,9 @@
   name: emotional support opossum pet carrier
   description: A pet carrier containing a single emotional support opossum.
   components:
+  - type: StaticPrice
+    price: 20
+    vendPrice: 1000
   - type: ContainerFill
     containers:
       entity_storage:
@@ -190,6 +226,9 @@
   name: emotional support raccoon pet carrier
   description: A pet carrier containing a single emotional support raccoon.
   components:
+  - type: StaticPrice
+    price: 20
+    vendPrice: 1000
   - type: ContainerFill
     containers:
       entity_storage:
@@ -201,6 +240,9 @@
   name: emotional support hamster cage
   description: A cage containing a single emotional support hamster.
   components:
+  - type: StaticPrice
+    price: 20
+    vendPrice: 1000
   - type: ContainerFill
     containers:
       entity_storage:
@@ -212,6 +254,9 @@
   name: emotional support parrot cage
   description: A cage containing a single emotional support parrot.
   components:
+  - type: StaticPrice
+    price: 20
+    vendPrice: 1000
   - type: StorageFill
     contents:
     - id: MobParrotGhost
@@ -222,9 +267,124 @@
   name: emotional support mouse cage
   description: A cage containing a single emotional support mouse.
   components:
+  - type: StaticPrice
+    price: 20
+    vendPrice: 1000
   - type: StorageFill
     contents:
     - id: MobMouseGhost
+
+- type: entity
+  id: CratePetPibbleBlack
+  parent: PetCarrier
+  name: black pitbull carrier
+  description: A pet carrier with a pitbull inside.
+  components:
+  - type: StaticPrice
+    price: 20
+    vendPrice: 1000
+  - type: ContainerFill
+    containers:
+      entity_storage:
+      - MobPibbleBlack
+
+- type: entity
+  id: CratePetPibbleBrown
+  parent: PetCarrier
+  name: brown pitbull carrier
+  description: A pet carrier with a pitbull inside.
+  components:
+  - type: StaticPrice
+    price: 20
+    vendPrice: 1000
+  - type: ContainerFill
+    containers:
+      entity_storage:
+      - MobPibbleBrown
+
+- type: entity
+  id: CratePetPibbleCoffee
+  parent: PetCarrier
+  name: coffee pitbull carrier
+  description: A pet carrier with a pitbull inside.
+  components:
+  - type: StaticPrice
+    price: 20
+    vendPrice: 1000
+  - type: ContainerFill
+    containers:
+      entity_storage:
+      - MobPibbleCoffee
+
+- type: entity
+  id: CratePetPibbleDarkBrown
+  parent: PetCarrier
+  name: dark brown pitbull carrier
+  description: A pet carrier with a pitbull inside.
+  components:
+  - type: StaticPrice
+    price: 20
+    vendPrice: 1000
+  - type: ContainerFill
+    containers:
+      entity_storage:
+      - MobPibbleDarkBrown
+
+- type: entity
+  id: CratePetPibbleFawn
+  parent: PetCarrier
+  name: fawn pitbull carrier
+  description: A pet carrier with a pitbull inside.
+  components:
+  - type: StaticPrice
+    price: 20
+    vendPrice: 1000
+  - type: ContainerFill
+    containers:
+      entity_storage:
+      - MobPibbleFawn
+
+- type: entity
+  id: CratePetPibbleGrey
+  parent: PetCarrier
+  name: grey pitbull carrier
+  description: A pet carrier with a pitbull inside.
+  components:
+  - type: StaticPrice
+    price: 20
+    vendPrice: 1000
+  - type: ContainerFill
+    containers:
+      entity_storage:
+      - MobPibbleGrey
+
+- type: entity
+  id: CratePetPibbleSusieQ
+  parent: PetCarrier
+  name: black and white pitbull carrier
+  description: A pet carrier with a pitbull inside.
+  components:
+  - type: StaticPrice
+    price: 20
+    vendPrice: 1000
+  - type: ContainerFill
+    containers:
+      entity_storage:
+      - MobPibbleSusieQ
+
+- type: entity
+  id: CratePetPibbleWhite
+  parent: PetCarrier
+  name: white pitbull carrier
+  description: A pet carrier with a pitbull inside.
+  components:
+  - type: StaticPrice
+    price: 20
+    vendPrice: 1000
+  - type: ContainerFill
+    containers:
+      entity_storage:
+      - MobPibbleWhite
 
 #Entities tables for random pet selection
 

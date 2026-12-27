@@ -174,7 +174,7 @@ public sealed partial class ShipyardSystem
             ConsolePopup(player, Loc.GetString("shipyard-save-success", ("ship", name)));
             _radio.SendRadioMessage(uid,
                 Loc.GetString("shipyard-save-traffic-announcement", ("ship", name), ("owner", captain)),
-                "Traffic", uid);
+                console.ShipyardChannel, uid);
             PlayConfirmSound(player, uid, console);
             _adminLogger.Add(LogType.ShipYardUsage, LogImpact.Low,
                 $"{ToPrettyString(player):actor} saved shuttle {name} via {ToPrettyString(uid)}");

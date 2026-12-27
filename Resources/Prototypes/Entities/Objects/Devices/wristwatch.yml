@@ -18,6 +18,7 @@
     sprite: Objects/Devices/wristwatch.rsi
     slots:
     - gloves
+    - accessory
   - type: Appearance
   - type: Damageable
     damageContainer: Inorganic

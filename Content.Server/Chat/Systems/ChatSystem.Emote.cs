@@ -270,6 +270,9 @@ public partial class ChatSystem
     /// <returns>True if the emote was performed, false otherwise.</returns>
     private bool TryInvokeEmoteEvent(EntityUid uid, EmotePrototype proto)
     {
+        if (!EntityManager.System<EmoteSystem>().AllowedByPreferences(uid, proto.ID))
+            return false;
+
         var beforeEv = new BeforeEmoteEvent(uid, proto);
         RaiseLocalEvent(uid, ref beforeEv);
 

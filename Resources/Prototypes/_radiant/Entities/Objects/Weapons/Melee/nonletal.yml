@@ -266,3 +266,44 @@
     guides:
     - Security
     # - Antagonists # Frontier: guidebook entry removed
+
+- type: entity
+  id: EnergyWhip
+  name: energy whip
+  parent: [BaseMeleeWeaponEnergy, BaseC3SyndicateContraband]
+  description: A flexible arc of plasma extending from a compact handle.
+  components:
+  - type: EnergySword
+    colorOptions: []
+    activatedColor: "#FFFFFF"
+    blockHacking: true
+  - type: ItemToggleMeleeWeapon
+    activatedSoundOnSwing:
+      path: /Audio/_radiant/Weapons/Melee/whip.ogg
+    activatedSoundOnHit:
+      path: /Audio/Effects/sparks1.ogg
+    activatedSoundOnHitNoDamage:
+      path: /Audio/Effects/sparks2.ogg
+  - type: Sprite
+    sprite: _radiant/Objects/Weapons/Melee/energy_whip.rsi
+    layers:
+    - state: energy_whip0
+    - state: energy_whip1
+      visible: false
+      shader: unshaded
+      map: ["blade"]
+  - type: Item
+    sprite: _radiant/Objects/Weapons/Melee/energy_whip.rsi
+  - type: ToggleableVisuals
+    spriteLayer: blade
+    inhandVisuals:
+      left:
+      - state: inhand-left-on
+        shader: unshaded
+      right:
+      - state: inhand-right-on
+        shader: unshaded
+  - type: MeleeWeapon
+    range: 2
+  - type: StaticPrice
+    price: 2500
