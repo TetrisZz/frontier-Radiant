@@ -23,6 +23,7 @@
         type: ShipyardConsoleBoundUserInterface
   - type: ShipyardConsole
     newJobTitle: null
+    allowShipSaving: true
     shipyardChannel: Acorp
     newAccessLevels: [Acorp]
 

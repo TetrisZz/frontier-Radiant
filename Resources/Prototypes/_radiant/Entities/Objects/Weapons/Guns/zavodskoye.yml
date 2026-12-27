@@ -21,6 +21,10 @@
     projectileSpeed: 25
   - type: RareWeapon
     rarity: Unique
+  - type: WarnOnCryoSleep # metaprogress
+  - type: ShipyardSellCondition
+    preserveOnSale: true
+  - type: CargoSellBlacklist
 
 # SMG
 
@@ -98,6 +102,10 @@
     steps: 1
     zeroVisible: true
   - type: Appearance
+  - type: WarnOnCryoSleep # metaprogress
+  - type: ShipyardSellCondition
+    preserveOnSale: true
+  - type: CargoSellBlacklist
 
 - type: entity
   id: NFWeaponSubMachineGunDrozdRS
@@ -132,6 +140,10 @@
     sprite: _radiant/Objects/Weapons/Guns/SMGs/drozd.rsi
   - type: Clothing
     sprite: _radiant/Objects/Weapons/Guns/SMGs/drozd.rsi
+  - type: WarnOnCryoSleep # metaprogress
+  - type: ShipyardSellCondition
+    preserveOnSale: true
+  - type: CargoSellBlacklist
 
 - type: entity
   id: NFWeaponSubMachineGunC20rRS
@@ -272,6 +284,10 @@
     zeroVisible: true
   - type: ChamberMagazineAmmoProvider
     boltClosed: null
+  - type: WarnOnCryoSleep # metaprogress
+  - type: ShipyardSellCondition
+    preserveOnSale: true
+  - type: CargoSellBlacklist
 
 # Rifle Assault
 
@@ -299,6 +315,9 @@
     examineCaliber: gun-examine-caliber-30
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/rifle2.ogg
+  - type: NFWeaponDetails
+    class: weapon-details-class-assault-rifle
+    manufacturer: weapon-details-manufacturer-frontier-gunsmith-consortium
   - type: RareWeapon
     rarity: Unique
   - type: ChamberMagazineAmmoProvider
@@ -405,6 +424,10 @@
     steps: 1
     zeroVisible: true
   - type: Appearance
+  - type: WarnOnCryoSleep # metaprogress
+  - type: ShipyardSellCondition
+    preserveOnSale: true
+  - type: CargoSellBlacklist
 
 - type: entity
   id: NFWeaponRifleAssaultLecterRS
@@ -435,6 +458,10 @@
     rarity: Unique
   - type: PirateBountyItem #radiant_sector
     id: Lecter #radiant_sector
+  - type: WarnOnCryoSleep # metaprogress
+  - type: ShipyardSellCondition
+    preserveOnSale: true
+  - type: CargoSellBlacklist
 
 - type: entity
   id: NFWeaponRifleAssaultVulcanRS
@@ -484,6 +511,10 @@
         whitelist:
           tags:
             - NFCartridgeRifle3006
+  - type: WarnOnCryoSleep # metaprogress
+  - type: ShipyardSellCondition
+    preserveOnSale: true
+  - type: CargoSellBlacklist
 
 - type: entity
   name: Рейнджер
@@ -501,6 +532,9 @@
         map: ["enum.GunVisualLayers.Mag"]
   - type: Clothing
     sprite: _radiant/Objects/Weapons/Guns/Rifles/m.rsi
+  - type: NFWeaponDetails
+    class: weapon-details-class-assault-rifle
+    manufacturer: weapon-details-manufacturer-frontier-gunsmith-consortium
   - type: Gun
     projectileSpeed: 30
     fireRate: 4.5
@@ -569,6 +603,9 @@
     sprite: Objects/Weapons/Guns/Shotguns/bulldog.rsi
   - type: Clothing
     sprite: Objects/Weapons/Guns/Shotguns/bulldog.rsi
+  - type: NFWeaponDetails
+    class: weapon-details-class-shotgun
+    manufacturer: weapon-details-manufacturer-cybersun-industries
   - type: Gun
     projectileSpeed: 25
     fireRate: 2
@@ -581,8 +618,6 @@
     - FullAuto
   - type: RareWeapon
     rarity: Unique
-  - type: NFWeaponDetails
-    manufacturer: weapon-details-manufacturer-gorlex-steel-works
 
 - type: entity
   id: NFWeaponShotgunEnforcerRS
@@ -611,6 +646,10 @@
     rarity: Unique
   - type: PirateBountyItem
     id: Enforcer
+  - type: WarnOnCryoSleep # metaprogress
+  - type: ShipyardSellCondition
+    preserveOnSale: true
+  - type: CargoSellBlacklist
 
 # LMG
 

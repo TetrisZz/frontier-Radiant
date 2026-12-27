@@ -15,12 +15,13 @@
     sprite: Objects/Weapons/Guns/Shotguns/bulldog.rsi
   - type: GunSpreadModifier
     spread: 1.1
+  - type: NFWeaponDetails # Radiant Sector
+    class: weapon-details-class-shotgun # Radiant Sector
+    manufacturer: weapon-details-manufacturer-cybersun-industries # Radiant Sector
   - type: Gun
     selectedMode: FullAuto
     availableModes:
     - FullAuto
-  - type: NFWeaponDetails
-    manufacturer: weapon-details-manufacturer-gorlex-steel-works
 
 - type: entity
   id: NFWeaponShotgunDoubleBarreled

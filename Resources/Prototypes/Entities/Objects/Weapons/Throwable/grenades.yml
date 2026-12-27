@@ -84,6 +84,7 @@
   - type: Sprite
     sprite: Objects/Weapons/Grenades/flashbang.rsi
   - type: FlashOnTrigger
+    needStunFlashImmunity: true # Radiant Sector
     keysIn:
     - timer
     range: 7

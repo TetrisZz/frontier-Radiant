@@ -25,6 +25,9 @@
   - type: Clothing
     slots: [wallet]
     quickEquip: false
+  - type: ShipyardSellCondition # Radiant Sector ↓
+    preserveOnSale: true
+  - type: CargoSellBlacklist # Radiant Sector ↑
 
 - type: entity
   parent: EEPassport

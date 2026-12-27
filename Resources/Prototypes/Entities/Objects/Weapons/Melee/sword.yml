@@ -47,6 +47,7 @@
   - type: Tag
     tags:
     - Machete
+    - ScannerGateReaction # Radiant Sector
   - type: Sprite
     sprite: Objects/Weapons/Melee/cutlass.rsi
   - type: MeleeWeapon
@@ -72,6 +73,7 @@
   - type: Tag
     tags:
     - Machete
+    - ScannerGateReaction # Radiant Sector
   - type: Sprite
     sprite: Objects/Weapons/Melee/machete.rsi
   - type: MeleeWeapon
@@ -116,6 +118,7 @@
   - type: Tag
     tags:
     - CaptainSabre
+    - ScannerGateReaction # Radiant Sector
   - type: DisarmMalus
   - type: SentienceTarget
     flavorKind: station-event-random-sentience-flavor-inanimate
@@ -137,6 +140,7 @@
   - type: Tag
     tags:
     - Katana
+    - ScannerGateReaction # Radiant Sector
   - type: Sprite
     sprite: Objects/Weapons/Melee/katana.rsi
   - type: MeleeWeapon

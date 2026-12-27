@@ -173,7 +173,8 @@
       weight: 0.35
       children:
       - id: ClothingOuterArmorHeavy
-      - id: ClothingOuterVestWeb
+#      - id: ClothingOuterVestWeb # Radiant Sector
+      - id: ClothingOuterArmorElitePunkRandomized # Radiant Sector
 
 - type: entityTable
   id: TableDungeonLootMercenaryShields

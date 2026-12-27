@@ -4,8 +4,8 @@ meta:
   engineVersion: 283.1.5
   forkId: ""
   forkVersion: ""
-  time: 11/03/2026 05:28:50
-  entityCount: 8177
+  time: 12/01/2026 07:16:45
+  entityCount: 8178
 maps: []
 grids:
 - 1
@@ -21053,6 +21053,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 40.5,25.5
+- proto: ChemMasterPhoenixPersistent
+  entities:
+  - uid: 6976
+    components:
+    - type: Transform
+      parent: 1
+      pos: -19.5,4.5
 - proto: ChessBoard
   entities:
   - uid: 2685
@@ -53186,11 +53193,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -5.5,-46.5
-  - uid: 6805
-    components:
-    - type: Transform
-      parent: 1
-      pos: 35.5,-31.5
   - uid: 6806
     components:
     - type: Transform
@@ -53203,11 +53205,6 @@ entities:
       pos: -21.5,10.5
 - proto: RandomVendingSnacks
   entities:
-  - uid: 6808
-    components:
-    - type: Transform
-      parent: 1
-      pos: -14.5,-31.5
   - uid: 6809
     components:
     - type: Transform
@@ -55184,11 +55181,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -24.5,8.5
-  - uid: 7457
-    components:
-    - type: Transform
-      parent: 1
-      pos: -19.5,4.5
 - proto: SmartFridgeVirologyRadiant
   entities:
   - uid: 2934
@@ -57759,6 +57751,11 @@ entities:
       pos: 31.5,-46.5
 - proto: VendingMachineChemDrobe
   entities:
+  - uid: 6805
+    components:
+    - type: Transform
+      parent: 1
+      pos: 35.5,-31.5
   - uid: 7456
     components:
     - type: Transform
@@ -57854,6 +57851,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 44.5,-4.5
+- proto: VendingMachineGeneDrobe
+  entities:
+  - uid: 6808
+    components:
+    - type: Transform
+      parent: 1
+      pos: -14.5,-31.5
 - proto: VendingMachineMediDrobe
   entities:
   - uid: 7472
@@ -57861,6 +57865,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 21.5,-26.5
+- proto: VendingMachineMediDrobePOI
+  entities:
+  - uid: 7457
+    components:
+    - type: Transform
+      parent: 1
+      pos: 41.5,-4.5
 - proto: VendingMachineNutri
   entities:
   - uid: 7473
@@ -57887,13 +57898,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 26.5,-46.5
-- proto: VendingMachineRobotics
-  entities:
-  - uid: 7477
-    components:
-    - type: Transform
-      parent: 1
-      pos: 34.5,-10.5
 - proto: VendingMachineSecPhoenix
   entities:
   - uid: 7478
@@ -57951,6 +57955,11 @@ entities:
       pos: 31.5,-10.5
 - proto: VendingMachineViroDrobe
   entities:
+  - uid: 7390
+    components:
+    - type: Transform
+      parent: 1
+      pos: 34.5,-10.5
   - uid: 7487
     components:
     - type: Transform

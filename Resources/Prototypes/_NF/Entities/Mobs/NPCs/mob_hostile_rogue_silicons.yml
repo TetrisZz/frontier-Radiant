@@ -210,7 +210,8 @@
   abstract: true
   components:
   - type: HitscanBatteryAmmoProvider
-    proto: NFRedLightLaser
+#    proto: NFRedLightLaser # Radiant Sector
+    proto: NFRedMediumLaser # Radiant Sector
     fireCost: 100
 
 - type: entity
@@ -1139,11 +1140,13 @@
       120: 0.7 # Radiant_sector
       160: 0.5 # Radiant_sector
   - type: HitscanBatteryAmmoProvider
-    proto: NFRedLaserPractice
+    proto: RSRedSuperLightLaser # Radiant sector
+#    proto: NFRedLaserPractice # Radiant sector
     fireCost: 10
   - type: Gun
     showExamineText: false
-    fireRate: 8
+#    fireRate: 8 # Radiant sector
+    fireRate: 7 # Radiant sector
     minAngle: 1
     maxAngle: 10
 #    angleIncrease: 1

@@ -13,6 +13,11 @@
     sprite: Objects/Weapons/Guns/Battery/laser_cannon.rsi
   - type: Clothing
     sprite: Objects/Weapons/Guns/Battery/laser_cannon.rsi
+  - type: Gun # Radiant Sector
+    minAngle: 1 # Radiant Sector
+    maxAngle: 2 # Radiant Sector
+    angleIncrease: 0.5 # Radiant Sector
+    angleDecay: 4 # Radiant Sector
 
 - type: entity
   id: NFWeaponEnergyRifleSniperXrayCannon
@@ -26,3 +31,8 @@
     sprite: Objects/Weapons/Guns/Battery/xray.rsi
   - type: Clothing
     sprite: Objects/Weapons/Guns/Battery/xray.rsi
+  - type: Gun # Radiant Sector
+    minAngle: 1 # Radiant Sector
+    maxAngle: 2 # Radiant Sector
+    angleIncrease: 0.5 # Radiant Sector
+    angleDecay: 4 # Radiant Sector

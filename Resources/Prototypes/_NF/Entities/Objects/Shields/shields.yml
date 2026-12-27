@@ -9,6 +9,10 @@
     sprite: _radiant/Objects/Weapons/Melee/e_shield.rsi #move to radiant folder
   - type: PointLight
     color: blue
+  - type: WarnOnCryoSleep # Radiant Sector ↓
+  - type: ShipyardSellCondition
+    preserveOnSale: true
+  - type: CargoSellBlacklist # Radiant Sector ↑
 
 - type: entity
   name: metal shield

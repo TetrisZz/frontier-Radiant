@@ -11,6 +11,9 @@
         map: ["enum.GunVisualLayers.Base"]
       - state: mag-0
         map: ["enum.GunVisualLayers.Mag"]
+  - type: NFWeaponDetails
+    class: weapon-details-class-assault-rifle
+    manufacturer: weapon-details-manufacturer-frontier-gunsmith-consortium
   - type: Gun
     examineCaliber: gun-examine-caliber-30
     soundGunshot:
@@ -68,6 +71,9 @@
   - type: Appearance
   - type: Clothing
     sprite: Objects/Weapons/Guns/Battery/energy_shotgun.rsi
+  - type: NFWeaponDetails
+    class: weapon-details-class-shotgun
+    manufacturer: weapon-details-manufacturer-acorp
   - type: Gun
     fireRate: 2
     soundGunshot:

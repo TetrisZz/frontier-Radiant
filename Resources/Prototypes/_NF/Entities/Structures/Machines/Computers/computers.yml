@@ -8,8 +8,10 @@
   - type: Computer
     board: AdvancedRadarConsoleCircuitboard
   - type: RadarConsole
-    maxRange: 768
-    maxIffRange: 1100 # a bit over sqrt(2) * 768
+#    maxRange: 768
+#    maxIffRange: 1100 # a bit over sqrt(2) * 768
+    maxRange: 1024 # Radiant Sector
+    maxIffRange: 1500 # Radiant Sector
   - type: Sprite
     layers:
     - map: ["computerLayerBody"]

@@ -53,6 +53,9 @@
         decal2:
           Open: { visible: false }
           Closed: { visible: true }
+  - type: Tag
+    tags:
+    - Pouch
 
 # VARIANTS
 #region utility

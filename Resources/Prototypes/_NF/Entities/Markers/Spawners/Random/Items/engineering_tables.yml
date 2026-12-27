@@ -349,28 +349,28 @@
     - id: BluespaceMatterBinStockPartRandomVeryLow
       weight: 0.05
 
-# region PowerCells
+# region PowerCells # Radiant sector edit
 - type: entityTable
   id: TableDungeonLootEngineeringPowerCells
   table: !type:GroupSelector
     children:
     - id: TreasureTechnicalDocument # Radiant sector
-      weight: 0.20 # Radiant sector
+      weight: 0.2 # Radiant sector
     - id: PowerCellPotato
-      weight: 0.05
+      weight: 0.12
     - id: PowerCellSmall
-      weight: 0.05
+      weight: 0.25
     - id: PowerCellMedium
       weight: 0.25
     - id: PowerCellHigh
 #      weight: 0.35 # Radiant sector
-      weight: 0.3 # Radiant sector
+      weight: 0.1 # Radiant sector
     - id: PowerCellHyper
 #      weight: 0.2 # Radiant sector
-      weight: 0.1 # Radiant sector
+      weight: 0.05 # Radiant sector
     - id: PowerCellMicroreactor
 #      weight: 0.09 # Radiant sector
-      weight: 0.04 # Radiant sector
+      weight: 0.02 # Radiant sector
     - id: PowerCellAntiqueProto
       weight: 0.01
 

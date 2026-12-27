@@ -45,6 +45,7 @@ public static class ShipSaveYamlSanitizer
         "MindContainer",
         "VendingMachine",
         "Forensics",
+        "PinpointerTarget",
     };
 
     // Fill components that are normally removed from ship saves.

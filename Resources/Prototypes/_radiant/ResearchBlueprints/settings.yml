@@ -51,7 +51,7 @@
   id: ScrapProcessor
   parent: Default
   tier: 1
-  allowedRarities: [research-technology-blueprint-common]
+  allowedRarities: [research-technology-blueprint-common, research-technology-blueprint-uncommon, research-technology-blueprint-rare]
 
 - type: blueprintMaterialTier
   id: Common

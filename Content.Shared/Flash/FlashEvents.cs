@@ -7,7 +7,13 @@ namespace Content.Shared.Flash;
 /// Raised on the target hit by the flash and their inventory items.
 /// </summary>
 [ByRefEvent]
-public record struct FlashAttemptEvent(EntityUid Target, EntityUid? User, EntityUid? Used, bool Cancelled = false) : IInventoryRelayEvent
+public record struct FlashAttemptEvent(
+    EntityUid Target,
+    EntityUid? User,
+    EntityUid? Used,
+    bool Cancelled = false,
+    bool IgnoreFlashImmunity = false
+) : IInventoryRelayEvent
 {
     SlotFlags IInventoryRelayEvent.TargetSlots => SlotFlags.HEAD | SlotFlags.EYES | SlotFlags.MASK;
 }

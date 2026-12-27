@@ -14,6 +14,7 @@
   - type: Stack
     count: 20
     stackType: BlackMoney
+  - type: ShipSavingBlacklist
   - type: StaticPrice
     price: 0
   - type: StackPrice
@@ -59,6 +60,7 @@
     sprite: _radiant/Objects/Devices/sepuplink.rsi
     layers:
     - state: icon-on
+  - type: ShipSavingBlacklist
   - type: Item
     storedRotation: -90
     sprite: _radiant/Objects/Devices/sepuplink.rsi

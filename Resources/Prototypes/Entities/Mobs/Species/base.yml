@@ -212,7 +212,7 @@
   - type: BodyEmotes
     soundsId: GeneralBodyEmotes
   - type: EmoteOnDamage #radiant sector start
-    emoteChance: 0.45
+    emoteChance: 0.6
     emoteCooldown: 6s
     minimumDamage: 5
     maximumDamage: 60

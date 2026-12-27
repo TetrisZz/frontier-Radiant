@@ -7,7 +7,7 @@ armor-reduction-value = - [color=yellow]{ $type }[/color] урон снижае�
 armor-damage-type-blunt = Ударный
 armor-damage-type-slash = Режущий
 armor-damage-type-piercing = Колющий
-armor-damage-type-heat = Высокотемпературный
+armor-damage-type-heat = Термический
 armor-damage-type-radiation = Радиационный
 armor-damage-type-caustic = Кислотный
 armor-damage-type-bloodloss = От кровопотери

@@ -132,8 +132,10 @@
         enum.WiresUiKey.Key:
           type: WiresBoundUserInterface
   - type: RadarConsole
+    maxRange: 384 # Radiant Sector
+    maxIffRange: 768 # Radiant Sector
   - type: WorldLoader
-    radius: 256
+    radius: 384 # Radiant Sector 256 - 384
   - type: PointLight
     radius: 1.5
     energy: 4.0

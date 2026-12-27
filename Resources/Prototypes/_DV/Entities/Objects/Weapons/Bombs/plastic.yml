@@ -27,3 +27,7 @@
     intensitySlope: 10
     maxIntensity: 10
     canCreateVacuum: false
+  - type: WarnOnCryoSleep # Radiant Sector ↓
+  - type: ShipyardSellCondition
+    preserveOnSale: true
+  - type: CargoSellBlacklist # Radiant Sector ↑

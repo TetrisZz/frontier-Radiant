@@ -46,6 +46,8 @@
         mask:
         - Impassable
         - BulletImpassable
+  - type: WarnOnCryoSleep # Radiant Sector ↓
+  - type: CargoSellBlacklist # Radiant Sector ↑
 
 - type: entity
   name: tracking kit box

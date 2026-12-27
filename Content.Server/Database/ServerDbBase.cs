@@ -2207,6 +2207,7 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
             await using var db = await GetDb();
 
             return await db.DbContext.NFLibraryBook
+                .OrderByDescending(b => b.Id)
                 .ToListAsync();
         }
 

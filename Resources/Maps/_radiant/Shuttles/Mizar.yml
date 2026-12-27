@@ -5687,27 +5687,6 @@ entities:
     - type: Transform
       pos: 15.5,-9.5
       parent: 1
-- proto: CrateChemistryD
-  entities:
-  - uid: 706
-    components:
-    - type: Transform
-      pos: -0.5,1.5
-      parent: 1
-- proto: CrateChemistryP
-  entities:
-  - uid: 707
-    components:
-    - type: Transform
-      pos: -0.5,2.5
-      parent: 1
-- proto: CrateChemistryS
-  entities:
-  - uid: 708
-    components:
-    - type: Transform
-      pos: 0.5,1.5
-      parent: 1
 - proto: CrateMaterialBiomass
   entities:
   - uid: 527

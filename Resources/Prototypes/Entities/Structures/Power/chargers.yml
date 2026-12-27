@@ -72,7 +72,7 @@
   parent: BaseItemRecharger
   id: PowerCellRecharger
   name: cell recharger
-  categories: [HideSpawnMenu] # Frontier: use the weapon recharger
+#  categories: [HideSpawnMenu] # Frontier: use the weapon recharger # Radiant Sector
   components:
   - type: Sprite
     sprite: Structures/Power/cell_recharger.rsi

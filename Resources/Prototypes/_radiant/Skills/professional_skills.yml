@@ -39,7 +39,7 @@
   skill: Shooting
   level: 1
   actions: Shoot
-  targets: [NFWeaponPistolViper, NFWeaponEnergyRifleAssaultLaserRepeater, NFWeaponEnergySubMachineGunDeltaV, NFWeaponShotgunHandmade, NFWeaponPistolFlintlock]
+  targets: [NFWeaponPistolViper, NFWeaponEnergyRifleAssaultLaserRepeater, NFWeaponEnergySubMachineGunR7L, NFWeaponEnergySubMachineGunDeltaV, NFWeaponShotgunHandmade, NFWeaponPistolFlintlock]
 
 - type: professionalSkillRequirement
   id: AdvancedEnergyWeapons

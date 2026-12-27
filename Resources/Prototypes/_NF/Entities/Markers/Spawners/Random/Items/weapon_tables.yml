@@ -45,7 +45,8 @@
       - id: CaptainSabreHilt
       - id: Gohei
     - !type:NestedSelector
-      weight: 0.05
+#      weight: 0.05 # Radiant sector
+      weight: 0.1 # Radiant sector
       tableId: TableDungeonLootWeaponsMeleeTier2
 
 # region melee T2
@@ -66,7 +67,8 @@
       - id: ClothingHandsKnuckleDusters
       - id: PowerDrill
     - !type:NestedSelector
-      weight: 0.05
+#      weight: 0.05 # Radiant sector
+      weight: 0.1 # Radiant sector
       tableId: TableDungeonLootWeaponsMeleeTier3
 
 # region melee T3
@@ -92,7 +94,8 @@
       - id: Wakizashi
       - id: Machete
     - !type:NestedSelector
-      weight: 0.05
+#      weight: 0.05 # Radiant sector
+      weight: 0.1 # Radiant sector
       tableId: TableDungeonLootWeaponsMeleeTier4
 
 # region melee T4
@@ -122,7 +125,8 @@
       - id: WeaponCrusher
       - id: WeaponCrusherGlaive
     - !type:NestedSelector
-      weight: 0.05
+#      weight: 0.05 # Radiant sector
+      weight: 0.1 # Radiant sector
       tableId: TableDungeonLootWeaponsMeleeTier5
 
 # region melee T5
@@ -147,7 +151,8 @@
       - id: EnergyKatana
       - id: Truncheon
     - !type:NestedSelector
-      weight: 0.05
+#      weight: 0.05 # Radiant sector
+      weight: 0.1 # Radiant sector
       tableId: TableDungeonLootWeaponsMeleeUnique
 
 # region melee unique
@@ -159,13 +164,13 @@
     - id: ArmBlade
     - id: Kanabou
 
-# region ranged
+# region ranged # Radiant Sector change
 - type: entityTable
   id: TableDungeonLootWeaponsRanged
   table: !type:GroupSelector
     children:
     - !type:NestedSelector
-      weight: 0.4
+      weight: 0.2
       tableId: TableDungeonLootWeaponsRangedTier1
     - !type:NestedSelector
       weight: 0.2
@@ -176,7 +181,7 @@
     - id: WeaponCaseShortDocumentsFilled
       weight: 0.1
     - !type:NoneSelector
-      weight: 0.2
+      weight: 0.4
 #    - !type:NestedSelector
 #      weight: 0.5
 #      tableId: TableDungeonLootWeaponsRangedTier4
@@ -193,7 +198,7 @@
       weight: 0.95
       children:
       - id: WeaponCaseShortMk58Expedition
-      - id: WeaponCaseShortUniversalExpedition
+#      - id: WeaponCaseShortUniversalExpedition # Radiant sector
       - id: WeaponCaseShortWhisper # Radiant_sector
       - id: WeaponCaseShortPollockExpedition
       - id: WeaponCaseShortFaithExpedition
@@ -205,7 +210,8 @@
       - id: WeaponCaseLongRepeaterExpedition
       - id: WeaponCaseLongSniperCeremonialExpedition
     - !type:NestedSelector
-      weight: 0.05
+#      weight: 0.05 # Radiant sector
+      weight: 0.1 # Radiant sector
       tableId: TableDungeonLootWeaponsRangedTier2
 
 # region ranged T2
@@ -220,7 +226,7 @@
       - id: WeaponCaseShortN1984Expedition
       - id: WeaponCaseShortViper
       - id: WeaponCaseShortFitzExpedition
-      - id: WeaponCaseShortWard45Expedition
+#      - id: WeaponCaseShortWard45Expedition # Radiant sector
       - id: WeaponCaseShortSchofield # Radiant_sector
       - id: WeaponCaseShortNabat # Radiant_sector
       - id: WeaponCaseShortRevolverPirate
@@ -235,7 +241,8 @@
 #      - id: WeaponCaseLongKammererExpedition # Radiant_sector
       - id: WeaponCaseShortLaserGunExpedition
     - !type:NestedSelector
-      weight: 0.05
+#      weight: 0.05 # Radiant sector
+      weight: 0.1 # Radiant sector
       tableId: TableDungeonLootWeaponsRangedTier3
 
 # region ranged T3
@@ -263,7 +270,8 @@
       - id: WeaponCaseLongEnergyGunExpedition # Radiant_sector
       - id: WeaponCaseLongLaserCannonExpedition # Radiant_sector
     - !type:NestedSelector
-      weight: 0.05
+#      weight: 0.05 # Radiant sector
+      weight: 0.1 # Radiant sector
       tableId: TableDungeonLootWeaponsRangedTier4
 
 # region ranged T4
@@ -294,7 +302,8 @@
       - id: WeaponCaseLongXrayCannonExpedition
       - id: WeaponCaseLongTemperatureGunExpedition
     - !type:NestedSelector
-      weight: 0.05
+#      weight: 0.05 # Radiant sector
+      weight: 0.1 # Radiant sector
       tableId: TableDungeonLootWeaponsRangedTier5
 
 # region ranged T5

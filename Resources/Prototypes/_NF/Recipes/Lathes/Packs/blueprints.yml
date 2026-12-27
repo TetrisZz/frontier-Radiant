@@ -20,6 +20,8 @@
   - HamtrPeripheralsElectronics
   - MechEquipmentGrabberSmall
   - VimHarness
+  # PortableFission # Radiant Sector
+  - PowerCellMicroreactor # Radiant Sector
   # AudioVisualCommunication
   - TelecomServerCircuitboard
   - NFHolopadShipMachineCircuitboard
@@ -222,6 +224,17 @@
   # HardsuitsArmored
   - ClothingOuterHardsuitMercenary
   - ClothingOuterHardsuitPrivateSecurity
+  # Radiant Sector
+  - ClothingOuterArmorRiot
+  - ClothingHeadHelmetRiot
+  - NFRiotShield
+  - ClothingMaskGasSwatRS
+  - NFWeaponEnergyRifleAssaultLaserRepeater
+  - NFWeaponEnergyPistolLaserAdvancedRS
+  - NFWeaponEnergyPistolLaserRS
+  - NFWeaponEnergyRifleSniperCannon
+  - NFWeaponEnergyRifleCarbineRS
+  - NFWeaponEnergyRifleSniperXrayCannon
   # HardsuitsOldWar
   - ClothingOuterHardsuitSurplus
   # ArsenalStyle
@@ -343,6 +356,12 @@
   - JetpackCaptain
   # BasicMagnetsTech
   - ClothingShoesBootsMagSci
+  # BluespaceStorage # Radiant Sector
+  - ClothingShoesBootsJump # Radiant Sector
+  - ClothingBackpackHolding # Radiant Sector
+  - ClothingBackpackSatchelHolding # Radiant Sector
+  - ClothingBackpackDuffelHolding # Radiant Sector
+  - ClothingBackpackMessengerHolding # Radiant Sector
   # GravityResistantTech
   - NFClothingShoesBootsMoon
   # AnomalyCoreHarnessing
@@ -461,11 +480,6 @@
   - ClothingOuterHardsuitMime
   - ClothingOuterHardsuitPilot
   #Radiant Sector
-  - ClothingShoesBootsJump 
-  - ClothingOuterArmorRiot
-  - ClothingHeadHelmetRiot
-  - NFRiotShield
-  - ClothingMaskGasSwatRS
   - BoomBoxPinkRS
   - BoomBoxRS
   - BoomBoxBlueRS
@@ -586,13 +600,15 @@
   # AdvancedPowercells
   - PowerCellHigh
   - TurboItemRechargerCircuitboard
+  # Radiant Sector
+  - HandheldLanguageTranslator
   # BluespaceStorage
-  - ClothingBackpackHolding
-  - ClothingBackpackSatchelHolding
-  - ClothingBackpackDuffelHolding
-  - ClothingBackpackMessengerHolding
-  # PortableFission
-  - PowerCellMicroreactor
+#  - ClothingBackpackHolding # Radiant Sector
+#  - ClothingBackpackSatchelHolding # Radiant Sector
+#  - ClothingBackpackDuffelHolding # Radiant Sector
+#  - ClothingBackpackMessengerHolding # Radiant Sector
+#  # PortableFission
+#  - PowerCellMicroreactor # Radiant Sector
   # HardsuitsBasic
   - ClothingOuterHardsuitSpatio
   - ClothingOuterHardsuitPilot

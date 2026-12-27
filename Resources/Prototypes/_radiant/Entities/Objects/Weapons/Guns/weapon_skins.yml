@@ -25,7 +25,7 @@
 - type: weaponSkin
   id: WeaponSkinNocturne25
   name: weapon-skin-name-nocturne-25
-  weapons: [NFWeaponPistolUniversal, NFWeaponPistolCobra]
+  weapons: [NFWeaponPistolCobra]
   sprite: _radiant/Objects/Weapons/Guns/Pistols/mur.rsi
   state: base
   itemSprite: _radiant/Objects/Weapons/Guns/Pistols/mur.rsi

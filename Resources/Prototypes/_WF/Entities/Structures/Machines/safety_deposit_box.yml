@@ -42,7 +42,7 @@
     sprite: _WF/Objects/Economy/depositboxsmall.rsi
     state: icon
   - type: Item
-    size: Small
+    size: Normal
   - type: SafetyDepositBox
     cost: 150000
   - type: Storage

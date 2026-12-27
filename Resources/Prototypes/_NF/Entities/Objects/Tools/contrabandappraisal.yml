@@ -10,6 +10,9 @@
   - type: Item
     sprite: _NF/Objects/Tools/appraisal-tool.rsi
   - type: ContrabandPriceGun
+  - type: PhysicalComposition # Radiant Sector add PhysicalComposition
+    materialComposition:
+      Steel: 250
   - type: UseDelay
     delay: 1
   - type: Clothing
@@ -42,6 +45,9 @@
   - type: ContrabandPriceGun
     currency: Doubloon
     locStringPrefix: pirate-
+  - type: PhysicalComposition # Radiant Sector add PhysicalComposition
+    materialComposition:
+      Steel: 250
   - type: UseDelay
     delay: 1
   - type: Tag

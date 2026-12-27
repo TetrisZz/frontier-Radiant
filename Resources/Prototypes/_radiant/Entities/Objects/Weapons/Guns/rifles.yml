@@ -16,6 +16,9 @@
     sprite: _radiant/Objects/Weapons/Guns/Rifles/tw-44/tiny.rsi
   - type: Item
     sprite: _radiant/Objects/Weapons/Guns/Rifles/tw-44/tiny.rsi
+  - type: NFWeaponDetails
+    class: weapon-details-class-assault-rifle
+    manufacturer: weapon-details-manufacturer-acorp
   - type: Gun
     fireRate: 3.5
     projectileSpeed: 35
@@ -108,6 +111,9 @@
         whitelist:
           tags:
             - CartridgeHigh2Rifle
+  - type: NFWeaponDetails
+    class: weapon-details-class-assault-rifle
+    manufacturer: weapon-details-manufacturer-acorp
   - type: ContainerContainer
     containers:
       gun_magazine: !type:ContainerSlot
@@ -133,6 +139,9 @@
         map: ["enum.GunVisualLayers.Mag"]
   - type: Clothing
     sprite: _radiant/Objects/Weapons/Guns/Rifles/m.rsi
+  - type: NFWeaponDetails
+    class: weapon-details-class-assault-rifle
+    manufacturer: weapon-details-manufacturer-frontier-gunsmith-consortium
   - type: Gun
     minAngle: 1
     maxAngle: 5
@@ -195,6 +204,9 @@
         map: ["enum.GunVisualLayers.Mag"]
   - type: Clothing
     sprite: _radiant/Objects/Weapons/Guns/Rifles/heckler.rsi
+  - type: NFWeaponDetails
+    class: weapon-details-class-assault-rifle
+    manufacturer: weapon-details-manufacturer-frontier-gunsmith-consortium
   - type: Gun
     fireRate: 4
     angleDecay: 7

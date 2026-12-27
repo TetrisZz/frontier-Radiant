@@ -3,8 +3,7 @@
   id: NFRedLightLaser
   damage:
     types:
-#      Heat: 10 # Radiant_sector
-      Heat: 7 # Radiant_sector
+      Heat: 10
   muzzleFlash: &lightMuzzleFlash
     sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
     state: muzzle_laser
@@ -21,8 +20,7 @@
   id: NFRedMediumLaser
   damage:
     types:
-#      Heat: 15 # Radiant sector
-      Heat: 14 # Radiant_sector
+      Heat: 15
 #  muzzleFlash:  # Radiant_sector start
 #    sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
 #    state: muzzle_beam_heavy
@@ -42,8 +40,7 @@
   id: NFRedHeavyLaser
   damage:
     types:
-#      Heat: 17.5
-      Heat: 17
+      Heat: 17.5
 #  muzzleFlash: # Radiant_sector start
 #    sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
 #    state: muzzle_beam_heavy

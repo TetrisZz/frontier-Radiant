@@ -334,23 +334,28 @@
   table: !type:GroupSelector
     children:
     - !type:GroupSelector
-      weight: 0.7
+#      weight: 0.7 # Radiant Sector
+      weight: 0.6 # Radiant Sector
       children:
       - id: ResearchDisk
-        weight: 0.35
+#        weight: 0.35 # Radiant Sector
+        weight: 0.3 # Radiant Sector
       - id: ResearchDisk5000
         weight: 0.5
       - id: ResearchDisk10000
-        weight: 0.15
+#        weight: 0.15 # Radiant Sector
+        weight: 0.2 # Radiant Sector
     - !type:GroupSelector
-      weight: 0.3
+#      weight: 0.3 # Radiant Sector
+      weight: 0.2 # Radiant Sector
       children:
       - id: TreasureCDDrive
       - id: TreasureHardDiskDrive
       - id: TreasureFlopDiskDrive
       - id: TreasureDatadiskEncrypted
     - id: WeaponCaseShortDocumentsFilled
-      weight: 0.01
+#      weight: 0.01 # Radiant Sector
+      weight: 0.2 # Radiant Sector
 
 - type: entityTable
   id: TableDungeonLootScienceFlatpacks

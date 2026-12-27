@@ -12,6 +12,11 @@
     sprite: Objects/Weapons/Guns/Battery/laser_gun.rsi
   - type: Clothing
     sprite: Objects/Weapons/Guns/Battery/laser_gun.rsi
+  - type: Gun # Radiant Sector
+    minAngle: 1 # Radiant Sector
+    maxAngle: 2 # Radiant Sector
+    angleIncrease: 0.5 # Radiant Sector
+    angleDecay: 4 # Radiant Sector
 
 - type: entity
   id: NFWeaponEnergyRifleCarbinePractice
@@ -29,6 +34,11 @@
   - type: HitscanBatteryAmmoProvider # Radiant_sector
     proto: NFRedLaserPractice # Radiant_sector
     fireCost: 62.5 # Radiant_sector
+  - type: Gun # Radiant Sector
+    minAngle: 1 # Radiant Sector
+    maxAngle: 2 # Radiant Sector
+    angleIncrease: 0.5 # Radiant Sector
+    angleDecay: 4 # Radiant Sector
 
 #region Pulse
 - type: entity
@@ -47,6 +57,11 @@
 #    startingCharge: 3000 # Radiant_sector
     maxCharge: 40000 # Radiant_sector
     startingCharge: 40000 # Radiant_sector
+  - type: Gun # Radiant Sector
+    minAngle: 1 # Radiant Sector
+    maxAngle: 2 # Radiant Sector
+    angleIncrease: 0.5 # Radiant Sector
+    angleDecay: 4 # Radiant Sector
 
 #region Other
 - type: entity
@@ -71,6 +86,10 @@
     selectedMode: SemiAuto
     availableModes:
     - SemiAuto
+    minAngle: 1 # Radiant Sector
+    maxAngle: 2 # Radiant Sector
+    angleIncrease: 0.5 # Radiant Sector
+    angleDecay: 4 # Radiant Sector
   - type: Battery
     maxCharge: 2000
     startingCharge: 2000
@@ -129,6 +148,10 @@
   - type: Gun
     soundGunshot:
       path: /Audio/_DV/Weapons/Guns/Gunshots/laser.ogg
+    minAngle: 1 # Radiant Sector
+    maxAngle: 2 # Radiant Sector
+    angleIncrease: 0.5 # Radiant Sector
+    angleDecay: 4 # Radiant Sector
   - type: Sprite
     sprite: Objects/Weapons/Guns/Battery/temp_gun.rsi
     layers:

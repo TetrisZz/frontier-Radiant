@@ -10,7 +10,7 @@ smuggling-report-nfsd-general = Обнаружен оборот контраба
 smuggling-report-nfsd-alternative = Обнаружен оборот контрабанды, вероятное место: {$location1} или {$location2}.
 smuggling-report-nfsd-specific = Обнаружен оборот контрабанды в {$location}.
 smuggling-report-nfsd-pod = Обнаружена капсула контрабанды. Предполагаемое местоположение: ({$x}, {$y})
-smuggling-report-pirate = Кто-то занимается контрабандой, вероятное местоположение капсулы: ({$x}, {$y})
+smuggling-report-pirate = У нас появился конкурент торговли контрабандой, разберитесь с ним. вероятное местоположение: ({$x}, {$y})
 
 deaddrop-faxed-hint-name = подозрительный факс
 deaddrop-faxed-hint-content = 

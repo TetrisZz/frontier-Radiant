@@ -21,6 +21,11 @@
   - type: HitscanBatteryAmmoProvider # Radiant_sector
     proto: NFRedMediumLaser # Radiant_sector
     fireCost: 62.5 # Radiant_sector
+  - type: Gun # Radiant Sector
+    minAngle: 1 # Radiant Sector
+    maxAngle: 2 # Radiant Sector
+    angleIncrease: 0.5 # Radiant Sector
+    angleDecay: 4 # Radiant Sector
 
 - type: entity
   categories: [ DoNotMap ]
@@ -43,6 +48,10 @@
   - type: Gun # Radiant_sector
     soundGunshot: # Radiant_sector
       path: /Audio/Weapons/Guns/Gunshots/laser_cannon.ogg # Radiant_sector
+    minAngle: 1 # Radiant Sector
+    maxAngle: 2 # Radiant Sector
+    angleIncrease: 0.5 # Radiant Sector
+    angleDecay: 4 # Radiant Sector
   - type: BatterySelfRecharger # Recharges 1 shot per 2 seconds
     autoRecharge: true
 #    autoRechargeRate: 30 # Radiant_sector
@@ -101,6 +110,7 @@
   - type: Battery
     maxCharge: 2000
     startingCharge: 2000
+  - type: ShipSavingBlacklist # Radiant Sector
   - type: ProjectileBatteryAmmoProvider
     proto: NFBulletDisabler
     fireCost: 100
@@ -169,6 +179,10 @@
   - type: Gun # Radiant_sector
     soundGunshot: # Radiant_sector
       path: /Audio/Weapons/Guns/Gunshots/laser_cannon.ogg # Radiant_sector
+    minAngle: 1 # Radiant Sector
+    maxAngle: 2 # Radiant Sector
+    angleIncrease: 0.5 # Radiant Sector
+    angleDecay: 4 # Radiant Sector
   - type: BatterySelfRecharger # Recharges 1 shot per 3 seconds
     autoRecharge: true
 #    autoRechargeRate: 20 # Radiant_sector
@@ -197,6 +211,11 @@
       - state: inhand-right
       - state: inhand-right-unshaded
         shader: unshaded
+  - type: Gun # Radiant Sector
+    minAngle: 1 # Radiant Sector
+    maxAngle: 2 # Radiant Sector
+    angleIncrease: 0.5 # Radiant Sector
+    angleDecay: 4 # Radiant Sector
 
 #region Pulse
 - type: entity
@@ -210,11 +229,21 @@
     sprite: Objects/Weapons/Guns/Battery/pulse_pistol.rsi
   - type: Clothing
     sprite: Objects/Weapons/Guns/Battery/pulse_pistol.rsi
+  - type: ShipSavingBlacklist # Radiant Sector
   - type: Battery # 20 shots
 #    maxCharge: 1200 # Radiant_sector
 #    startingCharge: 1200 # Radiant_sector
     maxCharge: 2000 # Radiant_sector
     startingCharge: 2000 # Radiant_sector
+  - type: Gun # Radiant Sector
+    minAngle: 1 # Radiant Sector
+    maxAngle: 2 # Radiant Sector
+    angleIncrease: 0.5 # Radiant Sector
+    angleDecay: 4 # Radiant Sector
+  - type: WarnOnCryoSleep # Radiant Sector ↓
+  - type: ShipyardSellCondition
+    preserveOnSale: true
+  - type: CargoSellBlacklist # Radiant Sector ↑
 
 #region Disablers
 - type: entity
@@ -231,6 +260,11 @@
 #  - type: Battery # 20 shots # Radiant_sector
 #    maxCharge: 1200 # Radiant_sector
 #    startingCharge: 1200 # Radiant_sector
+  - type: Gun # Radiant Sector
+    minAngle: 1 # Radiant Sector
+    maxAngle: 2 # Radiant Sector
+    angleIncrease: 0.5 # Radiant Sector
+    angleDecay: 4 # Radiant Sector
 
 - type: entity
   id: NFWeaponEnergyPistolDisablerPractice
@@ -243,6 +277,11 @@
     sprite: _NF/Objects/Weapons/Guns/Battery/practice_disabler.rsi
   - type: Clothing
     sprite: _NF/Objects/Weapons/Guns/Battery/practice_disabler.rsi
+  - type: Gun # Radiant Sector
+    minAngle: 1 # Radiant Sector
+    maxAngle: 2 # Radiant Sector
+    angleIncrease: 0.5 # Radiant Sector
+    angleDecay: 4 # Radiant Sector
 
 #region Other
 # Wizden ignored prototypes
@@ -266,6 +305,11 @@
       fireCost: 100
     - proto: NFAnomalousParticleSigmaStrong
       fireCost: 100
+  - type: Gun # Radiant Sector
+    minAngle: 1 # Radiant Sector
+    maxAngle: 2 # Radiant Sector
+    angleIncrease: 0.5 # Radiant Sector
+    angleDecay: 4 # Radiant Sector
   - type: Tag # Radiant sector
     tags:
     - Nonmetallic
@@ -289,6 +333,11 @@
       fireCost: 100
     - proto: NFAnomalousParticleSigmaStrong
       fireCost: 100
+  - type: Gun # Radiant Sector
+    minAngle: 1 # Radiant Sector
+    maxAngle: 2 # Radiant Sector
+    angleIncrease: 0.5 # Radiant Sector
+    angleDecay: 4 # Radiant Sector
   - type: Tag # Radiant sector
     tags:
     - Nonmetallic

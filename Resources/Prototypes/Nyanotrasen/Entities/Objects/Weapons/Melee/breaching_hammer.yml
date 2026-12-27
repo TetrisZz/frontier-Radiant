@@ -61,3 +61,7 @@
     slots:
     - back
     - suitStorage # Frontier - Same as axe
+  - type: WarnOnCryoSleep # Radiant Sector ↓
+  - type: ShipyardSellCondition
+    preserveOnSale: true
+  - type: CargoSellBlacklist # Radiant Sector ↑
