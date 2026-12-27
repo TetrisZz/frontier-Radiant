@@ -91,6 +91,8 @@
       visible: false
     - map: ["id"]
     - map: ["gloves"]
+    - map: [ "accessory1" ]
+    - map: [ "accessory2" ]
     - map: ["shoes"]
     - map: ["ears"]
     - map: ["outerClothing"]
@@ -161,6 +163,8 @@
     - map: ["enum.HumanoidVisualLayers.RHand"]
     - map: ["id"]
     - map: ["gloves"]
+    - map: [ "accessory1" ]
+    - map: [ "accessory2" ]
     - map: ["shoes"]
     - map: ["ears"]
     - map: ["outerClothing"]

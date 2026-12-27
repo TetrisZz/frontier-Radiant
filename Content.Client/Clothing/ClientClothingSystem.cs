@@ -43,6 +43,8 @@ public sealed class ClientClothingSystem : ClothingSystem
         {"back", "BACKPACK"},
         {"belt", "BELT"},
         {"gloves", "HAND"},
+        {"accessory1", "HAND"},
+        {"accessory2", "HAND"},
         {"shoes", "FEET"},
 		{"socks", "SOCKS"},
 	    {"underweart", "UNDERWEART"},

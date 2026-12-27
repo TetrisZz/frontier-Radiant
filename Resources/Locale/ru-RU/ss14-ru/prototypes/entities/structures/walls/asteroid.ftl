@@ -1,9 +1,9 @@
 ent-AsteroidRock = астероидный камень
     .desc = Каменистый астероид.
     .suffix = Низкое содержание руды
-ent-BaseRockGibtonite = { "" }
+ent-BaseRockGibtonite = железная порода
     .suffix = Гибтонит
-    .desc = { "" }
+    .desc = Рудная жила с гибтонитом.
 ent-AsteroidRockCoal = { ent-AsteroidRock }
     .desc = Рудная жила, богатая углём.
     .suffix = Уголь

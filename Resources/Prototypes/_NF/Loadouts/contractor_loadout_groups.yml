@@ -1321,3 +1321,12 @@
   - ContractorCrateEmotionalSupportRaccoon
   - ContractorCrateEmotionalSupportParrot
   - ContractorCrateEmotionalSupportMouse
+
+- type: loadoutGroup
+  id: ContractorAccessories
+  name: homkomat-category-accessories
+  minLimit: 0
+  loadouts:
+  - ContractorClothingAccessorySilverBracelet
+  - ContractorClothingAccessoryMoonEarring
+  - ContractorClothingAccessoryMoonWatch

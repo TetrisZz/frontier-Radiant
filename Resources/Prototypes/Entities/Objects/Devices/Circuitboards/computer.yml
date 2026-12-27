@@ -25,6 +25,17 @@
 
 - type: entity
   parent: BaseComputerCircuitboard
+  id: GunneryComputerCircuitboard
+  name: gunnery control computer board
+  description: A circuit board for a ship's gunnery control console.
+  components:
+  - type: ComputerBoard
+    prototype: ComputerGunneryConsole
+  - type: ComputerTabletopBoard
+    prototype: ComputerTabletopComputerGunneryConsole
+
+- type: entity
+  parent: BaseComputerCircuitboard
   id: AlertsComputerCircuitboard
   name: atmospheric alerts computer board
   description: A computer printed circuit board for an atmospheric alerts computer.

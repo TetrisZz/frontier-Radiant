@@ -1,0 +1,559 @@
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantGownBlack
+  result: ClothingUniformRadiantGownBlack
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantGownWhite
+  result: ClothingUniformRadiantGownWhite
+
+- type: latheRecipe
+  parent: NFBaseCoatRecipe
+  id: ClothingOuterRadiantShawlWhite
+  result: ClothingOuterRadiantShawlWhite
+
+- type: latheRecipe
+  parent: NFBaseCoatRecipe
+  id: ClothingOuterRadiantShawlBlack
+  result: ClothingOuterRadiantShawlBlack
+
+- type: latheRecipe
+  parent: NFBaseCoatRecipe
+  id: ClothingOuterRadiantBomberGrey
+  result: ClothingOuterRadiantBomberGrey
+
+- type: latheRecipe
+  parent: NFBaseCoatRecipe
+  id: ClothingOuterRadiantWinterCoat
+  result: ClothingOuterRadiantWinterCoat
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantClassicSwimsuit
+  result: ClothingUniformRadiantClassicSwimsuit
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantClassicSwimsuitBlack
+  result: ClothingUniformRadiantClassicSwimsuitBlack
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantClassicSwimsuitRed
+  result: ClothingUniformRadiantClassicSwimsuitRed
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantClassicSwimsuitPink
+  result: ClothingUniformRadiantClassicSwimsuitPink
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantClassicSwimsuitBlue
+  result: ClothingUniformRadiantClassicSwimsuitBlue
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformCorsetDressBlue
+  result: ClothingUniformCorsetDressBlue
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformCorsetDressWhite
+  result: ClothingUniformCorsetDressWhite
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformCrimsonDress
+  result: ClothingUniformCrimsonDress
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformGothicLaceDress
+  result: ClothingUniformGothicLaceDress
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformJumpskirtBlackDress
+  result: ClothingUniformJumpskirtBlackDress
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformJumpskirtBlueTurtleneck
+  result: ClothingUniformJumpskirtBlueTurtleneck
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformJumpskirtDressBlack
+  result: ClothingUniformJumpskirtDressBlack
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformJumpskirtDressBlackTango
+  result: ClothingUniformJumpskirtDressBlackTango
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformJumpskirtDressRedTango
+  result: ClothingUniformJumpskirtDressRedTango
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformJumpskirtDressTraditional
+  result: ClothingUniformJumpskirtDressTraditional
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformJumpskirtFilTurtleneck
+  result: ClothingUniformJumpskirtFilTurtleneck
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformJumpskirtGothic
+  result: ClothingUniformJumpskirtGothic
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformJumpskirtGreenlok
+  result: ClothingUniformJumpskirtGreenlok
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformJumpskirtKimonoRS
+  result: ClothingUniformJumpskirtKimonoRS
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformJumpskirtPinkDress
+  result: ClothingUniformJumpskirtPinkDress
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformJumpskirtRedTurtleneck
+  result: ClothingUniformJumpskirtRedTurtleneck
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantKimonoBlack
+  result: ClothingUniformRadiantKimonoBlack
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantKimonoRed
+  result: ClothingUniformRadiantKimonoRed
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantTavernDress
+  result: ClothingUniformRadiantTavernDress
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformSheyaDress
+  result: ClothingUniformSheyaDress
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformSpecialGorichnaya
+  result: ClothingUniformSpecialGorichnaya
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformSpecialMaidRadiant
+  result: ClothingUniformSpecialMaidRadiant
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantWhiteYukata
+  result: ClothingUniformRadiantWhiteYukata
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantAsymmetricSkirtWhite
+  result: ClothingUniformRadiantAsymmetricSkirtWhite
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantWhiteSundress
+  result: ClothingUniformRadiantWhiteSundress
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantTwoToneKimono
+  result: ClothingUniformRadiantTwoToneKimono
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantGreenYukata
+  result: ClothingUniformRadiantGreenYukata
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantAsymmetricSkirt
+  result: ClothingUniformRadiantAsymmetricSkirt
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantClassicMaidDress
+  result: ClothingUniformRadiantClassicMaidDress
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantEveningRedDress
+  result: ClothingUniformRadiantEveningRedDress
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantLaceMaidDress
+  result: ClothingUniformRadiantLaceMaidDress
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantFloralSundress
+  result: ClothingUniformRadiantFloralSundress
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantOpenMaidDress
+  result: ClothingUniformRadiantOpenMaidDress
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantGildedDress
+  result: ClothingUniformRadiantGildedDress
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantTavernCorsetDress
+  result: ClothingUniformRadiantTavernCorsetDress
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantLaceWingDress
+  result: ClothingUniformRadiantLaceWingDress
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantTraditionalKimono
+  result: ClothingUniformRadiantTraditionalKimono
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantBlackQipao
+  result: ClothingUniformRadiantBlackQipao
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantPatternedBlackKimono
+  result: ClothingUniformRadiantPatternedBlackKimono
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantAsymmetricSkirtBlack
+  result: ClothingUniformRadiantAsymmetricSkirtBlack
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformBoomaTurtleneck
+  result: ClothingUniformBoomaTurtleneck
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformJumpsuitBlackSweatpants
+  result: ClothingUniformJumpsuitBlackSweatpants
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformJumpsuitBlueLok
+  result: ClothingUniformJumpsuitBlueLok
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformJumpsuitBlueSweatpants
+  result: ClothingUniformJumpsuitBlueSweatpants
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformJumpsuitFilLok
+  result: ClothingUniformJumpsuitFilLok
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformJumpsuitGreenLok
+  result: ClothingUniformJumpsuitGreenLok
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformJumpsuitRedLok
+  result: ClothingUniformJumpsuitRedLok
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformJumpsuitRedSweatpants
+  result: ClothingUniformJumpsuitRedSweatpants
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformJumpsuitSuitrBlack
+  result: ClothingUniformJumpsuitSuitrBlack
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformJumpsuitSuitRed
+  result: ClothingUniformJumpsuitSuitRed
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformPajamasBlueStripe
+  result: ClothingUniformPajamasBlueStripe
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformPajamasRedStripe
+  result: ClothingUniformPajamasRedStripe
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantBlackSuitFem
+  result: ClothingUniformRadiantBlackSuitFem
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantBlackSuitFemSkirt
+  result: ClothingUniformRadiantBlackSuitFemSkirt
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantBraskirt
+  result: ClothingUniformRadiantBraskirt
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantGrayTshirt
+  result: ClothingUniformRadiantGrayTshirt
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantReallyBlackSuit
+  result: ClothingUniformRadiantReallyBlackSuit
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantReallyBlackSuitSkirt
+  result: ClothingUniformRadiantReallyBlackSuitSkirt
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantSlimBodyShorts
+  result: ClothingUniformRadiantSlimBodyShorts
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantWhiteTshirt
+  result: ClothingUniformRadiantWhiteTshirt
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformTuxedo
+  result: ClothingUniformTuxedo
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantFittedTshirt
+  result: ClothingUniformRadiantFittedTshirt
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantStripedTracksuit
+  result: ClothingUniformRadiantStripedTracksuit
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformJumpsuitDungeonMaster
+  result: ClothingUniformJumpsuitDungeonMaster
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantBunnyRed
+  result: ClothingUniformRadiantBunnyRed
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantBunnyOpen
+  result: ClothingUniformRadiantBunnyOpen
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantBunnyBlue
+  result: ClothingUniformRadiantBunnyBlue
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantBunnyBlack
+  result: ClothingUniformRadiantBunnyBlack
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformJumpskirtSwimwearPink
+  result: ClothingUniformJumpskirtSwimwearPink
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformJumpskirtSwimwearRed
+  result: ClothingUniformJumpskirtSwimwearRed
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformSpecialMaidRadiantSwimsuit
+  result: ClothingUniformSpecialMaidRadiantSwimsuit
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformSpecialSwimsuit1
+  result: ClothingUniformSpecialSwimsuit1
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformSyBlackSwimsuit
+  result: ClothingUniformSyBlackSwimsuit
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantWhiteSwimsuit
+  result: ClothingUniformRadiantWhiteSwimsuit
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantVNeckBody
+  result: ClothingUniformRadiantVNeckBody
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantTankSwimsuit
+  result: ClothingUniformRadiantTankSwimsuit
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantLightStageLeotard
+  result: ClothingUniformRadiantLightStageLeotard
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantStageLeotard
+  result: ClothingUniformRadiantStageLeotard
+
+- type: latheRecipe
+  parent: NFBaseCoatRecipe
+  id: ClothingOuterCoatOccult
+  result: ClothingOuterCoatOccult
+
+- type: latheRecipe
+  parent: NFBaseCoatRecipe
+  id: ClothingOuterCoatRadiant
+  result: ClothingOuterCoatRadiant
+
+- type: latheRecipe
+  parent: NFBaseCoatRecipe
+  id: ClothingOuterCoatRadiantElite
+  result: ClothingOuterCoatRadiantElite
+
+- type: latheRecipe
+  parent: NFBaseCoatRecipe
+  id: ClothingOuterCoatRadiantLong
+  result: ClothingOuterCoatRadiantLong
+
+- type: latheRecipe
+  parent: NFBaseCoatRecipe
+  id: ClothingOuterCoatSkeletonTuxedo
+  result: ClothingOuterCoatSkeletonTuxedo
+
+- type: latheRecipe
+  parent: NFBaseCoatRecipe
+  id: ClothingOuterDraculaCoat
+  result: ClothingOuterDraculaCoat
+
+- type: latheRecipe
+  parent: NFBaseCoatRecipe
+  id: ClothingOuterGothCoat
+  result: ClothingOuterGothCoat
+
+- type: latheRecipe
+  parent: NFBaseCoatRecipe
+  id: ClothingOuterGothicCoat
+  result: ClothingOuterGothicCoat
+
+- type: latheRecipe
+  parent: NFBaseCoatRecipe
+  id: ClothingOuterSweaterFlower
+  result: ClothingOuterSweaterFlower
+
+- type: latheRecipe
+  parent: NFBaseCoatRecipe
+  id: ClothingOuterTailcoat
+  result: ClothingOuterTailcoat
+
+- type: latheRecipe
+  parent: NFBaseCoatRecipe
+  id: ClothingOuterWinterVSR93
+  result: ClothingOuterWinterVSR93
+
+- type: latheRecipe
+  parent: NFBaseCoatRecipe
+  id: ClothingOuterRadiantBathrobe
+  result: ClothingOuterRadiantBathrobe
+
+- type: latheRecipe
+  parent: NFBaseBootRecipe
+  id: ClothingShoesColorSandalsDeepBlack
+  result: ClothingShoesColorSandalsDeepBlack
+
+- type: latheRecipe
+  parent: NFBaseBootRecipe
+  id: ClothingShoesColorSandalsMint
+  result: ClothingShoesColorSandalsMint
+
+- type: latheRecipe
+  parent: NFBaseBootRecipe
+  id: ClothingShoesColorSandalsNeonPurple
+  result: ClothingShoesColorSandalsNeonPurple
+
+- type: latheRecipe
+  parent: NFBaseBootRecipe
+  id: ClothingShoesColorSandalsPink
+  result: ClothingShoesColorSandalsPink
+
+- type: latheRecipe
+  parent: NFBaseBootRecipe
+  id: ClothingShoesColorSandalsScarlet
+  result: ClothingShoesColorSandalsScarlet
+
+- type: latheRecipe
+  parent: NFBaseBootRecipe
+  id: ClothingShoesDame
+  result: ClothingShoesDame
+
+- type: latheRecipe
+  parent: NFBaseBootRecipe
+  id: ClothingShoesDameDov
+  result: ClothingShoesDameDov
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUnderwearBottomRadiantBee
+  result: ClothingUnderwearBottomRadiantBee
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUnderwearBottomRadiantStriped
+  result: ClothingUnderwearBottomRadiantStriped
+
+- type: latheRecipe
+  parent: NFBaseJumpsuitRecipe
+  id: ClothingUniformRadiantMaidDress
+  result: ClothingUniformRadiantMaidDress
+
+- type: latheRecipe
+  parent: NFBaseCoatRecipe
+  id: ClothingOuterRadiantMaidApron
+  result: ClothingOuterRadiantMaidApron

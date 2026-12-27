@@ -17,3 +17,74 @@
   - type: Construction
     graph: NFPresentBoxGraph
     node: NFPresentBoxNode
+
+- type: entity
+  id: GiftPaper
+  parent: ParcelWrap1
+  name: gift wrap
+  description: A sheet of festive wrapping paper.
+  components:
+  - type: Tag
+    tags: [GiftPaper]
+  - type: ParcelWrap
+    parcelPrototype: WrappedGift
+  - type: Sprite
+    sprite: Objects/Misc/ParcelWrap/parcel_wrap.rsi
+    state: brown
+    color: "#b93242"
+  - type: Item
+    size: Small
+
+- type: entity
+  id: GiftBox
+  parent: Present
+  name: gift box
+  description: A small box tied with a red ribbon.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Storage/gifts.rsi
+    layers:
+    - state: giftdeliverybox
+  - type: Construction
+    graph: GiftBox
+    node: box
+
+- type: entity
+  id: GiftCrate
+  parent: NFPresentBox
+  name: gift crate
+  description: A large box for bulky gifts.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Storage/gifts.rsi
+    layers:
+    - state: giftdeliverycrate
+  - type: Construction
+    graph: GiftBox
+    node: crate
+
+- type: entity
+  id: WrappedGift
+  parent: WrappedParcel
+  name: wrapped gift
+  description: A present wrapped in festive paper and tied with ribbon.
+  components:
+  - type: Sprite
+    sprite: _radiant/Objects/Storage/gifts.rsi
+    layers:
+    - state: giftdeliverypackage3
+      map: ["enum.WrappedParcelVisuals.Layer"]
+    - state: paper
+      sprite: _NF/Objects/Misc/parcel_labels.rsi
+      map: ["enum.PaperLabelVisuals.Layer"]
+      visible: false
+  - type: GenericVisualizer
+    visuals:
+      enum.WrappedParcelVisuals.Size:
+        enum.WrappedParcelVisuals.Layer:
+          Tiny: { state: giftdeliverypackage1 }
+          Small: { state: giftdeliverypackage2 }
+          Normal: { state: giftdeliverypackage3 }
+          Large: { state: giftdeliverypackage4 }
+          Huge: { state: giftdeliverypackage5 }
+          Ginormous: { state: giftdeliverypackage5 }

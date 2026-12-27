@@ -185,3 +185,47 @@
   components:
   - type: Sprite
     state: painting19
+
+- type: entity
+  id: PaintingRedSun
+  parent: PaintingBase
+  name: Red Sun
+  description: A framed painting on canvas.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Wallmounts/paintings.rsi
+    state: 36x24_art_1
+    offset: 0.4375, 0.625
+
+- type: entity
+  id: PaintingTheLastLight
+  parent: PaintingBase
+  name: The Last Light
+  description: A framed painting on canvas.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Wallmounts/paintings.rsi
+    state: 36x24_art_2
+    offset: 0.4375, 0.625
+
+- type: entity
+  id: PaintingScarletMask
+  parent: PaintingBase
+  name: Scarlet Mask
+  description: A framed painting on canvas.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Wallmounts/paintings.rsi
+    state: 36x24_art_3
+    offset: 0.4375, 0.625
+
+- type: entity
+  id: PaintingReachingOut
+  parent: PaintingBase
+  name: Reaching Out
+  description: A framed painting on canvas.
+  components:
+  - type: Sprite
+    sprite: _radiant/Structures/Wallmounts/paintings.rsi
+    state: 36x24_art_4
+    offset: 0.4375, 0.625

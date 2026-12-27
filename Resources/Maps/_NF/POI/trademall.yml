@@ -32501,11 +32501,6 @@ entities:
     - type: Transform
       pos: 2.5,16.5
       parent: 1
-  - uid: 2965
-    components:
-    - type: Transform
-      pos: -0.5,-37.5
-      parent: 1
   - uid: 3072
     components:
     - type: Transform
@@ -38707,6 +38702,13 @@ entities:
     components:
     - type: Transform
       pos: 2.5,22.5
+      parent: 1
+- proto: VendingMachineTradeMallPets
+  entities:
+  - uid: 2965
+    components:
+    - type: Transform
+      pos: -0.5,-37.5
       parent: 1
 - proto: VendingMachineTheater
   entities:

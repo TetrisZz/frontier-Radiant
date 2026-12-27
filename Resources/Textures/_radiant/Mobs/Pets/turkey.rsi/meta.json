@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from tgstation, adapted for SS14.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "turkey_male",
+      "directions": 4
+    },
+    {
+      "name": "turkey_female",
+      "directions": 4
+    },
+    {
+      "name": "turkey_m_dead",
+      "directions": 4
+    },
+    {
+      "name": "turkey_f_dead",
+      "directions": 4
+    },
+    {
+      "name": "turkey_butchered"
+    },
+    {
+      "name": "turkey_roasted"
+    }
+  ]
+}

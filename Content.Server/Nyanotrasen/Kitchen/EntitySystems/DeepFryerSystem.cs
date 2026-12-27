@@ -106,6 +106,7 @@ public sealed partial class DeepFryerSystem : SharedDeepfryerSystem
         _sawmill = Logger.GetSawmill("deepfryer");
 
         SubscribeLocalEvent<DeepFryerComponent, ComponentInit>(OnInitDeepFryer);
+        SubscribeLocalEvent<DeepFryerComponent, MapInitEvent>(OnMapInitDeepFryer, after: new[] { typeof(SharedSolutionContainerSystem) });
         SubscribeLocalEvent<DeepFryerComponent, PowerChangedEvent>(OnPowerChange);
         SubscribeLocalEvent<DeepFryerComponent, RefreshPartsEvent>(OnRefreshParts);
         SubscribeLocalEvent<DeepFryerComponent, MachineDeconstructedEvent>(OnDeconstruct);
@@ -547,8 +548,22 @@ public sealed partial class DeepFryerSystem : SharedDeepfryerSystem
         AfterInsert(uid, component, args.Thrown);
     }
 
+    private void OnMapInitDeepFryer(EntityUid uid, DeepFryerComponent component, MapInitEvent args)
+    {
+        if (!_solutionContainerSystem.TryGetSolution(uid, component.SolutionName, out var solution))
+            return;
+
+        component.Solution = solution.Value.Comp.Solution;
+        UpdateUserInterface(uid, component);
+        UpdateAmbientSound(uid, component);
+    }
+
     private void OnSolutionChange(EntityUid uid, DeepFryerComponent component, SolutionChangedEvent args)
     {
+        // A restored vat owns a serialized solution entity instead of the initial prototype solution.
+        if (args.Solution.Comp.Solution.Name == component.SolutionName)
+            component.Solution = args.Solution.Comp.Solution;
+
         UpdateUserInterface(uid, component);
         UpdateAmbientSound(uid, component);
     }

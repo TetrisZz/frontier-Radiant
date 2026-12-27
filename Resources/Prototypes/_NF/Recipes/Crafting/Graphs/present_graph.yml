@@ -11,3 +11,30 @@
               doAfter: 4
     - node: NFPresentBoxNode
       entity: NFPresentBox
+
+- type: constructionGraph
+  id: GiftBox
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: box
+      steps:
+      - material: Cardboard
+        amount: 1
+      - tag: GiftPaper
+        name: construction-graph-tag-gift-paper
+        icon: { sprite: Objects/Misc/ParcelWrap/parcel_wrap.rsi, state: brown }
+        doAfter: 2
+    - to: crate
+      steps:
+      - material: Cardboard
+        amount: 2
+      - tag: GiftPaper
+        name: construction-graph-tag-gift-paper
+        icon: { sprite: Objects/Misc/ParcelWrap/parcel_wrap.rsi, state: brown }
+        doAfter: 4
+  - node: box
+    entity: GiftBox
+  - node: crate
+    entity: GiftCrate

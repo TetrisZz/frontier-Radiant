@@ -174,7 +174,7 @@ public sealed partial class ShipyardSystem
             ConsolePopup(player, Loc.GetString("shipyard-save-success", ("ship", name)));
             _radio.SendRadioMessage(uid,
                 Loc.GetString("shipyard-save-traffic-announcement", ("ship", name), ("owner", captain)),
-                "Traffic", uid);
+                console.ShipyardChannel, uid);
             PlayConfirmSound(player, uid, console);
             _adminLogger.Add(LogType.ShipYardUsage, LogImpact.Low,
                 $"{ToPrettyString(player):actor} saved shuttle {name} via {ToPrettyString(uid)}");
@@ -346,8 +346,10 @@ public sealed partial class ShipyardSystem
             else
                 _shipOwnership.RegisterShipOwnership(grid, session);
             EnsureComp<LinkedLifecycleGridParentComponent>(grid);
-            if (!_shuttle.TryFTLDock(grid, shuttle, dockGrid))
-                throw new InvalidOperationException("No available FTL docking destination.");
+            // TryFTLDock returns false on a successful arrival without docking.
+            _shuttle.TryFTLDock(grid, shuttle, dockGrid);
+            if (Transform(dockGrid).MapUid is not { } destinationMap || Transform(grid).MapUid != destinationMap)
+                throw new InvalidOperationException("Unable to arrive at the shipyard destination.");
 
             _records.UpdateRegisteredShuttleFromId(id);
             if (loadedStation is { } recordStation

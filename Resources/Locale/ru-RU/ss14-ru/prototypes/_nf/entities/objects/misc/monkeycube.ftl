@@ -1,5 +1,5 @@
-ent-PoultryCubeBox = коробка куриных кубиков
-    .desc = Коробка с дегидрированными кубиками куриц и уток.
+ent-PoultryCubeBox = коробка птичьих кубиков
+    .desc = Коробка с дегидрированными кубиками куриц, уток и индеек.
 ent-ChickenCubeWrapped = куриный кубик
     .desc = Распакуй, чтобы получить горячую цыпочку.
 ent-DuckCubeWrapped = утиный кубик
@@ -18,7 +18,7 @@ ent-CowCubeWrapped = { ent-CowCube }
     .suffix = Завернутый
     .desc = Распакуй, чтобы получить корову.
 ent-FarmCubeBox = коробка веселой фермы
-    .desc = Набор кубиков для домашнего скота: курицы, коровы, свиньи, козы, утки! Просто добавьте воды!
+    .desc = Набор кубиков для домашнего скота: курицы, коровы, свиньи, козы, утки, индейки! Просто добавьте воды!
 ent-BatCube = кубик летучей мыши
     .desc = { ent-MothroachCube.desc }
 ent-ButterflyCube = кубик бабочки
@@ -49,3 +49,7 @@ ent-SnakeCube = змеиный кубик
     .desc = { ent-SnailCube.desc }
 ent-TarantulaCube = кубик тарантула
     .desc = { ent-SnakeCube.desc }
+
+ent-TurkeyCubeWrapped = { ent-TurkeyCube }
+    .desc = Разверните обёртку и смочите кубик водой.
+    .suffix = В обёртке

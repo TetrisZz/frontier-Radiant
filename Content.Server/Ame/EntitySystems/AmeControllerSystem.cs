@@ -44,6 +44,13 @@ public sealed class AmeControllerSystem : EntitySystem
 
     private void OnInit(EntityUid uid, AmeControllerComponent component, ComponentInit args)
     {
+        // Old ship saves can contain absolute times from a previous round.
+        if (component.NextUpdate > _gameTiming.CurTime + component.UpdatePeriod)
+        {
+            component.LastUpdate = _gameTiming.CurTime;
+            component.NextUpdate = _gameTiming.CurTime;
+        }
+
         _itemSlots.AddItemSlot(uid, SharedAmeControllerComponent.FuelSlotId, component.FuelSlot);
 
         UpdateUi(uid, component);

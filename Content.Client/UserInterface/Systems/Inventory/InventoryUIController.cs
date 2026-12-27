@@ -167,6 +167,12 @@ public sealed class InventoryUIController : UIController, IOnStateEntered<Gamepl
 
         foreach (var child in new List<Control>(_inventoryHotbar.Children))
         {
+            if (child is BoxContainer pair)
+            {
+                foreach (var button in pair.Children.ToArray())
+                    button.Orphan();
+            }
+
             if (child is not SlotControl)
                 _inventoryHotbar.RemoveChild(child);
         }
@@ -182,7 +188,25 @@ public sealed class InventoryUIController : UIController, IOnStateEntered<Gamepl
             var index = i;
             if (clothing.FirstOrNull(p => GetIndex(p.Value.ButtonOffset) == index) is { } pair)
             {
-                if (_inventoryHotbar.TryGetButton(pair.Key, out var slot))
+                if (pair.Value.SlotDef.SlotFlags == Content.Shared.Inventory.SlotFlags.ACCESSORY)
+                {
+                    var accessories = new BoxContainer
+                    {
+                        Orientation = BoxContainer.LayoutOrientation.Vertical,
+                        SeparationOverride = 0,
+                    };
+                    foreach (var entry in clothing.Where(x => x.Value.ButtonOffset == pair.Value.ButtonOffset))
+                    {
+                        if (!_inventoryHotbar.TryGetButton(entry.Key, out var button))
+                            continue;
+
+                        button.Orphan();
+                        button.SetCompact();
+                        accessories.AddChild(button);
+                    }
+                    _inventoryHotbar.AddChild(accessories);
+                }
+                else if (_inventoryHotbar.TryGetButton(pair.Key, out var slot))
                     slot.SetPositionLast();
             }
             else

@@ -1,0 +1,53 @@
+- type: entity
+  id: ClothingAccessorySilverBracelet
+  name: silver bracelet
+  parent: BaseItem
+  description: A small piece of jewellery with a silver finish.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Multiple/accessories.rsi
+    state: silver_cuffs_alt
+  - type: Clothing
+    slots: [accessory]
+    equippedState: bracelet-equipped
+  - type: Item
+    size: Tiny
+  - type: StaticPrice
+    price: 30
+    vendPrice: 350
+
+- type: entity
+  id: ClothingAccessoryMoonEarring
+  name: moon earring
+  parent: BaseItem
+  description: A small piece of jewellery with a silver finish.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Multiple/accessories.rsi
+    state: melatonin_earring
+  - type: Clothing
+    slots: [accessory]
+    equippedState: earring-equipped
+  - type: Item
+    size: Tiny
+  - type: StaticPrice
+    price: 30
+    vendPrice: 350
+
+- type: entity
+  id: ClothingAccessoryMoonWatch
+  name: moon watch
+  parent: BaseItem
+  description: A small piece of jewellery with a silver finish.
+  components:
+  - type: Sprite
+    sprite: _radiant/Clothing/Multiple/accessories.rsi
+    state: melatonin_clocks
+  - type: Clothing
+    slots: [accessory]
+    equippedState: watch-equipped
+  - type: Item
+    size: Tiny
+  - type: StaticPrice
+    price: 30
+    vendPrice: 350

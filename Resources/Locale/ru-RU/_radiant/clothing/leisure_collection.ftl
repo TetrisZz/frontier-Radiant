@@ -101,3 +101,12 @@ ent-ClothingUniformRadiantClassicSwimsuitPink = розовый классиче�
 
 ent-ClothingUniformRadiantClassicSwimsuitBlue = синий классический купальник
     .desc = Синий слитный купальник классического кроя.
+
+ent-ClothingAccessorySilverBracelet = серебряный браслет
+    .desc = Тонкий серебристый браслет с двумя обручами.
+
+ent-ClothingAccessoryMoonEarring = лунная серьга
+    .desc = Серьга с подвеской в виде полумесяца.
+
+ent-ClothingAccessoryMoonWatch = лунные часы
+    .desc = Наручные часы с лунным узором на циферблате.

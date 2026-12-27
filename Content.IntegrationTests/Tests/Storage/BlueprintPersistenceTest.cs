@@ -44,6 +44,22 @@ public sealed class BlueprintPersistenceTest
                         [recipe], new BlueprintModifiers { InstanceId = recipe, Lathe = "EngineeringTechFab" });
                     Assert.That(containers.Insert(paper, container), Is.True);
                 }
+                foreach (var prototype in new[]
+                {
+                    "NFBlueprintEngineeringRandom", "NFBlueprintSalvageRandom", "NFBlueprintScienceRandom",
+                    "NFBlueprintServiceRandom", "NFBlueprintMedicalRandom", "NFBlueprintArsenalMercenaryRandom",
+                })
+                {
+                    var paper = em.SpawnEntity(prototype, map.GridCoords);
+                    Assert.That(em.GetComponent<BlueprintComponent>(paper).ProvidedRecipes, Has.Count.EqualTo(1));
+                    Assert.That(containers.Insert(paper, container), Is.True);
+                }
+                var expectedBlueprints = container.ContainedEntities.SelectMany(entity =>
+                {
+                    var blueprint = em.GetComponent<BlueprintComponent>(entity);
+                    return blueprint.ProvidedRecipes.Select(recipe => (recipe.Id, blueprint.Modifiers?.InstanceId));
+                }).ToArray();
+                var expectedCount = container.ContainedEntities.Count;
                 for (var iteration = 0; iteration < 3; iteration++)
                 {
                     string yaml;
@@ -94,9 +110,12 @@ public sealed class BlueprintPersistenceTest
                         grid = loaded.Value.Owner;
                     }
                     container = containers.GetContainer(library, "blueprint");
-                    Assert.That(container.ContainedEntities, Has.Count.EqualTo(3));
-                    Assert.That(container.ContainedEntities.SelectMany(entity => em.GetComponent<BlueprintComponent>(entity).ProvidedRecipes)
-                        .Select(recipe => recipe.Id), Is.EquivalentTo(new[] { "PicoManipulatorStockPart", "PicoManipulatorStockPart", "JetpackCaptain" }));
+                    Assert.That(container.ContainedEntities, Has.Count.EqualTo(expectedCount));
+                    Assert.That(container.ContainedEntities.SelectMany(entity =>
+                    {
+                        var blueprint = em.GetComponent<BlueprintComponent>(entity);
+                        return blueprint.ProvidedRecipes.Select(recipe => (recipe.Id, blueprint.Modifiers?.InstanceId));
+                    }), Is.EquivalentTo(expectedBlueprints));
                 }
             });
         }

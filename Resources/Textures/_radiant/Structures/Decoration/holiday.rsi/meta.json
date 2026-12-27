@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from BlueMoon-Station, adapted for SS14.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "garland"
+    },
+    {
+      "name": "garland_1"
+    },
+    {
+      "name": "garland_2"
+    },
+    {
+      "name": "garland_3"
+    },
+    {
+      "name": "garland_1_on",
+      "delays": [
+        [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "garland_2_on",
+      "delays": [
+        [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "garland_3_on",
+      "delays": [
+        [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "garland_1_lights",
+      "delays": [
+        [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "garland_2_lights",
+      "delays": [
+        [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "garland_3_lights",
+      "delays": [
+        [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "small_christmas_tree"
+    },
+    {
+      "name": "small_christmas_tree-on",
+      "delays": [
+        [
+          0.7,
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "small_christmas_tree_lights",
+      "delays": [
+        [
+          0.7,
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "wreath"
+    }
+  ]
+}

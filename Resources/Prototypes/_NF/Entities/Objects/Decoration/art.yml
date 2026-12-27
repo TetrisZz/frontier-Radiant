@@ -1748,6 +1748,38 @@
   - type: NFWallmountable
     spawn: PaintingSadClown
 
+- type: entity
+  id: NFPaintingCurtainedRedSun
+  parent: NFBasePaintingCurtained
+  name: Red Sun
+  components:
+  - type: NFWallmountable
+    spawn: PaintingRedSun
+
+- type: entity
+  id: NFPaintingCurtainedTheLastLight
+  parent: NFBasePaintingCurtained
+  name: The Last Light
+  components:
+  - type: NFWallmountable
+    spawn: PaintingTheLastLight
+
+- type: entity
+  id: NFPaintingCurtainedScarletMask
+  parent: NFBasePaintingCurtained
+  name: Scarlet Mask
+  components:
+  - type: NFWallmountable
+    spawn: PaintingScarletMask
+
+- type: entity
+  id: NFPaintingCurtainedReachingOut
+  parent: NFBasePaintingCurtained
+  name: Reaching Out
+  components:
+  - type: NFWallmountable
+    spawn: PaintingReachingOut
+
 - type: entityTable
   id: TablePaintingCurtainedNanotrasen
   table: !type:GroupSelector
@@ -1771,6 +1803,10 @@
     - id: NFPaintingCurtainedAmogusTriptych
     - id: NFPaintingCurtainedHelloWorld
     - id: NFPaintingCurtainedSadClown
+    - id: NFPaintingCurtainedRedSun
+    - id: NFPaintingCurtainedTheLastLight
+    - id: NFPaintingCurtainedScarletMask
+    - id: NFPaintingCurtainedReachingOut
 # endregion paintings
 
 # region pivot table

@@ -1,0 +1,1035 @@
+- type: construction
+  id: HolidayTinsel1
+  graph: HolidayTinsel1
+  startNode: start
+  targetNode: HolidayTinsel1Node
+  category: construction-category-misc
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition
+
+- type: constructionGraph
+  id: HolidayTinsel1
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: HolidayTinsel1Node
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Paper
+        amount: 1
+        doAfter: 2
+  - node: HolidayTinsel1Node
+    entity: HolidayTinsel1
+    edges:
+    - to: start
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+- type: construction
+  id: HolidayTinsel2
+  graph: HolidayTinsel2
+  startNode: start
+  targetNode: HolidayTinsel2Node
+  category: construction-category-misc
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition
+
+- type: constructionGraph
+  id: HolidayTinsel2
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: HolidayTinsel2Node
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Paper
+        amount: 1
+        doAfter: 2
+  - node: HolidayTinsel2Node
+    entity: HolidayTinsel2
+    edges:
+    - to: start
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+- type: construction
+  id: HolidayTinsel3
+  graph: HolidayTinsel3
+  startNode: start
+  targetNode: HolidayTinsel3Node
+  category: construction-category-misc
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition
+
+- type: constructionGraph
+  id: HolidayTinsel3
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: HolidayTinsel3Node
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Paper
+        amount: 1
+        doAfter: 2
+  - node: HolidayTinsel3Node
+    entity: HolidayTinsel3
+    edges:
+    - to: start
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+- type: construction
+  id: HolidayTinsel4
+  graph: HolidayTinsel4
+  startNode: start
+  targetNode: HolidayTinsel4Node
+  category: construction-category-misc
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition
+
+- type: constructionGraph
+  id: HolidayTinsel4
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: HolidayTinsel4Node
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Paper
+        amount: 1
+        doAfter: 2
+  - node: HolidayTinsel4Node
+    entity: HolidayTinsel4
+    edges:
+    - to: start
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+- type: construction
+  id: HolidayTinsel5
+  graph: HolidayTinsel5
+  startNode: start
+  targetNode: HolidayTinsel5Node
+  category: construction-category-misc
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition
+
+- type: constructionGraph
+  id: HolidayTinsel5
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: HolidayTinsel5Node
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Paper
+        amount: 1
+        doAfter: 2
+  - node: HolidayTinsel5Node
+    entity: HolidayTinsel5
+    edges:
+    - to: start
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+- type: construction
+  id: HolidayTinsel6
+  graph: HolidayTinsel6
+  startNode: start
+  targetNode: HolidayTinsel6Node
+  category: construction-category-misc
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition
+
+- type: constructionGraph
+  id: HolidayTinsel6
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: HolidayTinsel6Node
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Paper
+        amount: 1
+        doAfter: 2
+  - node: HolidayTinsel6Node
+    entity: HolidayTinsel6
+    edges:
+    - to: start
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+- type: construction
+  id: HolidayTinsel7
+  graph: HolidayTinsel7
+  startNode: start
+  targetNode: HolidayTinsel7Node
+  category: construction-category-misc
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition
+
+- type: constructionGraph
+  id: HolidayTinsel7
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: HolidayTinsel7Node
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Paper
+        amount: 1
+        doAfter: 2
+  - node: HolidayTinsel7Node
+    entity: HolidayTinsel7
+    edges:
+    - to: start
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+- type: construction
+  id: HolidayTinsel8
+  graph: HolidayTinsel8
+  startNode: start
+  targetNode: HolidayTinsel8Node
+  category: construction-category-misc
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition
+
+- type: constructionGraph
+  id: HolidayTinsel8
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: HolidayTinsel8Node
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Paper
+        amount: 1
+        doAfter: 2
+  - node: HolidayTinsel8Node
+    entity: HolidayTinsel8
+    edges:
+    - to: start
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+- type: construction
+  id: HolidayTinsel9
+  graph: HolidayTinsel9
+  startNode: start
+  targetNode: HolidayTinsel9Node
+  category: construction-category-misc
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition
+
+- type: constructionGraph
+  id: HolidayTinsel9
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: HolidayTinsel9Node
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Paper
+        amount: 1
+        doAfter: 2
+  - node: HolidayTinsel9Node
+    entity: HolidayTinsel9
+    edges:
+    - to: start
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+- type: construction
+  id: HolidayTinsel10
+  graph: HolidayTinsel10
+  startNode: start
+  targetNode: HolidayTinsel10Node
+  category: construction-category-misc
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition
+
+- type: constructionGraph
+  id: HolidayTinsel10
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: HolidayTinsel10Node
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Paper
+        amount: 1
+        doAfter: 2
+  - node: HolidayTinsel10Node
+    entity: HolidayTinsel10
+    edges:
+    - to: start
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+- type: construction
+  id: HolidayTinsel11
+  graph: HolidayTinsel11
+  startNode: start
+  targetNode: HolidayTinsel11Node
+  category: construction-category-misc
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition
+
+- type: constructionGraph
+  id: HolidayTinsel11
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: HolidayTinsel11Node
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Paper
+        amount: 1
+        doAfter: 2
+  - node: HolidayTinsel11Node
+    entity: HolidayTinsel11
+    edges:
+    - to: start
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+- type: construction
+  id: HolidayTinsel12
+  graph: HolidayTinsel12
+  startNode: start
+  targetNode: HolidayTinsel12Node
+  category: construction-category-misc
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition
+
+- type: constructionGraph
+  id: HolidayTinsel12
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: HolidayTinsel12Node
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Paper
+        amount: 1
+        doAfter: 2
+  - node: HolidayTinsel12Node
+    entity: HolidayTinsel12
+    edges:
+    - to: start
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+- type: construction
+  id: HolidayTinsel13
+  graph: HolidayTinsel13
+  startNode: start
+  targetNode: HolidayTinsel13Node
+  category: construction-category-misc
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition
+
+- type: constructionGraph
+  id: HolidayTinsel13
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: HolidayTinsel13Node
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Paper
+        amount: 1
+        doAfter: 2
+  - node: HolidayTinsel13Node
+    entity: HolidayTinsel13
+    edges:
+    - to: start
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+- type: construction
+  id: HolidayTinsel14
+  graph: HolidayTinsel14
+  startNode: start
+  targetNode: HolidayTinsel14Node
+  category: construction-category-misc
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition
+
+- type: constructionGraph
+  id: HolidayTinsel14
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: HolidayTinsel14Node
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Paper
+        amount: 1
+        doAfter: 2
+  - node: HolidayTinsel14Node
+    entity: HolidayTinsel14
+    edges:
+    - to: start
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+- type: construction
+  id: HolidayTinsel15
+  graph: HolidayTinsel15
+  startNode: start
+  targetNode: HolidayTinsel15Node
+  category: construction-category-misc
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition
+
+- type: constructionGraph
+  id: HolidayTinsel15
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: HolidayTinsel15Node
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Paper
+        amount: 1
+        doAfter: 2
+  - node: HolidayTinsel15Node
+    entity: HolidayTinsel15
+    edges:
+    - to: start
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+- type: construction
+  id: HolidayTinsel16
+  graph: HolidayTinsel16
+  startNode: start
+  targetNode: HolidayTinsel16Node
+  category: construction-category-misc
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition
+
+- type: constructionGraph
+  id: HolidayTinsel16
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: HolidayTinsel16Node
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Paper
+        amount: 1
+        doAfter: 2
+  - node: HolidayTinsel16Node
+    entity: HolidayTinsel16
+    edges:
+    - to: start
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+- type: construction
+  id: HolidayTinsel17
+  graph: HolidayTinsel17
+  startNode: start
+  targetNode: HolidayTinsel17Node
+  category: construction-category-misc
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition
+
+- type: constructionGraph
+  id: HolidayTinsel17
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: HolidayTinsel17Node
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Paper
+        amount: 1
+        doAfter: 2
+  - node: HolidayTinsel17Node
+    entity: HolidayTinsel17
+    edges:
+    - to: start
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+- type: construction
+  id: HolidayTinsel18
+  graph: HolidayTinsel18
+  startNode: start
+  targetNode: HolidayTinsel18Node
+  category: construction-category-misc
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition
+
+- type: constructionGraph
+  id: HolidayTinsel18
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: HolidayTinsel18Node
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Paper
+        amount: 1
+        doAfter: 2
+  - node: HolidayTinsel18Node
+    entity: HolidayTinsel18
+    edges:
+    - to: start
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+- type: construction
+  id: HolidayTinsel19
+  graph: HolidayTinsel19
+  startNode: start
+  targetNode: HolidayTinsel19Node
+  category: construction-category-misc
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition
+
+- type: constructionGraph
+  id: HolidayTinsel19
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: HolidayTinsel19Node
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Paper
+        amount: 1
+        doAfter: 2
+  - node: HolidayTinsel19Node
+    entity: HolidayTinsel19
+    edges:
+    - to: start
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+- type: construction
+  id: HolidayTinsel20
+  graph: HolidayTinsel20
+  startNode: start
+  targetNode: HolidayTinsel20Node
+  category: construction-category-misc
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition
+
+- type: constructionGraph
+  id: HolidayTinsel20
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: HolidayTinsel20Node
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Paper
+        amount: 1
+        doAfter: 2
+  - node: HolidayTinsel20Node
+    entity: HolidayTinsel20
+    edges:
+    - to: start
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+- type: construction
+  id: HolidayGarland1
+  graph: HolidayGarland1
+  startNode: start
+  targetNode: HolidayGarland1Node
+  category: construction-category-misc
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition
+
+- type: constructionGraph
+  id: HolidayGarland1
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: HolidayGarland1Node
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Cable
+        amount: 2
+        doAfter: 2
+      - material: Glass
+        amount: 1
+        doAfter: 2
+  - node: HolidayGarland1Node
+    entity: HolidayGarland1
+    edges:
+    - to: start
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+- type: construction
+  id: HolidayGarland2
+  graph: HolidayGarland2
+  startNode: start
+  targetNode: HolidayGarland2Node
+  category: construction-category-misc
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition
+
+- type: constructionGraph
+  id: HolidayGarland2
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: HolidayGarland2Node
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Cable
+        amount: 2
+        doAfter: 2
+      - material: Glass
+        amount: 1
+        doAfter: 2
+  - node: HolidayGarland2Node
+    entity: HolidayGarland2
+    edges:
+    - to: start
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+- type: construction
+  id: HolidayGarland3
+  graph: HolidayGarland3
+  startNode: start
+  targetNode: HolidayGarland3Node
+  category: construction-category-misc
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition
+
+- type: constructionGraph
+  id: HolidayGarland3
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: HolidayGarland3Node
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Cable
+        amount: 2
+        doAfter: 2
+      - material: Glass
+        amount: 1
+        doAfter: 2
+  - node: HolidayGarland3Node
+    entity: HolidayGarland3
+    edges:
+    - to: start
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+- type: construction
+  id: HolidayWreath
+  graph: HolidayWreath
+  startNode: start
+  targetNode: HolidayWreathNode
+  category: construction-category-misc
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition
+
+- type: constructionGraph
+  id: HolidayWreath
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: HolidayWreathNode
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: Paper
+        amount: 2
+        doAfter: 2
+  - node: HolidayWreathNode
+    entity: HolidayWreath
+    edges:
+    - to: start
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+- type: construction
+  id: SmallHolidayTree
+  graph: SmallHolidayTree
+  startNode: start
+  targetNode: SmallHolidayTreeNode
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: constructionGraph
+  id: SmallHolidayTree
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: SmallHolidayTreeNode
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: WoodPlank
+        amount: 2
+        doAfter: 2
+      - material: Cable
+        amount: 1
+        doAfter: 2
+  - node: SmallHolidayTreeNode
+    entity: SmallHolidayTree
+    edges:
+    - to: start
+      steps:
+      - tool: Anchoring
+        doAfter: 2
+
+- type: construction
+  id: WallTorch
+  graph: WallTorch
+  startNode: start
+  targetNode: WallTorchNode
+  category: construction-category-misc
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition
+
+- type: constructionGraph
+  id: WallTorch
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: WallTorchNode
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: WoodPlank
+        amount: 2
+        doAfter: 2
+      - material: Steel
+        amount: 1
+        doAfter: 2
+  - node: WallTorchNode
+    entity: WallTorch
+    edges:
+    - to: start
+      steps:
+      - tool: Cutting
+        doAfter: 2
+
+- type: construction
+  id: RadiantShelf1
+  graph: RadiantShelf1
+  startNode: start
+  targetNode: RadiantShelf1Node
+  category: construction-category-storage
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition
+
+- type: constructionGraph
+  id: RadiantShelf1
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: RadiantShelf1Node
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: WoodPlank
+        amount: 4
+        doAfter: 2
+  - node: RadiantShelf1Node
+    entity: RadiantShelf1
+    edges:
+    - to: start
+      completed:
+      - !type:EmptyAllContainers
+      steps:
+      - tool: Prying
+        doAfter: 2
+
+- type: construction
+  id: RadiantShelf2
+  graph: RadiantShelf2
+  startNode: start
+  targetNode: RadiantShelf2Node
+  category: construction-category-storage
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition
+
+- type: constructionGraph
+  id: RadiantShelf2
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: RadiantShelf2Node
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: WoodPlank
+        amount: 4
+        doAfter: 2
+  - node: RadiantShelf2Node
+    entity: RadiantShelf2
+    edges:
+    - to: start
+      completed:
+      - !type:EmptyAllContainers
+      steps:
+      - tool: Prying
+        doAfter: 2
+
+- type: construction
+  id: RadiantShelf3
+  graph: RadiantShelf3
+  startNode: start
+  targetNode: RadiantShelf3Node
+  category: construction-category-storage
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition
+
+- type: constructionGraph
+  id: RadiantShelf3
+  start: start
+  graph:
+  - node: start
+    actions:
+    - !type:DestroyEntity {}
+    edges:
+    - to: RadiantShelf3Node
+      completed:
+      - !type:SnapToGrid {}
+      steps:
+      - material: WoodPlank
+        amount: 4
+        doAfter: 2
+  - node: RadiantShelf3Node
+    entity: RadiantShelf3
+    edges:
+    - to: start
+      completed:
+      - !type:EmptyAllContainers
+      steps:
+      - tool: Prying
+        doAfter: 2

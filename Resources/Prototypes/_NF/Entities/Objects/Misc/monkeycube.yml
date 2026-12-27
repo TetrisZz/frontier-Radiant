@@ -2,12 +2,14 @@
   parent: BoxCardboard
   name: poultry cube box
   id: PoultryCubeBox
-  description: "A box of poultry cubes: chickens and ducks! Just add water!"
+  description: "A box of poultry cubes: chickens, turkeys and ducks! Just add water!"
   components:
   - type: StorageFill
     contents:
     - id: ChickenCubeWrapped
-      amount: 6
+      amount: 4
+    - id: TurkeyCubeWrapped
+      amount: 2
     - id: DuckCubeWrapped
       amount: 2
   - type: Sprite
@@ -42,7 +44,7 @@
   parent: BoxCardboard
   name: farm cube box
   id: FarmCubeBox
-  description: "A pack of livestock cubes: chicken, cows, pigs, goats, ducks! Just add water!"
+  description: "A pack of livestock cubes: chicken, cows, pigs, goats, ducks, turkeys! Just add water!"
   components:
   - type: StorageFill
     contents:
@@ -56,12 +58,14 @@
       amount: 2
     - id: CowCubeWrapped
       amount: 2
+    - id: TurkeyCubeWrapped
+      amount: 2
   - type: Sprite
     sprite: _NF/Objects/Misc/monkeycube.rsi
     state: box_farm
   - type: Storage
     grid:
-    - 0,0,3,2
+    - 0,0,5,3
   - type: StaticPrice
     price: 20
     vendPrice: 3000 # The whole family is here.
@@ -135,3 +139,12 @@
   - type: Sprite
     sprite: _NF/Objects/Misc/monkeycube.rsi
     state: wrapper_cow
+
+- type: entity
+  parent: ChickenCubeWrapped
+  id: TurkeyCubeWrapped
+  name: turkey cube
+  components:
+  - type: SpawnItemsOnUse
+    items:
+    - id: TurkeyCube

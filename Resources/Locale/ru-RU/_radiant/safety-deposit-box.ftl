@@ -38,6 +38,7 @@ safety-deposit-box-examine-id = [color=cyan]ID контейнера:[/color] {$i
 safety-deposit-box-examine-owner = [color=yellow]Владелец:[/color] {$owner}
 
 safety-deposit-remove-identity-documents = Уберите паспорта и служебные удостоверения из контейнера: эти документы не принимаются на хранение.
+safety-deposit-blocked-cargo = Чтобы сдать ящик в депозит, уберите из него «{ $item }».
 safety-deposit-item-save-failed = Не удалось сохранить предмет "{ $item }". Контейнер и его содержимое оставлены у вас; сдача отменена.
 safety-deposit-save-failed = Не удалось сдать контейнер на хранение. Контейнер не был удалён. Обратитесь к администратору.
 safety-deposit-load-failed = Не удалось восстановить весь контейнер. Сохранённые вещи оставлены в ячейке; выдача отменена. Обратитесь к администратору.

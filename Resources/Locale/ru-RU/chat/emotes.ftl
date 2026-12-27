@@ -79,3 +79,25 @@ chat-emote-msg-snarl = скалится.
 chat-emote-msg-whine = скулит.
 chat-emote-msg-howl = воет.
 chat-emote-msg-growl = рычит.
+
+delta-chat-emote-name-honk = Бибикать
+delta-chat-emote-name-ring = Звенеть
+delta-chat-emote-name-pew = Пиу
+delta-chat-emote-name-bang = Бах
+delta-chat-emote-name-beep = { chat-emote-name-beep }
+delta-chat-emote-name-rev = Реветь мотором
+delta-chat-emote-name-caw = Каркать
+delta-chat-emote-name-bark = { chat-emote-name-bark }
+delta-chat-emote-name-snarl = { chat-emote-name-snarl }
+delta-chat-emote-name-whine = { chat-emote-name-whine }
+delta-chat-emote-name-howl = { chat-emote-name-howl }
+delta-chat-emote-name-awoo = Ау-у-у
+
+chat-emote-name-bubble = Булькать
+chat-emote-name-pop = Хлопать губами
+chat-emote-name-crack = Хрустеть костяшками пальцев
+chat-emote-name-reptilian-hiss = Шипеть
+chat-emote-msg-bubble = булькает.
+chat-emote-msg-pop = хлопает губами!
+chat-emote-msg-crack = хрустит костяшками пальцев.
+chat-emote-msg-reptilian-hiss = шипит.

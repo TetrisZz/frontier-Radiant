@@ -3927,3 +3927,75 @@
   - type: NpcFactionMember
     factions:
     - NanoTrasen
+
+- type: entity
+  id: MobTurkey
+  parent: SimpleMobBase
+  name: turkey
+  description: A plump bird with a fan of tail feathers.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _radiant/Mobs/Pets/turkey.rsi
+    layers:
+    - state: turkey_male
+      map: ["enum.DamageStateVisualLayers.Base"]
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: turkey_male
+      Critical:
+        Base: turkey_m_dead
+      Dead:
+        Base: turkey_m_dead
+  - type: Butcherable
+    spawned:
+    - id: FoodMeatTurkey
+      amount: 1
+  - type: Carriable
+    freeHandsRequired: 1
+  - type: Speech
+    speechVerb: SmallMob
+    speechSounds: Cluck
+  - type: ExaminableHunger
+  - type: NpcFactionMember
+    factions: [Passive]
+  - type: HTN
+    rootTask:
+      task: RuminantCompound
+
+- type: entity
+  id: MobTurkeyHen
+  parent: SimpleMobBase
+  name: turkey hen
+  description: A plump bird with a fan of tail feathers.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _radiant/Mobs/Pets/turkey.rsi
+    layers:
+    - state: turkey_female
+      map: ["enum.DamageStateVisualLayers.Base"]
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: turkey_female
+      Critical:
+        Base: turkey_f_dead
+      Dead:
+        Base: turkey_f_dead
+  - type: Butcherable
+    spawned:
+    - id: FoodMeatTurkey
+      amount: 1
+  - type: Carriable
+    freeHandsRequired: 1
+  - type: Speech
+    speechVerb: SmallMob
+    speechSounds: Cluck
+  - type: ExaminableHunger
+  - type: NpcFactionMember
+    factions: [Passive]
+  - type: HTN
+    rootTask:
+      task: RuminantCompound

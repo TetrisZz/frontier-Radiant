@@ -1,6 +1,5 @@
-# Must be mapped as non savable - purposefully nondeterministic.
+# Rolled blueprints retain their recipes when saved.
 - type: entity
-  save: false
   parent: NFBlueprintEngineering
   id: NFBlueprintEngineeringRandom
   components:
@@ -11,7 +10,6 @@
     maxRolls: 1 # Radiant Sector
 
 - type: entity
-  save: false
   parent: NFBlueprintSalvage
   id: NFBlueprintSalvageRandom
   components:
@@ -22,7 +20,6 @@
     maxRolls: 1 # Radiant Sector
 
 - type: entity
-  save: false
   parent: NFBlueprintScience
   id: NFBlueprintScienceRandom
   components:
@@ -33,7 +30,6 @@
     maxRolls: 1 # Radiant Sector
 
 - type: entity
-  save: false
   parent: NFBlueprintService
   id: NFBlueprintServiceRandom
   components:
@@ -45,7 +41,6 @@
     maxRolls: 1 # Radiant Sector
 
 - type: entity
-  save: false
   parent: NFBlueprintMedical
   id: NFBlueprintMedicalRandom
   components:
@@ -56,7 +51,6 @@
     maxRolls: 1 # Radiant Sector
 
 - type: entity
-  save: false
   parent: NFBlueprintArsenalMercenary
   id: NFBlueprintArsenalMercenaryRandom
   components:

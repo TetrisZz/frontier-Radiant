@@ -1,6 +1,9 @@
 - type: vendingMachineInventory
   id: XomkaVendInventory
   startingInventory:
+    ClothingAccessorySilverBracelet: 4294967295
+    ClothingAccessoryMoonEarring: 4294967295
+    ClothingAccessoryMoonWatch: 4294967295
     ClothingUniformRadiantGownBlack: 4294967295
     ClothingUniformRadiantGownWhite: 4294967295
     ClothingOuterRadiantShawlWhite: 4294967295
@@ -269,6 +272,9 @@
     - ClothingShoesDame
     - ClothingShoesDameDov
     homkomat-category-accessories:
+    - ClothingAccessorySilverBracelet
+    - ClothingAccessoryMoonEarring
+    - ClothingAccessoryMoonWatch
     - ClothingHeadRadiantBunnyEarsBar
     - ClothingHeadRadiantBunnyEarsChef
     - ClothingHeadRadiantBunnyEarsChem

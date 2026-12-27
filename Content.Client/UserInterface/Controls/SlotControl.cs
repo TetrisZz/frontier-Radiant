@@ -204,6 +204,21 @@ namespace Content.Client.UserInterface.Controls
             BlockedTexturePath = "blocked";
         }
 
+        public void SetCompact()
+        {
+            MinSize = new Vector2(DefaultButtonSize, DefaultButtonSize / 2);
+            foreach (var rect in new[] { ButtonRect, HighlightRect, BlockedRect })
+            {
+                rect.TextureScale = Vector2.One;
+                rect.Stretch = TextureRect.StretchMode.Scale;
+            }
+
+            var size = new Vector2(DefaultButtonSize / 2);
+            SpriteView.Scale = HoverSpriteView.Scale = ProtoView.Scale = Vector2.One;
+            SpriteView.SetSize = HoverSpriteView.SetSize = ProtoView.SetSize = size;
+            SpriteView.HorizontalAlignment = HoverSpriteView.HorizontalAlignment = ProtoView.HorizontalAlignment = HAlignment.Center;
+        }
+
         public void ClearHover()
         {
             if (!EntityHover)
